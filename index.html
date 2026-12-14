@@ -76,6 +76,30 @@
   .btn-solid:hover{background:var(--orange-ink);border-color:var(--orange-ink)}
   .btn-ghost{background:transparent;color:var(--ink)}
   .btn-ghost:hover{background:var(--surface)}
+  .game-card{display:flex;flex-wrap:wrap;gap:16px 18px;align-items:center;margin-top:26px;max-width:36em;
+    background:var(--charcoal);color:var(--charcoal-ink);text-decoration:none;
+    border-radius:var(--radius);padding:22px 24px;box-shadow:var(--shadow);
+    border:2px solid transparent;transition:border-color .15s,transform .15s}
+  .game-card:hover{border-color:var(--orange)}
+  .game-card:active{transform:scale(.99)}
+  .game-ball{flex:none;width:72px;height:72px}
+  .game-ball svg{width:100%;height:100%;display:block}
+  .game-body{display:block;flex:1 1 230px;min-width:0}
+  .game-kicker{display:inline-block;background:var(--orange);color:#fff;font-size:12.5px;font-weight:900;
+    letter-spacing:.14em;padding:2px 12px;border-radius:999px;margin-bottom:8px}
+  .game-title{display:block;font-family:"Noto Serif TC","Noto Sans TC",serif;
+    font-size:clamp(20px,3.4vw,25px);font-weight:900;line-height:1.35}
+  .game-desc{display:block;color:var(--charcoal-muted);font-size:15.5px;line-height:1.65;margin-top:6px}
+  .game-chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}
+  .game-chips span{border:1.5px solid #55504a;border-radius:999px;padding:2px 12px;
+    font-size:13px;font-weight:700;color:var(--charcoal-ink)}
+  .game-cta{flex:none;margin-left:auto;background:var(--orange);color:#fff;font-weight:900;
+    padding:12px 20px;border-radius:999px;white-space:nowrap}
+  @media(max-width:560px){
+    .game-card{padding:20px}
+    .game-ball{width:56px;height:56px}
+    .game-cta{width:100%;text-align:center;padding:14px 20px}
+  }
   .hero-photo{position:relative}
   .hero-photo figure{margin:0;transform:rotate(2.2deg);background:var(--surface);padding:14px 14px 18px;
     border-radius:8px;box-shadow:var(--shadow)}
@@ -261,6 +285,18 @@
         <a class="btn btn-solid" href="#about">先認識我</a>
         <a class="btn btn-ghost" href="#musings">聽我碎碎念</a>
       </div>
+      <a class="game-card" href="baseball.html" aria-label="玩幻想動物棒球聯盟——胖包 GM">
+        <span class="game-ball" aria-hidden="true">
+          <svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" fill="#fdfbf5"/><path d="M22 14 Q42 50 22 86" fill="none" stroke="#c63b2a" stroke-width="4" stroke-dasharray="6 5" stroke-linecap="round"/><path d="M78 14 Q58 50 78 86" fill="none" stroke="#c63b2a" stroke-width="4" stroke-dasharray="6 5" stroke-linecap="round"/></svg>
+        </span>
+        <span class="game-body">
+          <span class="game-kicker">新遊戲上線</span>
+          <span class="game-title">⚾ 幻想動物棒球聯盟——胖包 GM</span>
+          <span class="game-desc">胖包坐上 GM 辦公室，經營一支動物棒球隊：選秀挑新秀、競標自由球員，打完 60 場球季，拚季後賽冠軍。</span>
+          <span class="game-chips"><span>12 支動物球隊</span><span>選秀</span><span>自由球員</span><span>60 場球季</span></span>
+        </span>
+        <span class="game-cta">開始經營 →</span>
+      </a>
     </div>
     <div class="hero-photo">
       <div class="sticker2">本貓親自坐鎮</div>
