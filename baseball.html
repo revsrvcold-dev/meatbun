@@ -1,0 +1,1422 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>幻想動物棒球聯盟｜胖包 GM</title>
+<style>
+  :root{
+    --bg:#fdf3e3; --bg2:#f7e8cf; --card:#fffdf8; --card2:#fff6e6;
+    --ink:#2b2118; --muted:#7a6a58; --line:#ecdcc0;
+    --green:#1e6b4a; --green2:#14503a; --green-soft:#e2f2e7;
+    --orange:#e8762d; --orange-soft:#fdeeda; --red:#c0392b; --red-soft:#fdecea;
+    --gold:#b8860b; --gold-soft:#fdf3d7; --blue-soft:#e8f0fe;
+    --shadow:0 2px 10px rgba(90,60,20,.10);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#171310; --bg2:#201913; --card:#262019; --card2:#2e251b;
+      --ink:#f3e9d8; --muted:#b8a88f; --line:#453723;
+      --green:#3fae7c; --green2:#2c7d58; --green-soft:#1d3328;
+      --orange:#f08c3c; --orange-soft:#3a2a18; --red:#e57373; --red-soft:#3d2222;
+      --gold:#e3b341; --gold-soft:#38300f; --blue-soft:#22304a;
+      --shadow:0 2px 10px rgba(0,0,0,.35);
+    }
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0; color:var(--ink);
+    font-family:"PingFang TC","PingFang SC","Microsoft JhengHei","Noto Sans TC",system-ui,-apple-system,sans-serif;
+    background:
+      radial-gradient(ellipse 90% 320px at 50% -60px, var(--bg2), transparent),
+      var(--bg);
+    padding-bottom:max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px));
+    line-height:1.55;
+  }
+  button,input,select{font:inherit;color:inherit}
+  button{min-height:40px;cursor:pointer}
+  .wrap{max-width:1060px;margin:0 auto;padding:14px 14px 48px}
+
+  /* ---------- header ---------- */
+  .hero{
+    background:linear-gradient(135deg,var(--green2),var(--green) 65%);
+    color:#fff;border-radius:22px;padding:18px 18px 16px;box-shadow:var(--shadow);
+    position:relative;overflow:hidden;
+  }
+  .hero::after{content:"";position:absolute;right:-46px;top:-46px;width:190px;height:190px;
+    border:3px dashed rgba(255,255,255,.35);border-radius:50%}
+  .hero::before{content:"";position:absolute;right:6px;top:6px;width:86px;height:86px;
+    border:3px dashed rgba(255,255,255,.25);border-radius:50%}
+  .hero-top{display:flex;gap:14px;align-items:flex-start;position:relative;z-index:1}
+  .gm-face{font-size:52px;line-height:1;background:rgba(255,255,255,.14);
+    border-radius:18px;padding:10px 12px;flex:none}
+  .hero h1{font-size:clamp(21px,5vw,30px);margin:0 0 2px;letter-spacing:.02em}
+  .hero .sub{opacity:.95;font-size:14px;margin:0;color:#eafff2}
+  .bubble{
+    position:relative;z-index:1;margin-top:14px;background:#fff;color:#2b2118;
+    border-radius:16px;padding:11px 14px;font-size:15px;box-shadow:0 2px 8px rgba(0,0,0,.15);
+  }
+  .bubble b{color:var(--orange)}
+  .stat-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:14px;position:relative;z-index:1}
+  .stat{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.22);
+    border-radius:14px;padding:8px 10px;text-align:center}
+  .stat .k{font-size:12px;opacity:.85}
+  .stat .v{font-size:17px;font-weight:800;line-height:1.3}
+  .stat .v small{font-size:12px;font-weight:600;opacity:.85}
+  @media(max-width:560px){.stat-strip{grid-template-columns:repeat(2,1fr)}.gm-face{font-size:42px}}
+
+  /* ---------- tabs ---------- */
+  .tabs{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 4px;position:sticky;top:0;z-index:20;
+    background:var(--bg);padding:8px 0}
+  .tab{flex:1 1 auto;border:2px solid var(--line);background:var(--card);border-radius:999px;
+    padding:8px 10px;font-weight:700;font-size:15px;min-height:44px}
+  .tab.on{background:var(--green);border-color:var(--green);color:#fff}
+  .tab .dot{display:inline-block;background:var(--orange);color:#fff;border-radius:999px;
+    font-size:11px;padding:0 6px;margin-left:4px;vertical-align:2px}
+
+  /* ---------- generic ---------- */
+  .panel{background:var(--card);border:1px solid var(--line);border-radius:20px;
+    padding:16px;margin-top:14px;box-shadow:var(--shadow)}
+  .panel h2{margin:0 0 6px;font-size:20px}
+  .panel h3{margin:18px 0 8px;font-size:16px}
+  .muted{color:var(--muted)} .small{font-size:13px}
+  .btn{border:none;border-radius:14px;padding:10px 18px;font-weight:800;font-size:15px;
+    background:var(--orange);color:#fff;box-shadow:0 2px 6px rgba(0,0,0,.15)}
+  .btn:active{transform:translateY(1px)}
+  .btn.green{background:var(--green)} .btn.ghost{background:var(--card2);color:var(--ink);
+    border:2px solid var(--line);box-shadow:none}
+  .btn.danger{background:var(--red)} .btn.small-btn{padding:7px 13px;font-size:14px;min-height:40px}
+  .btn:disabled{opacity:.45;cursor:not-allowed}
+  .btn-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+  .btn-row .btn{flex:1 1 150px}
+  .msg{border-radius:14px;padding:11px 14px;margin-top:14px;font-size:15px;border:1px solid var(--line);background:var(--card2)}
+  .msg.good{background:var(--green-soft);border-color:var(--green)}
+  .msg.bad{background:var(--red-soft);border-color:var(--red)}
+  .msg.info{background:var(--blue-soft)}
+  .chip{display:inline-block;border-radius:999px;padding:1px 9px;font-size:12px;font-weight:700;
+    background:var(--orange-soft);color:var(--orange);vertical-align:1px}
+  .chip.green{background:var(--green-soft);color:var(--green)}
+  .chip.gold{background:var(--gold-soft);color:var(--gold)}
+  .chip.grey{background:var(--card2);color:var(--muted);border:1px solid var(--line)}
+  .bar{height:12px;background:var(--card2);border:1px solid var(--line);border-radius:999px;overflow:hidden}
+  .bar>i{display:block;height:100%;background:linear-gradient(90deg,var(--green),#57b87f);border-radius:999px;transition:width .4s}
+  .bar.over>i{background:linear-gradient(90deg,var(--red),#e57373)}
+  .filters{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0}
+  .fbtn{border:2px solid var(--line);background:var(--card);border-radius:999px;padding:6px 13px;
+    font-weight:700;font-size:14px;min-height:40px}
+  .fbtn.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+  select,input[type=number]{border:2px solid var(--line);background:var(--card);border-radius:11px;
+    padding:8px 10px;min-height:42px;font-weight:700}
+  input[type=number]{width:104px}
+
+  /* ---------- player cards ---------- */
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px;margin-top:12px}
+  @media(max-width:380px){.grid{grid-template-columns:1fr}}
+  .pcard{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:13px 14px;box-shadow:var(--shadow)}
+  .pcard.mine{border-color:var(--green);border-width:2px}
+  .pcard .head{display:flex;gap:11px;align-items:center}
+  .avatar{font-size:34px;line-height:1;background:var(--card2);border:1px solid var(--line);
+    border-radius:50%;width:56px;height:56px;display:flex;align-items:center;justify-content:center;flex:none}
+  .pname{font-weight:800;font-size:17px;line-height:1.3}
+  .psub{font-size:13px;color:var(--muted)}
+  .ovr{margin-left:auto;text-align:center;flex:none}
+  .ovr .n{font-size:26px;font-weight:900;line-height:1;color:var(--green)}
+  .ovr .n.hot{color:var(--orange)}
+  .ovr .k{font-size:11px;color:var(--muted);font-weight:700}
+  .ratings{margin-top:10px;display:grid;grid-template-columns:1fr 1fr;gap:4px 14px}
+  .rating{display:flex;align-items:center;gap:7px;font-size:13px}
+  .rating .rk{width:34px;color:var(--muted);font-weight:700;flex:none}
+  .rating .rb{flex:1;height:8px;background:var(--card2);border-radius:99px;overflow:hidden}
+  .rating .rb>i{display:block;height:100%;background:var(--green);border-radius:99px}
+  .rating .rb>i.hi{background:var(--orange)}
+  .rating .rv{width:26px;text-align:right;font-weight:800;flex:none}
+  .pfoot{margin-top:10px;font-size:13.5px;display:flex;flex-wrap:wrap;gap:5px 12px;color:var(--muted)}
+  .pfoot b{color:var(--ink)}
+  .offer{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:11px;
+    border-top:1px dashed var(--line);padding-top:11px}
+  .offer label{font-size:13px;font-weight:700;color:var(--muted)}
+  .offer .btn{margin-left:auto}
+
+  /* ---------- standings / results ---------- */
+  .srow{display:grid;grid-template-columns:34px 1fr 52px 52px 58px 64px;gap:6px;align-items:center;
+    padding:9px 10px;border-radius:13px;font-size:15px}
+  .srow:nth-child(even){background:var(--card2)}
+  .srow.head{font-size:12.5px;color:var(--muted);font-weight:800;background:none;padding-bottom:2px}
+  .srow.mine{background:var(--green-soft);font-weight:800}
+  .srow .num{text-align:right;font-variant-numeric:tabular-nums}
+  .cutline{border-top:2px dashed var(--orange);margin:4px 6px;position:relative}
+  .cutline span{position:absolute;right:8px;top:-11px;background:var(--card);padding:0 8px;
+    font-size:12px;color:var(--orange);font-weight:800}
+  @media(max-width:520px){.srow{grid-template-columns:28px 1fr 44px 44px 52px;font-size:14px}
+    .srow .hide-m{display:none}}
+  .result{display:flex;justify-content:space-between;gap:10px;padding:8px 10px;border-radius:12px;font-size:15px}
+  .result:nth-child(even){background:var(--card2)}
+  .result.mine{font-weight:800;background:var(--green-soft)}
+  .result .sc{font-variant-numeric:tabular-nums;font-weight:800;white-space:nowrap}
+  .win{color:var(--green)} .lose{color:var(--red)}
+
+  /* ---------- broadcast ---------- */
+  .cast{background:var(--green2);color:#eafff2;border-radius:18px;padding:15px 16px;margin-top:14px}
+  .cast h3{margin:0 0 4px;color:#fff;font-size:17px}
+  .cast .final{font-size:21px;font-weight:900;color:#fff}
+  .linescore{display:grid;grid-template-columns:1fr repeat(9,22px) 34px;gap:2px;margin:12px 0;
+    font-size:13px;text-align:center;font-variant-numeric:tabular-nums}
+  .linescore div{padding:3px 0;background:rgba(255,255,255,.08);border-radius:6px}
+  .linescore .tn{text-align:left;padding-left:8px;font-weight:800;overflow:hidden;white-space:nowrap}
+  .linescore .hd{background:none;opacity:.75;font-weight:700}
+  .linescore .tot{background:rgba(255,255,255,.22);font-weight:900}
+  @media(max-width:520px){.linescore{grid-template-columns:1fr repeat(9,17px) 28px;font-size:11.5px}}
+  .play{padding:7px 0;border-top:1px dashed rgba(255,255,255,.25);font-size:14.5px}
+  .play:first-of-type{border-top:none}
+
+  /* ---------- misc ---------- */
+  .order-chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+  .ochip{border:1.5px solid var(--line);background:var(--card2);border-radius:999px;
+    padding:4px 11px;font-size:13px;font-weight:700}
+  .ochip.now{background:var(--orange);border-color:var(--orange);color:#fff}
+  .ochip.done{opacity:.45;text-decoration:line-through}
+  .log{font-size:14px}
+  .log li{margin:5px 0}
+  .news-item{padding:9px 11px;border-radius:12px;font-size:14.5px}
+  .news-item:nth-child(even){background:var(--card2)}
+  .team-card details{margin-top:8px}
+  .team-card summary{cursor:pointer;font-weight:700;min-height:36px;display:flex;align-items:center;color:var(--green)}
+  .mini-list{font-size:13.5px;color:var(--muted);columns:2;column-gap:18px;margin:6px 0 2px;padding-left:18px}
+  @media(max-width:480px){.mini-list{columns:1}}
+  .trophy{font-size:64px;text-align:center;line-height:1.2}
+  .center{text-align:center}
+  .footer{margin-top:26px;text-align:center;color:var(--muted);font-size:13px}
+  .modal-bg{position:fixed;inset:0;background:rgba(20,12,4,.55);z-index:60;
+    display:flex;align-items:center;justify-content:center;padding:18px}
+  .modal{background:var(--card);border-radius:20px;padding:20px;max-width:420px;width:100%;box-shadow:var(--shadow)}
+  .modal h3{margin:0 0 8px;font-size:18px}
+  details.help{margin-top:14px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:6px 16px}
+  details.help summary{cursor:pointer;font-weight:800;min-height:44px;display:flex;align-items:center}
+  details.help li{margin:6px 0;font-size:14.5px}
+  .hidden{display:none!important}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <div class="hero-top">
+      <div class="gm-face" aria-hidden="true">🐈‍⬛</div>
+      <div>
+        <h1>幻想動物棒球聯盟</h1>
+        <p class="sub">黑貓肉包隊・總經理辦公室 — GM 胖包親自坐鎮（沙發上）</p>
+      </div>
+    </div>
+    <div class="bubble" id="bubble"></div>
+    <div class="stat-strip" id="statStrip"></div>
+  </header>
+
+  <nav class="tabs" id="tabs" aria-label="遊戲分頁"></nav>
+  <main id="app"></main>
+
+  <details class="help">
+    <summary>📖 玩法說明（胖包親自講解）</summary>
+    <ul>
+      <li><b>你是 GM 胖包</b>，經營 12 支動物球隊之一的「黑貓肉包隊」，其餘 11 隊由電腦 GM 經營，會跟你搶人。</li>
+      <li><b>選秀</b>：每季 3 輪蛇形選秀，挑年輕新秀（潛力高、薪資便宜、合約 3 年）。</li>
+      <li><b>自由球員</b>：提出年薪與合約年數競標。出價太低會被拒絕、甚至被別隊簽走；接近行情時球員會還價。</li>
+      <li><b>薪資上限</b>：全隊年薪總和不能超過上限，簽約、續約都要算錢。名單最多 18 人。</li>
+      <li><b>球季</b>：60 場例行賽，可一場一場打、快速模擬一週，或直接模擬到季末。每場都有文字播報。</li>
+      <li><b>季後賽</b>：前 6 名晉級，3 對 6、4 對 5 先打外卡戰（3 戰 2 勝），準決賽 3 戰 2 勝，總冠軍賽 5 戰 3 勝。</li>
+      <li><b>續約</b>：季後跟合約到期的球員談新約；談不攏他就變自由球員，明年可能穿別隊球衣打你。</li>
+      <li><b>進度</b>：自動保存在這台裝置的瀏覽器裡，重新整理不會遺失。</li>
+    </ul>
+  </details>
+
+  <div class="footer">
+    <p>🐾 節育代替撲殺、領養代替購買 — 球員也一樣，領養（選秀）代替購買（亂砸錢）。</p>
+    <button class="btn ghost small-btn" onclick="askRestart()">↺ 重新開始新聯盟</button>
+  </div>
+</div>
+<div id="modalRoot"></div>
+
+<script>
+"use strict";
+/* ================= 資料 ================= */
+var TEAM_DEFS = [
+  {name:"黑貓肉包隊", emoji:"🐈‍⬛", gm:"胖包（本貓）"},
+  {name:"柴犬汪汪隊", emoji:"🐕", gm:"阿柴"},
+  {name:"企鵝冰原隊", emoji:"🐧", gm:"企鵝博士"},
+  {name:"兔子跳跳隊", emoji:"🐰", gm:"跳跳"},
+  {name:"熊貓竹林隊", emoji:"🐼", gm:"圓仔"},
+  {name:"狐狸狡猾隊", emoji:"🦊", gm:"阿狸"},
+  {name:"貓頭鷹夜貓隊", emoji:"🦉", gm:"夜貓子"},
+  {name:"河馬大嘴隊", emoji:"🦛", gm:"大嘴"},
+  {name:"袋鼠彈跳隊", emoji:"🦘", gm:"袋袋"},
+  {name:"浣熊洗手隊", emoji:"🦝", gm:"洗洗"},
+  {name:"樹懶慢慢隊", emoji:"🦥", gm:"慢慢來"},
+  {name:"青蛙呱呱隊", emoji:"🐸", gm:"呱呱"}
+];
+var POSITIONS = ["投手","捕手","一壘","二壘","三壘","游擊","左外","中外","右外"];
+var POS_SHORT = {"投手":"P","捕手":"C","一壘":"1B","二壘":"2B","三壘":"3B","游擊":"SS","左外":"LF","中外":"CF","右外":"RF"};
+var SPECIES = [
+  ["柴犬","🐕"],["橘貓","🐱"],["企鵝","🐧"],["兔子","🐰"],["熊貓","🐼"],["狐狸","🦊"],
+  ["貓頭鷹","🦉"],["河馬","🦛"],["袋鼠","🦘"],["浣熊","🦝"],["樹懶","🦥"],["青蛙","🐸"],
+  ["老虎","🐯"],["獅子","🦁"],["大象","🐘"],["長頸鹿","🦒"],["猴子","🐵"],["小豬","🐷"],
+  ["水牛","🐮"],["駿馬","🐴"],["綿羊","🐑"],["公雞","🐔"],["鴨子","🦆"],["烏龜","🐢"],
+  ["章魚","🐙"],["螃蟹","🦀"],["蝴蝶","🦋"],["蜜蜂","🐝"],["野狼","🐺"],["棕熊","🐻"],
+  ["黑貓","🐈‍⬛"],["白貓","🐱"],["斑馬","🦓"],["河狸","🦫"],["刺蝟","🦔"],["松鼠","🐿️"]
+];
+var FIRST_NAMES = ["阿福","小丸","豆豆","包子","奶茶","布丁","麻糬","湯圓","花生","芝麻","芋圓","珍珠",
+  "冬瓜","番薯","玉米","南瓜","西瓜","芒果","鳳梨","草莓","藍莓","檸檬","橘子","蘋果","香蕉","葡萄",
+  "桃子","櫻桃","栗子","核桃","杏仁","腰果","松子","瓜子","蝦餃","燒賣","餛飩","湯包","鍋貼","春捲",
+  "蘿蔔","青菜","豆腐","豆干","滷蛋","雞腿","排骨","肉圓","碗粿","米糕","油條","豆漿","紅茶","綠茶",
+  "咖啡","可可","牛奶","起司","奶油","蜂蜜","黑糖","年糕","發糕","壽桃","鳳梨酥","蛋黃酥","太陽餅",
+  "鐵蛋","茶葉蛋","皮蛋","鹹蛋","貢丸","魚丸","花枝丸","甜不辣","米血","大腸","小腸","粉腸","豬血糕",
+  "臭豆腐","蚵仔煎","大腸包小腸","雞排","鹹酥雞","地瓜球","白糖粿","燒仙草","愛玉","粉圓","仙草","杏仁茶"];
+var QUOTES = {
+  draft:["選秀這種事，本貓看人很準的。眼睛瞇一下，就知道誰有冠軍相。","新秀便宜又好用，就像紙箱一樣，免費的最好。","不要只看現在的能力，潛力才是重點。跟本貓的肚子一樣，會長大的。"],
+  freeagent:["自由球員市場就是菜市場，出價前先想想錢包。錢包跟罐罐一樣，要省著用。","別隊 GM 也在搶人，手腳慢就只能看別人抱走好球員。","出價太低會被拒絕的，球員也是有自尊的，跟貓一樣。"],
+  season:["60 場比賽，慢慢打。本貓先睡一場，醒來應該就贏了。","輸球不要慌，贏球不要飄。沙發還在，冠軍還在路上。","今天的先發名單本貓看過了，嗯，可以。罐罐準備好慶功。"],
+  playoffs:["季後賽了！本貓的尾巴都豎起來了，這是認真的意思。","一場都不能大意，冠軍獎盃要放沙發旁邊，剛好當枕頭。"],
+  champion:["冠軍！本貓就說看人很準吧。獎盃放好，本貓要睡在上面。","這一季辛苦了，先開罐罐，再談續約。順序很重要。"],
+  renew:["續約就是談感情加談錢，兩樣都要顧。跟養貓一樣。","談不攏的就放他走，強留的貓不會抓老鼠。"]
+};
+var PHASE_LABEL = {draft:"選秀", freeagent:"自由球員市場", season:"例行賽", playoffs:"季後賽", champion:"冠軍誕生", renew:"休賽季續約"};
+var SAVE_KEY = "meatbun-baseball-v1";
+var MAX_ROSTER = 18;
+
+/* ================= 工具 ================= */
+function rnd(a,b){ return a + Math.random()*(b-a); }
+function ri(a,b){ return Math.floor(rnd(a,b+1)); }
+function choice(arr){ return arr[Math.floor(Math.random()*arr.length)]; }
+function clamp(v,a,b){ return Math.max(a, Math.min(b, v)); }
+function shuffle(arr){ var a=arr.slice(); for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=a[i];a[i]=a[j];a[j]=t; } return a; }
+function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;"); }
+function money(n){ return n + " 萬"; }
+function poisson(lambda){
+  var L = Math.exp(-lambda), k = 0, p = 1;
+  do { k++; p *= Math.random(); } while (p > L && k < 20);
+  return k - 1;
+}
+
+/* ================= 狀態 ================= */
+var S = null;
+var ui = { tab:"main", draftPos:"全部", faPos:"全部", rosterSort:"ovr", confirmRelease:null };
+
+function capFor(season){ return 1750 + (season-1)*50; }
+
+function newGame(){
+  S = {
+    version:1, season:1, phase:"draft", nextId:1,
+    teams: TEAM_DEFS.map(function(d,i){ return {id:i, name:d.name, emoji:d.emoji, gm:d.gm, w:0,l:0,rf:0,ra:0,streak:0}; }),
+    players: [], draft:null, faPool:[], faCounters:{},
+    schedule:[], currentRound:0, lastBroadcast:null, lastResults:[], playerResults:[],
+    playoffs:null, championId:null, awards:null, renewResolved:{},
+    news:[], msg:null
+  };
+  // 初始名單：每隊 12 人
+  var basePos = ["投手","投手","投手","捕手","一壘","二壘","三壘","游擊","左外","中外","右外","捕手"];
+  S.teams.forEach(function(t){
+    var talent = t.id===0 ? 73 : rnd(70,76);
+    basePos.forEach(function(pos){
+      var p = genPlayer({pos:pos, age:ri(23,34), talent:talent + rnd(-6,6)});
+      p.teamId = t.id;
+      p.salary = salaryFromOverall(p.ovr, p.age);
+      p.contractYears = ri(1,3);
+      S.players.push(p);
+    });
+    // 薪資超限就等比例下修
+    var pay = payroll(t.id), cap = capFor(1);
+    if (pay > cap*0.92){
+      roster(t.id).forEach(function(p){ p.salary = Math.max(25, Math.round(p.salary*cap*0.92/pay/5)*5); });
+    }
+  });
+  addNews("幻想動物棒球聯盟成立！12 支動物球隊蓄勢待發，黑貓肉包隊 GM 胖包表示：「本貓看人很準的。」");
+  startDraft();
+  save();
+}
+
+function save(){ try{ localStorage.setItem(SAVE_KEY, JSON.stringify(S)); }catch(e){} }
+function load(){
+  try{
+    var raw = localStorage.getItem(SAVE_KEY);
+    if(!raw) return false;
+    var data = JSON.parse(raw);
+    if(!data || data.version!==1 || !data.teams || data.teams.length!==12) return false;
+    S = data; return true;
+  }catch(e){ return false; }
+}
+
+function roster(teamId){ return S.players.filter(function(p){ return p.teamId===teamId; }); }
+function payroll(teamId){ return roster(teamId).reduce(function(s,p){ return s+p.salary; },0); }
+function playerById(id){ return S.players.find(function(p){ return p.id===id; }); }
+function teamName(id){ var t=S.teams[id]; return t.emoji+" "+t.name; }
+function addNews(text){ S.news.unshift({season:S.season, text:text}); if(S.news.length>90) S.news.length=90; }
+function setMsg(text,type){ S.msg = {text:text, type:type||"info"}; }
+
+/* ================= 球員生成 ================= */
+function genPlayer(opts){
+  opts = opts||{};
+  var pos = opts.pos || choice(POSITIONS);
+  var age = opts.age!=null ? opts.age : ri(20,34);
+  var talent = opts.talent!=null ? opts.talent : rnd(66,80);
+  function r(mod){ return Math.round(clamp(talent + mod + rnd(-9,9), 35, 99)); }
+  var ratings;
+  if (pos==="投手"){
+    ratings = {hit:r(-24), power:r(-26), speed:r(-8), def:r(-4), pitch:r(6)};
+  } else {
+    ratings = {hit:r(2), power:r(0), speed:r(0), def:r(0), pitch:r(-30)};
+    if(pos==="一壘"){ ratings.power=r(8); ratings.speed=r(-10); ratings.def=r(-4); }
+    if(pos==="捕手"){ ratings.def=r(8); ratings.speed=r(-12); ratings.power=r(2); }
+    if(pos==="游擊"||pos==="二壘"){ ratings.def=r(8); ratings.speed=r(6); ratings.power=r(-6); }
+    if(pos==="中外"){ ratings.speed=r(10); ratings.def=r(7); }
+    if(pos==="三壘"){ ratings.power=r(6); ratings.def=r(3); }
+    if(pos==="左外"||pos==="右外"){ ratings.power=r(5); ratings.hit=r(4); }
+  }
+  var sp = choice(SPECIES);
+  var name, guard=0;
+  do { name = choice(FIRST_NAMES); guard++; }
+  while (guard<40 && S && S.players.some(function(p){ return p.name===name && p.species===sp[0]; }));
+  var p = {
+    id: S ? S.nextId++ : ri(1,999999),
+    name:name, species:sp[0], emoji:sp[1], pos:pos, age:age,
+    ratings:ratings, ovr:0,
+    potential: Math.round(clamp(talent + rnd(2,16), 55, 99)),
+    salary:0, contractYears:0, teamId:null, asking:0,
+    stats:{g:0,ab:0,h:0,hr:0,rbi:0,sb:0,w:0,l:0,k:0}
+  };
+  p.ovr = calcOvr(p);
+  return p;
+}
+function calcOvr(p){
+  var r=p.ratings, v;
+  if(p.pos==="投手") v = r.pitch*0.72 + r.def*0.16 + r.speed*0.12;
+  else v = r.hit*0.36 + r.power*0.24 + r.speed*0.15 + r.def*0.25;
+  return Math.round(clamp(v,30,99));
+}
+function salaryFromOverall(ovr, age){
+  var base = (ovr-52)*4.2;
+  if(age>=35) base*=0.82; else if(age<=24) base*=0.9;
+  return Math.max(25, Math.round((base + rnd(-8,14))/5)*5);
+}
+function demandOf(p){
+  var perf = 0;
+  if(p.pos!=="投手") perf = p.stats.hr*1.2 + p.stats.rbi*0.25;
+  else perf = p.stats.w*4 + p.stats.k*0.12;
+  return Math.max(30, Math.round((salaryFromOverall(p.ovr,p.age) + perf)/5)*5);
+}
+
+/* ================= 選秀 ================= */
+function startDraft(){
+  S.phase = "draft";
+  var pool = [];
+  for(var i=0;i<42;i++){
+    var pos = i<12 ? "投手" : choice(POSITIONS.slice(1));
+    var p = genPlayer({pos:pos, age:ri(18,22), talent:rnd(53,71)});
+    p.potential = Math.round(clamp(p.ovr + rnd(6,22), 62, 97));
+    p.teamId = null;
+    S.players.push(p);
+    pool.push(p.id);
+  }
+  var order = shuffle(S.teams.map(function(t){return t.id;}));
+  S.draft = {round:1, pickIdx:0, order:order, pool:pool, log:[]};
+  addNews("第 "+S.season+" 季選秀開始！42 名年輕動物新秀等待被挑走。");
+  advanceDraftAI();
+}
+function draftOrderForRound(round){
+  return round%2===1 ? S.draft.order : S.draft.order.slice().reverse();
+}
+function draftPickSalary(round){ return [0,60,45,30][round] || 30; }
+function aiDraftScore(teamId, p){
+  var have = roster(teamId).filter(function(x){return x.pos===p.pos;}).length;
+  var need = have===0 ? 14 : have===1 ? 6 : have===2 ? 0 : -8;
+  return p.ovr + p.potential*0.38 + need + rnd(0,7);
+}
+function makeDraftPick(teamId, playerId){
+  var p = playerById(playerId);
+  p.teamId = teamId;
+  p.salary = draftPickSalary(S.draft.round);
+  p.contractYears = 3;
+  S.draft.pool = S.draft.pool.filter(function(id){return id!==playerId;});
+  var line = "第 "+S.draft.round+" 輪："+teamName(teamId)+" 選了 "+p.emoji+" "+p.name+"（"+p.species+"・"+p.pos+"，能力 "+p.ovr+"，潛力 "+p.potential+"）";
+  S.draft.log.unshift(line);
+  if(teamId===0) addNews("肉包隊在選秀第 "+S.draft.round+" 輪選進 "+p.emoji+" "+p.name+"（"+p.pos+"）。胖包：「嗯，這隻有前途。」");
+}
+function advanceDraftAI(){
+  var guard=0;
+  while(S.phase==="draft" && guard++<60){
+    if(S.draft.round>3){ finishDraft(); return; }
+    var order = draftOrderForRound(S.draft.round);
+    if(S.draft.pickIdx>=12){ S.draft.round++; S.draft.pickIdx=0; continue; }
+    var teamId = order[S.draft.pickIdx];
+    if(teamId===0) return; // 等玩家選
+    var best=null, bestScore=-1e9;
+    S.draft.pool.forEach(function(id){
+      var p=playerById(id), sc=aiDraftScore(teamId,p);
+      if(sc>bestScore){ bestScore=sc; best=p; }
+    });
+    if(best) makeDraftPick(teamId, best.id);
+    S.draft.pickIdx++;
+  }
+}
+function playerDraftPick(playerId){
+  if(S.phase!=="draft") return;
+  var order = draftOrderForRound(S.draft.round);
+  if(order[S.draft.pickIdx]!==0) return;
+  var p = playerById(playerId);
+  makeDraftPick(0, playerId);
+  setMsg("🐈‍⬛ 胖包拍板：選進 "+p.emoji+" "+p.name+"（"+p.species+"・"+p.pos+"）！年薪 "+money(p.salary)+"，合約 3 年。","good");
+  S.draft.pickIdx++;
+  advanceDraftAI();
+  save(); render();
+}
+function finishDraft(){
+  // 未被選的新秀進自由球員池
+  S.draft.pool.forEach(function(id){
+    var p=playerById(id);
+    p.asking = Math.max(30, Math.round(salaryFromOverall(p.ovr,p.age)*0.8/5)*5);
+    if(S.faPool.indexOf(id)<0) S.faPool.push(id);
+  });
+  S.draft = null;
+  startFreeAgency();
+}
+/* ================= 自由球員 ================= */
+function startFreeAgency(){
+  S.phase = "freeagent";
+  // 市場瘦身：舊自由球員只留最好的 24 人，其餘淡出聯盟
+  S.faPool = S.faPool.map(playerById).filter(function(p){return p && p.teamId===null;})
+    .sort(function(a,b){return b.ovr-a.ovr;}).slice(0,24)
+    .map(function(p){return p.id;});
+  // 補進一批資深自由球員
+  for(var i=0;i<16;i++){
+    var pos = i<5 ? "投手" : choice(POSITIONS.slice(1));
+    var p = genPlayer({pos:pos, age:ri(26,36), talent:rnd(66,86)});
+    p.teamId = null;
+    p.asking = Math.max(30, Math.round(salaryFromOverall(p.ovr,p.age)*rnd(0.95,1.15)/5)*5);
+    S.players.push(p);
+    S.faPool.push(p.id);
+  }
+  S.faCounters = {};
+  addNews("自由球員市場開市！"+S.faPool.length+" 名球員待價而沽，各隊 GM 磨爪霍霍。");
+  setMsg("選秀結束，自由球員市場開市！到「自由球員」分頁出價搶人，或直接結束市場開季。別隊 GM 也在盯著好球員喔。","info");
+  ui.tab = "fa";
+}
+function signPlayer(teamId, p, salary, years){
+  p.teamId = teamId; p.salary = salary; p.contractYears = years;
+  S.faPool = S.faPool.filter(function(id){return id!==p.id;});
+  delete S.faCounters[p.id];
+}
+function proposeFA(playerId){
+  var p = playerById(playerId);
+  if(!p || S.faPool.indexOf(playerId)<0) return;
+  var salary = parseInt(document.getElementById("offer-"+playerId).value,10);
+  var years = parseInt(document.getElementById("years-"+playerId).value,10);
+  if(isNaN(salary) || salary<20){ setMsg("出價至少要 20 萬啦，這樣球員會以為你在開玩笑。","bad"); save(); render(); return; }
+  if(roster(0).length>=MAX_ROSTER){ setMsg("名單已經滿 "+MAX_ROSTER+" 人了，先釋出一位球員再簽新的。","bad"); save(); render(); return; }
+  var room = capFor(S.season) - payroll(0);
+  if(salary>room){ setMsg("薪資上限只剩 "+money(room)+" 空間，出不起 "+money(salary)+"。胖包的錢包在哭。","bad"); save(); render(); return; }
+
+  var asking = p.asking || demandOf(p);
+  var aiBest = asking * rnd(0.82, p.ovr>=84 ? 1.28 : 1.14);
+  var threshold = Math.max(asking, aiBest*0.98);
+  var value = salary + (years-1)*4;
+
+  if(value >= threshold){
+    signPlayer(0,p,salary,years);
+    setMsg("🎉 簽下了！"+p.emoji+" "+p.name+"（"+p.pos+"）以年薪 "+money(salary)+"、"+years+" 年約加入肉包隊。胖包：「本貓出手，沒有搶不到的。」","good");
+    addNews("肉包隊簽下自由球員 "+p.emoji+" "+p.name+"（"+p.pos+"），年薪 "+money(salary)+"，合約 "+years+" 年。");
+  } else if(value >= threshold*0.86){
+    var counter = Math.ceil(threshold/5)*5;
+    S.faCounters[playerId] = {salary:counter, years:years};
+    setMsg("🤔 "+p.emoji+" "+p.name+" 的經紀人還價：「年薪 "+money(counter)+"、"+years+" 年，我們就簽。」要接受嗎？（在球員卡上按接受）","info");
+  } else {
+    delete S.faCounters[playerId];
+    if(Math.random()<0.5){
+      var rivals = S.teams.filter(function(t){ return t.id!==0 && roster(t.id).length<MAX_ROSTER && payroll(t.id)+asking<=capFor(S.season); });
+      if(rivals.length){
+        var t = choice(rivals);
+        signPlayer(t.id,p,Math.round(asking/5)*5,ri(1,3));
+        setMsg("💔 出價太低，"+p.emoji+" "+p.name+" 轉頭就被 "+teamName(t.id)+" 簽走了。胖包：「……本貓剛剛在睡覺，不算。」","bad");
+        addNews(teamName(t.id)+" 簽下自由球員 "+p.emoji+" "+p.name+"（"+p.pos+"）。");
+        save(); render(); return;
+      }
+    }
+    p.asking = Math.max(30, Math.round(asking*0.95/5)*5);
+    setMsg("🙅 "+p.emoji+" "+p.name+" 拒絕了你的出價（行情約 "+money(asking)+"）。他還在市場上，可以加價再談。","bad");
+  }
+  save(); render();
+}
+function acceptCounter(playerId){
+  var p = playerById(playerId), c = S.faCounters[playerId];
+  if(!p||!c) return;
+  var room = capFor(S.season) - payroll(0);
+  if(c.salary>room){ setMsg("薪資空間只剩 "+money(room)+"，付不起還價的 "+money(c.salary)+"。先釋出球員清空間吧。","bad"); save(); render(); return; }
+  if(roster(0).length>=MAX_ROSTER){ setMsg("名單已滿，先釋出一位球員。","bad"); save(); render(); return; }
+  signPlayer(0,p,c.salary,c.years);
+  setMsg("🤝 成交！"+p.emoji+" "+p.name+" 以年薪 "+money(c.salary)+"、"+c.years+" 年約加入肉包隊。","good");
+  addNews("肉包隊簽下自由球員 "+p.emoji+" "+p.name+"（"+p.pos+"），年薪 "+money(c.salary)+"，合約 "+c.years+" 年。");
+  save(); render();
+}
+function aiSignFreeAgents(){
+  var pool = S.faPool.map(playerById).filter(Boolean).sort(function(a,b){return b.ovr-a.ovr;});
+  pool.forEach(function(p){
+    if(p.ovr<64 && Math.random()<0.6) return; // 弱的留著
+    var cands = S.teams.filter(function(t){
+      return t.id!==0 && roster(t.id).length<16 && payroll(t.id)+(p.asking||60)<=capFor(S.season);
+    });
+    if(!cands.length) return;
+    cands.sort(function(a,b){
+      var na = roster(a.id).filter(function(x){return x.pos===p.pos;}).length;
+      var nb = roster(b.id).filter(function(x){return x.pos===p.pos;}).length;
+      return na-nb || payroll(a.id)-payroll(b.id);
+    });
+    var t = cands[0];
+    if(Math.random()<0.85){
+      signPlayer(t.id,p,Math.round((p.asking||60)/5)*5,ri(1,3));
+      if(p.ovr>=80) addNews(teamName(t.id)+" 搶下大咖自由球員 "+p.emoji+" "+p.name+"（"+p.pos+"，能力 "+p.ovr+"）！");
+    }
+  });
+}
+function endFreeAgency(){
+  aiSignFreeAgents();
+  // 名單不足 12 人的隊伍自動補便宜球員
+  S.teams.forEach(function(t){
+    var guard=0;
+    while(roster(t.id).length<12 && guard++<10){
+      var cheap = S.faPool.map(playerById).filter(Boolean)
+        .filter(function(p){return payroll(t.id)+(p.asking||40)<=capFor(S.season);})
+        .sort(function(a,b){return (a.asking||40)-(b.asking||40);})[0];
+      if(cheap){ signPlayer(t.id,cheap,Math.round((cheap.asking||40)/5)*5,1); }
+      else {
+        var p = genPlayer({age:ri(22,30), talent:rnd(58,68)});
+        p.salary=30; p.contractYears=1; p.teamId=t.id;
+        S.players.push(p);
+      }
+    }
+  });
+  startSeason();
+  save(); render();
+}
+
+/* ================= 球季 ================= */
+function buildSchedule(){
+  var ids = S.teams.map(function(t){return t.id;});
+  var rounds = [];
+  for(var cycle=0; cycle<6 && rounds.length<60; cycle++){
+    var arr = shuffle(ids);
+    for(var r=0;r<11 && rounds.length<60;r++){
+      var games=[];
+      for(var i=0;i<6;i++){
+        var a=arr[i], b=arr[11-i];
+        var homeFirst = (r+i+cycle)%2===0;
+        games.push({home:homeFirst?a:b, away:homeFirst?b:a, hs:null, as:null});
+      }
+      rounds.push(games);
+      arr = [arr[0]].concat([arr[11]]).concat(arr.slice(1,11));
+    }
+  }
+  return rounds;
+}
+function startSeason(){
+  S.phase = "season";
+  S.teams.forEach(function(t){ t.w=0;t.l=0;t.rf=0;t.ra=0;t.streak=0; });
+  S.players.forEach(function(p){ p.stats={g:0,ab:0,h:0,hr:0,rbi:0,sb:0,w:0,l:0,k:0}; });
+  S.schedule = buildSchedule();
+  S.currentRound = 0;
+  S.lastBroadcast = null; S.lastResults = []; S.playerResults = [];
+  S.championId = null; S.awards = null; S.playoffs = null;
+  addNews("第 "+S.season+" 季例行賽開打！每隊 60 場，肉包隊目標：總冠軍（和慶功罐罐）。");
+  setMsg("🏟️ 第 "+S.season+" 季開打！60 場例行賽，前 6 名晉級季後賽。按「打下一場」開始。","info");
+  ui.tab = "main";
+}
+function teamStrength(teamId){
+  var r = roster(teamId);
+  var batters = r.filter(function(p){return p.pos!=="投手";}).sort(function(a,b){return b.ovr-a.ovr;}).slice(0,9);
+  var pitchers = r.filter(function(p){return p.pos==="投手";}).sort(function(a,b){return b.ratings.pitch-a.ratings.pitch;}).slice(0,3);
+  function avg(list,f){ return list.length? list.reduce(function(s,p){return s+f(p);},0)/list.length : 60; }
+  return {
+    off: avg(batters,function(p){return p.ratings.hit*0.55+p.ratings.power*0.45;}),
+    pitch: avg(pitchers,function(p){return p.ratings.pitch;}),
+    def: avg(batters,function(p){return p.ratings.def;}),
+    batters:batters, pitchers:pitchers
+  };
+}
+function simGame(homeId, awayId){
+  var H = teamStrength(homeId), A = teamStrength(awayId);
+  function expRuns(off, oppPitch, oppDef, home){
+    return clamp(4.35 + (off-72)*0.10 - (oppPitch-72)*0.085 - (oppDef-72)*0.03 + (home?0.18:0), 0.6, 11);
+  }
+  var hs = poisson(expRuns(H.off, A.pitch, A.def, true));
+  var as = poisson(expRuns(A.off, H.pitch, H.def, false));
+  var extra = 0;
+  while(hs===as){ extra++; if(Math.random()<0.52) hs++; else as++; if(extra>6){ hs++; break; } }
+  applyStats(homeId, hs, as, H, hs>as);
+  applyStats(awayId, as, hs, A, as>hs);
+  var ht=S.teams[homeId], at=S.teams[awayId];
+  ht.rf+=hs; ht.ra+=as; at.rf+=as; at.ra+=hs;
+  if(hs>as){ ht.w++; at.l++; ht.streak=ht.streak>0?ht.streak+1:1; at.streak=at.streak<0?at.streak-1:-1; }
+  else { at.w++; ht.l++; at.streak=at.streak>0?at.streak+1:1; ht.streak=ht.streak<0?ht.streak-1:-1; }
+  return {home:homeId, away:awayId, hs:hs, as:as, extra:extra};
+}
+function applyStats(teamId, runs, oppRuns, str, won){
+  var hits = Math.max(runs, Math.round(runs*rnd(1.2,1.9) + rnd(0,4)));
+  var hrs = 0;
+  str.batters.forEach(function(p){ p.stats.g++; p.stats.ab += ri(3,5); });
+  for(var i=0;i<hits;i++){
+    var weights = str.batters.map(function(p){ return Math.max(5, p.ratings.hit-40); });
+    var batter = weightedPick(str.batters, weights);
+    if(!batter) break;
+    batter.stats.h++;
+    if(Math.random() < clamp((batter.ratings.power-55)/160, 0.01, 0.22) && hrs<runs){
+      batter.stats.hr++; hrs++;
+      batter.stats.rbi += ri(1, Math.min(4, runs));
+    } else if(Math.random()<0.45 && runs>0){
+      batter.stats.rbi += 1;
+    }
+    if(Math.random() < clamp((batter.ratings.speed-60)/220, 0, 0.16)) batter.stats.sb++;
+  }
+  if(str.pitchers.length){
+    var ace = str.pitchers[0];
+    ace.stats.g++;
+    ace.stats.k += Math.max(0, Math.round((ace.ratings.pitch-55)/6 + rnd(-2,4)));
+    if(won) ace.stats.w++; else ace.stats.l++;
+  }
+}
+function weightedPick(list, weights){
+  var total = weights.reduce(function(s,w){return s+w;},0);
+  var x = Math.random()*total;
+  for(var i=0;i<list.length;i++){ x-=weights[i]; if(x<=0) return list[i]; }
+  return list[list.length-1];
+}
+function makeBroadcast(g){
+  var myHome = g.home===0;
+  var myScore = myHome?g.hs:g.as, oppScore = myHome?g.as:g.hs;
+  var oppId = myHome?g.away:g.home;
+  var won = myScore>oppScore;
+  function lineScore(total){
+    var innings = [0,0,0,0,0,0,0,0,0];
+    for(var i=0;i<total;i++) innings[ri(0,8)]++;
+    return innings;
+  }
+  var plays = [];
+  var myBatters = roster(0).filter(function(p){return p.pos!=="投手";});
+  var oppBatters = roster(oppId).filter(function(p){return p.pos!=="投手";});
+  var myPitcher = roster(0).filter(function(p){return p.pos==="投手";}).sort(function(a,b){return b.ratings.pitch-a.ratings.pitch;})[0];
+  var templates = [
+    function(){ var p=choice(myBatters); return "💥 "+p.emoji+" "+p.name+" 一棒把球轟出牆外！全場動物都站起來了（樹懶慢慢站）。"; },
+    function(){ var p=choice(myBatters); return "🏃 "+p.emoji+" "+p.name+" 盜壘成功，滑壘姿勢跟搶紙箱一樣俐落。"; },
+    function(){ var p=choice(myBatters); return "🎯 "+p.emoji+" "+p.name+" 敲出穿越安打，送回關鍵分數。胖包在休息區點了點頭。"; },
+    function(){ return myPitcher ? "🔥 先發投手 "+myPitcher.emoji+" "+myPitcher.name+" 連飆三振，對手打者一臉問號。" : "🔥 投手群聯手封鎖對手打線。"; },
+    function(){ var p=choice(oppBatters); return "😱 對手 "+p.emoji+" "+p.name+" 擊出深遠飛球……還好被接殺，胖包的心臟差點跳出來。"; },
+    function(){ var p=choice(oppBatters); return "⚠️ "+p.emoji+" "+p.name+" 為對手打回分數，休息區氣氛一度凝重。"; },
+    function(){ var p=choice(myBatters); return "🧤 "+p.emoji+" "+p.name+" 飛撲接殺！守備美技，全場歡呼。"; },
+    function(){ var p=choice(myBatters); return "🍀 "+p.emoji+" "+p.name+" 選到四壞球保送，耐心跟等罐罐開封一樣。"; }
+  ];
+  var used = shuffle(templates).slice(0,4);
+  used.forEach(function(fn){ try{ plays.push(fn()); }catch(e){} });
+  if(g.extra>0) plays.push("⏱️ 比賽打到延長賽，第 "+(9+g.extra)+" 局才分出勝負，胖包都睡醒了。");
+  plays.push(won ? "🎉 終場肉包隊獲勝！胖包宣布：今晚加菜。" : "😿 終場落敗。胖包：「沒關係，罐罐照吃，明天再贏回來。」");
+  return {
+    title:"第 "+(S.currentRound)+" 場・"+teamName(g.away)+" vs "+teamName(g.home),
+    final: S.teams[g.away].name+" "+g.as+" : "+g.hs+" "+S.teams[g.home].name,
+    awayLine: lineScore(g.as), homeLine: lineScore(g.hs),
+    awayId:g.away, homeId:g.home, as:g.as, hs:g.hs, won:won, plays:plays
+  };
+}
+function simRounds(n){
+  if(S.phase!=="season") return;
+  var played = 0;
+  while(played<n && S.currentRound<60){
+    var games = S.schedule[S.currentRound];
+    var results = [];
+    var myGame = null;
+    games.forEach(function(g){
+      var r = simGame(g.home, g.away);
+      g.hs=r.hs; g.as=r.as;
+      results.push(r);
+      if(g.home===0||g.away===0) myGame=r;
+    });
+    S.currentRound++;
+    played++;
+    S.lastResults = results;
+    if(myGame){
+      var myHome = myGame.home===0;
+      var ms = myHome?myGame.hs:myGame.as, os = myHome?myGame.as:myGame.hs;
+      S.playerResults.unshift({round:S.currentRound, opp:myHome?myGame.away:myGame.home, ms:ms, os:os, home:myHome});
+      if(played===n || S.currentRound>=60) S.lastBroadcast = makeBroadcast(myGame);
+    }
+  }
+  var me = S.teams[0];
+  if(S.currentRound>=60){
+    addNews("例行賽結束！肉包隊 "+me.w+" 勝 "+me.l+" 敗。季後賽名單出爐，前 6 名晉級。");
+    startPlayoffs();
+  } else {
+    setMsg("已打完 "+S.currentRound+" / 60 場，肉包隊目前 "+me.w+" 勝 "+me.l+" 敗，排名第 "+myRank()+"。","info");
+  }
+  save(); render();
+}
+function standings(){
+  return S.teams.slice().sort(function(a,b){
+    return (b.w-a.w) || (a.l-b.l) || ((b.rf-b.ra)-(a.rf-a.ra));
+  });
+}
+function myRank(){
+  var st = standings();
+  for(var i=0;i<st.length;i++) if(st[i].id===0) return i+1;
+  return 12;
+}
+function nextOpponent(){
+  if(S.phase!=="season" || S.currentRound>=60) return null;
+  var games = S.schedule[S.currentRound];
+  for(var i=0;i<games.length;i++){
+    if(games[i].home===0) return {opp:games[i].away, home:true};
+    if(games[i].away===0) return {opp:games[i].home, home:false};
+  }
+  return null;
+}
+/* ================= 季後賽 ================= */
+function startPlayoffs(){
+  S.phase = "playoffs";
+  var seeds = standings().slice(0,6).map(function(t){return t.id;});
+  S.playoffs = {
+    seeds:seeds, stage:"外卡戰",
+    series:[
+      {stage:"外卡戰", a:seeds[2], b:seeds[5], wa:0, wb:0, target:2, games:[]},
+      {stage:"外卡戰", a:seeds[3], b:seeds[4], wa:0, wb:0, target:2, games:[]}
+    ]
+  };
+  var inPlayoffs = seeds.indexOf(0)>=0;
+  setMsg(inPlayoffs
+    ? "🎉 例行賽結束，肉包隊以第 "+(seeds.indexOf(0)+1)+" 種子晉級季後賽！胖包：「冠軍獎盃，本貓來了。」"
+    : "😿 例行賽結束，肉包隊排名第 "+myRank()+"，無緣季後賽。可以繼續模擬看誰奪冠，或檢討明年再來。",
+    inPlayoffs?"good":"bad");
+  ui.tab = "main";
+}
+function seriesWinner(s){ return s.wa>=s.target ? s.a : s.wb>=s.target ? s.b : null; }
+function simPlayoffGame(){
+  if(S.phase!=="playoffs") return;
+  var po = S.playoffs;
+  var s = po.series.find(function(x){ return x.stage===po.stage && seriesWinner(x)===null; });
+  if(!s){ advancePlayoffStage(); save(); render(); return; }
+  var gameNo = s.games.length+1;
+  var home = gameNo%2===1 ? s.a : s.b;
+  var away = home===s.a ? s.b : s.a;
+  var r = simGame(home, away);
+  s.games.push(r);
+  if(r.hs>r.as){ if(home===s.a) s.wa++; else s.wb++; }
+  else { if(away===s.a) s.wa++; else s.wb++; }
+  if(home===0||away===0) S.lastBroadcast = makeBroadcast(r);
+  var winner = seriesWinner(s);
+  if(winner!==null){
+    addNews(po.stage+"："+teamName(winner)+" 晉級！（系列賽 "+s.wa+"："+s.wb+"）");
+    setMsg("🏆 "+teamName(winner)+" 贏下"+po.stage+"系列賽（"+s.wa+"："+s.wb+"）！","good");
+  } else {
+    setMsg(po.stage+"第 "+gameNo+" 戰："+S.teams[away].name+" "+r.as+"："+r.hs+" "+S.teams[home].name+"，系列賽 "+s.wa+"："+s.wb+"。","info");
+  }
+  var stageDone = po.series.filter(function(x){return x.stage===po.stage;})
+    .every(function(x){return seriesWinner(x)!==null;});
+  if(stageDone) advancePlayoffStage();
+  save(); render();
+}
+function advancePlayoffStage(){
+  var po = S.playoffs;
+  var winners = po.series.filter(function(x){return x.stage===po.stage;}).map(seriesWinner);
+  if(po.stage==="外卡戰"){
+    po.stage = "準決賽";
+    // 第1種子對外卡勝者中種子較低者
+    var sorted = winners.slice().sort(function(a,b){ return po.seeds.indexOf(b)-po.seeds.indexOf(a); });
+    po.series.push({stage:"準決賽", a:po.seeds[0], b:sorted[0], wa:0, wb:0, target:2, games:[]});
+    po.series.push({stage:"準決賽", a:po.seeds[1], b:sorted[1], wa:0, wb:0, target:2, games:[]});
+    setMsg("準決賽對戰出爐："+teamName(po.seeds[0])+" vs "+teamName(sorted[0])+"、"+teamName(po.seeds[1])+" vs "+teamName(sorted[1])+"。","info");
+  } else if(po.stage==="準決賽"){
+    po.stage = "總冠軍賽";
+    po.series.push({stage:"總冠軍賽", a:winners[0], b:winners[1], wa:0, wb:0, target:3, games:[]});
+    setMsg("👑 總冠軍賽："+teamName(winners[0])+" vs "+teamName(winners[1])+"，5 戰 3 勝！","info");
+    addNews("總冠軍賽對戰："+teamName(winners[0])+" vs "+teamName(winners[1])+"。");
+  } else if(po.stage==="總冠軍賽"){
+    finishSeason(winners[0]);
+  }
+}
+function simAllPlayoffs(){
+  var guard=0;
+  while(S.phase==="playoffs" && guard++<40){
+    var before = S.phase;
+    simPlayoffGameSilent();
+    if(before!==S.phase) break;
+  }
+  save(); render();
+}
+function simPlayoffGameSilent(){
+  // 與 simPlayoffGame 相同邏輯但不 render（供快速模擬）
+  var po = S.playoffs;
+  var s = po.series.find(function(x){ return x.stage===po.stage && seriesWinner(x)===null; });
+  if(!s){ advancePlayoffStage(); return; }
+  var gameNo = s.games.length+1;
+  var home = gameNo%2===1 ? s.a : s.b;
+  var away = home===s.a ? s.b : s.a;
+  var r = simGame(home, away);
+  s.games.push(r);
+  if(r.hs>r.as){ if(home===s.a) s.wa++; else s.wb++; }
+  else { if(away===s.a) s.wa++; else s.wb++; }
+  if(home===0||away===0) S.lastBroadcast = makeBroadcast(r);
+  var stageDone = po.series.filter(function(x){return x.stage===po.stage;})
+    .every(function(x){return seriesWinner(x)!==null;});
+  if(stageDone) advancePlayoffStage();
+}
+function finishSeason(championId){
+  S.championId = championId;
+  S.phase = "champion";
+  var batters = S.players.filter(function(p){return p.teamId!==null && p.pos!=="投手" && p.stats.g>10;});
+  var pitchers = S.players.filter(function(p){return p.teamId!==null && p.pos==="投手" && p.stats.g>5;});
+  function top(list, score){ return list.slice().sort(function(a,b){return score(b)-score(a);})[0] || null; }
+  S.awards = {
+    mvp: top(batters, function(p){return p.stats.hr*3+p.stats.rbi+p.stats.h*0.6;}),
+    hrKing: top(batters, function(p){return p.stats.hr;}),
+    kKing: top(pitchers, function(p){return p.stats.k;}),
+    winKing: top(pitchers, function(p){return p.stats.w;})
+  };
+  addNews("👑 第 "+S.season+" 季總冠軍："+teamName(championId)+"！");
+  setMsg(championId===0
+    ? "👑🏆 肉包隊奪冠！！胖包站在沙發上宣布：「本貓是冠軍 GM！今晚罐罐加倍！」"
+    : "👑 第 "+S.season+" 季冠軍是 "+teamName(championId)+"。胖包：「明年，獎盃換我們抱。」",
+    championId===0?"good":"info");
+  ui.tab = "main";
+}
+
+/* ================= 續約與休賽季 ================= */
+function startRenewal(){
+  S.phase = "renew";
+  S.renewResolved = {};
+  // 所有在隊球員合約年數 -1
+  S.players.forEach(function(p){ if(p.teamId!==null && p.contractYears>0) p.contractYears--; });
+  // 電腦隊處理到期球員：強的續約、弱的釋出進自由市場
+  S.teams.forEach(function(t){
+    if(t.id===0) return;
+    roster(t.id).filter(function(p){return p.contractYears<=0;}).forEach(function(p){
+      var demand = demandOf(p);
+      if(p.ovr>=70 && payroll(t.id)-p.salary+demand<=capFor(S.season+1)){
+        p.salary = demand; p.contractYears = ri(1,3);
+      } else {
+        p.teamId = null; p.asking = demand;
+        if(S.faPool.indexOf(p.id)<0) S.faPool.push(p.id);
+      }
+    });
+  });
+  var expiring = expiringPlayers();
+  addNews("休賽季開始。肉包隊有 "+expiring.length+" 名球員合約到期，等待胖包談續約。");
+  setMsg(expiring.length
+    ? "📝 休賽季續約時間！肉包隊有 "+expiring.length+" 名球員合約到期，逐一出價談新約。談不攏，他們就會變自由球員。"
+    : "📝 休賽季：肉包隊沒有合約到期的球員，全員續留！可以直接進入下一季。","info");
+  ui.tab = "main";
+  save(); render();
+}
+function expiringPlayers(){
+  return roster(0).filter(function(p){return p.contractYears<=0;});
+}
+function proposeRenew(playerId){
+  var p = playerById(playerId);
+  if(!p || p.teamId!==0) return;
+  var salary = parseInt(document.getElementById("offer-"+playerId).value,10);
+  var years = parseInt(document.getElementById("years-"+playerId).value,10);
+  if(isNaN(salary)||salary<20){ setMsg("出價至少 20 萬，太低會傷感情的。","bad"); save(); render(); return; }
+  var room = capFor(S.season+1) - (payroll(0)-p.salary);
+  if(salary>room){ setMsg("下季薪資上限空間只剩 "+money(room)+"，出不起 "+money(salary)+"。","bad"); save(); render(); return; }
+  var demand = demandOf(p);
+  var value = salary + (years-1)*4;
+  if(value >= demand*0.97){
+    p.salary = salary; p.contractYears = years;
+    delete S.faCounters[playerId];
+    setMsg("🤝 續約成功！"+p.emoji+" "+p.name+" 以年薪 "+money(salary)+"、"+years+" 年約續留肉包隊。","good");
+    addNews("肉包隊與 "+p.emoji+" "+p.name+"（"+p.pos+"）續約 "+years+" 年，年薪 "+money(salary)+"。");
+  } else if(value >= demand*0.82){
+    var counter = Math.ceil(demand/5)*5;
+    S.faCounters[playerId] = {salary:counter, years:years, renew:true};
+    setMsg("🤔 "+p.emoji+" "+p.name+" 還價：「年薪 "+money(counter)+"、"+years+" 年，我就留下。」（在球員卡上按接受）","info");
+  } else {
+    p.teamId = null; p.asking = demand;
+    if(S.faPool.indexOf(p.id)<0) S.faPool.push(p.id);
+    delete S.faCounters[playerId];
+    setMsg("💔 出價太低（行情約 "+money(demand)+"），"+p.emoji+" "+p.name+" 心碎離隊，成為自由球員。胖包：「……本貓的心也碎了。」","bad");
+    addNews(p.emoji+" "+p.name+" 與肉包隊續約破局，成為自由球員。");
+  }
+  save(); render();
+}
+function acceptRenewCounter(playerId){
+  var p = playerById(playerId), c = S.faCounters[playerId];
+  if(!p||!c) return;
+  var room = capFor(S.season+1) - (payroll(0)-p.salary);
+  if(c.salary>room){ setMsg("下季薪資空間不足，付不起還價。","bad"); save(); render(); return; }
+  p.salary = c.salary; p.contractYears = c.years;
+  delete S.faCounters[playerId];
+  setMsg("🤝 續約成交！"+p.emoji+" "+p.name+" 以年薪 "+money(c.salary)+"、"+c.years+" 年約續留。","good");
+  addNews("肉包隊與 "+p.emoji+" "+p.name+"（"+p.pos+"）續約 "+c.years+" 年，年薪 "+money(c.salary)+"。");
+  save(); render();
+}
+function letGo(playerId){
+  var p = playerById(playerId);
+  if(!p || p.teamId!==0) return;
+  p.teamId = null; p.asking = demandOf(p);
+  if(S.faPool.indexOf(p.id)<0) S.faPool.push(p.id);
+  delete S.faCounters[playerId];
+  setMsg("👋 放走 "+p.emoji+" "+p.name+"，他成為自由球員。省下的薪資空間可以簽新人。","info");
+  addNews(p.emoji+" "+p.name+" 離開肉包隊，成為自由球員。");
+  save(); render();
+}
+function nextSeason(){
+  // 未續約的到期球員自動變自由球員
+  expiringPlayers().forEach(function(p){
+    p.teamId = null; p.asking = demandOf(p);
+    if(S.faPool.indexOf(p.id)<0) S.faPool.push(p.id);
+    addNews(p.emoji+" "+p.name+" 未與肉包隊續約，成為自由球員。");
+  });
+  S.season++;
+  // 年齡與能力變化、退休
+  var retired = [];
+  S.players.forEach(function(p){
+    if(p.teamId===-1) return;
+    p.age++;
+    var keys = ["hit","power","speed","def","pitch"];
+    keys.forEach(function(k){
+      var delta = 0;
+      if(p.age<=25) delta = rnd(-1, 3.2) + (p.potential-p.ovr)*0.04;
+      else if(p.age<=30) delta = rnd(-1.6, 1.6);
+      else if(p.age<=34) delta = rnd(-3.2, 0.4);
+      else delta = rnd(-5, -0.5);
+      if(k==="speed" && p.age>30) delta -= 1;
+      p.ratings[k] = Math.round(clamp(p.ratings[k]+delta, 30, 99));
+    });
+    p.ovr = calcOvr(p);
+    if(p.age>=40 || (p.age>=37 && p.ovr<58)){
+      if(p.teamId===0) retired.push(p);
+      p.teamId = -1;
+      S.faPool = S.faPool.filter(function(id){return id!==p.id;});
+    }
+  });
+  retired.forEach(function(p){ addNews("🎖️ "+p.emoji+" "+p.name+" 宣布退休，謝謝你為肉包隊的付出！"); });
+  // 清掉太老的自由球員
+  S.faPool = S.faPool.filter(function(id){
+    var p = playerById(id);
+    return p && p.teamId===null && p.age<39;
+  });
+  S.faCounters = {};
+  // 清掉退休與淡出的球員，避免存檔無限長大
+  S.players = S.players.filter(function(p){
+    return (p.teamId!==null && p.teamId>=0) || S.faPool.indexOf(p.id)>=0;
+  });
+  S.teams.forEach(function(t){ t.w=0;t.l=0;t.rf=0;t.ra=0;t.streak=0; });
+  addNews("第 "+S.season+" 季即將開始，薪資上限調整為 "+money(capFor(S.season))+"。");
+  setMsg("🌸 第 "+S.season+" 季開始！先進行選秀補強新血。","info");
+  startDraft();
+  ui.tab = "main";
+  save(); render();
+}
+
+/* ================= 其他操作 ================= */
+function releasePlayer(playerId){
+  var p = playerById(playerId);
+  if(!p || p.teamId!==0) return;
+  if(ui.confirmRelease!==playerId){ ui.confirmRelease=playerId; render(); return; }
+  ui.confirmRelease = null;
+  p.teamId = null; p.asking = demandOf(p);
+  if(S.faPool.indexOf(p.id)<0) S.faPool.push(p.id);
+  setMsg("👋 已釋出 "+p.emoji+" "+p.name+"，釋放 "+money(p.salary)+" 薪資空間。","info");
+  addNews("肉包隊釋出 "+p.emoji+" "+p.name+"（"+p.pos+"）。");
+  save(); render();
+}
+function askRestart(){
+  document.getElementById("modalRoot").innerHTML =
+    '<div class="modal-bg" onclick="if(event.target===this)closeModal()"><div class="modal">'+
+    '<h3>↺ 重新開始新聯盟？</h3>'+
+    '<p class="muted">目前的賽季進度、名單與冠軍紀錄都會清除，回到第 1 季選秀。胖包會假裝沒事，但其實有點捨不得。</p>'+
+    '<div class="btn-row"><button class="btn danger" onclick="doRestart()">確定重新開始</button>'+
+    '<button class="btn ghost" onclick="closeModal()">取消</button></div></div></div>';
+}
+function closeModal(){ document.getElementById("modalRoot").innerHTML=""; }
+function doRestart(){
+  closeModal();
+  try{ localStorage.removeItem(SAVE_KEY); }catch(e){}
+  ui = { tab:"main", draftPos:"全部", faPos:"全部", rosterSort:"ovr", confirmRelease:null };
+  newGame();
+  setMsg("🐈‍⬛ 新聯盟成立！胖包重新坐上 GM 寶座（沙發）。先從選秀開始吧。","info");
+  save(); render();
+}
+function setTab(tab){ ui.tab=tab; ui.confirmRelease=null; render(); window.scrollTo({top:0,behavior:"smooth"}); }
+function setFilter(kind, val){ ui[kind]=val; render(); }
+/* ================= 畫面 ================= */
+function ratingBar(label, v){
+  return '<div class="rating"><span class="rk">'+label+'</span>'+
+    '<span class="rb"><i class="'+(v>=80?"hi":"")+'" style="width:'+v+'%"></i></span>'+
+    '<span class="rv">'+v+'</span></div>';
+}
+function playerCard(p, opts){
+  opts = opts||{};
+  var r = p.ratings;
+  var statsLine = "";
+  if(p.stats && p.stats.g>0){
+    if(p.pos==="投手"){
+      statsLine = '<span>本季 <b>'+p.stats.w+'勝'+p.stats.l+'敗</b></span><span>三振 <b>'+p.stats.k+'</b></span>';
+    } else {
+      var avg = p.stats.ab? (p.stats.h/p.stats.ab).toFixed(3).replace(/^0/,"") : ".000";
+      statsLine = '<span>打擊率 <b>'+avg+'</b></span><span>全壘打 <b>'+p.stats.hr+'</b></span><span>打點 <b>'+p.stats.rbi+'</b></span><span>盜壘 <b>'+p.stats.sb+'</b></span>';
+    }
+  }
+  var contractLine = "";
+  if(opts.showContract){
+    contractLine = '<span>年薪 <b>'+money(p.salary)+'</b></span><span>合約剩 <b>'+Math.max(0,p.contractYears)+' 年</b></span>';
+  }
+  if(opts.showAsking){
+    contractLine = '<span>行情約 <b>'+money(p.asking||demandOf(p))+'／年</b></span>';
+  }
+  var potLine = p.age<=24 ? '<span>潛力 <b>'+p.potential+'</b></span>' : '';
+  return '<article class="pcard'+(p.teamId===0?" mine":"")+'">'+
+    '<div class="head"><div class="avatar" aria-hidden="true">'+p.emoji+'</div>'+
+    '<div><div class="pname">'+esc(p.name)+' <span class="chip">'+p.pos+' '+POS_SHORT[p.pos]+'</span></div>'+
+    '<div class="psub">'+p.species+'・'+p.age+' 歲</div></div>'+
+    '<div class="ovr"><div class="n'+(p.ovr>=82?" hot":"")+'">'+p.ovr+'</div><div class="k">綜合能力</div></div></div>'+
+    '<div class="ratings">'+
+      ratingBar("打擊",r.hit)+ratingBar("力量",r.power)+
+      ratingBar("速度",r.speed)+ratingBar("守備",r.def)+
+      ratingBar("投球",r.pitch)+
+    '</div>'+
+    '<div class="pfoot">'+contractLine+potLine+statsLine+'</div>'+
+    (opts.footer||"")+
+  '</article>';
+}
+function offerControls(p, kind){
+  var counter = S.faCounters[p.id];
+  var defaultSalary = kind==="renew" ? demandOf(p) : (p.asking||demandOf(p));
+  var html = "";
+  if(counter){
+    html += '<div class="msg info" style="margin-top:11px">🤔 對方還價：年薪 <b>'+money(counter.salary)+'</b>、'+counter.years+' 年'+
+      '<div class="btn-row" style="margin-top:8px"><button class="btn green small-btn" onclick="'+
+      (kind==="renew" ? "acceptRenewCounter("+p.id+")" : "acceptCounter("+p.id+")")+
+      '">接受還價</button></div></div>';
+  }
+  html += '<div class="offer">'+
+    '<label for="offer-'+p.id+'">年薪（萬）</label>'+
+    '<input type="number" id="offer-'+p.id+'" value="'+defaultSalary+'" min="20" step="5" inputmode="numeric">'+
+    '<label for="years-'+p.id+'">年數</label>'+
+    '<select id="years-'+p.id+'"><option value="1">1 年</option><option value="2" selected>2 年</option><option value="3">3 年</option><option value="4">4 年</option></select>'+
+    '<button class="btn small-btn" onclick="'+(kind==="renew"?"proposeRenew("+p.id+")":"proposeFA("+p.id+")")+'">'+
+    (kind==="renew"?"提出續約":"提出提案")+'</button></div>';
+  return html;
+}
+function posFilters(current, kind){
+  var all = ["全部"].concat(POSITIONS);
+  return '<div class="filters" role="group" aria-label="位置篩選">'+all.map(function(pos){
+    return '<button class="fbtn'+(current===pos?" on":"")+'" onclick="setFilter(\''+kind+'\',\''+pos+'\')">'+pos+'</button>';
+  }).join("")+'</div>';
+}
+function msgHtml(){
+  if(!S.msg) return "";
+  return '<div class="msg '+S.msg.type+'" role="status">'+S.msg.text+'</div>';
+}
+function broadcastHtml(){
+  var b = S.lastBroadcast;
+  if(!b) return "";
+  function row(teamId, line, total){
+    var cells = line.map(function(v){return "<div>"+v+"</div>";}).join("");
+    return '<div class="tn">'+S.teams[teamId].emoji+" "+S.teams[teamId].name+'</div>'+cells+'<div class="tot">'+total+'</div>';
+  }
+  var head = '<div class="hd"></div>'+[1,2,3,4,5,6,7,8,9].map(function(i){return '<div class="hd">'+i+'</div>';}).join("")+'<div class="hd">R</div>';
+  return '<section class="cast" aria-label="文字播報"><h3>📻 文字播報・'+esc(b.title)+'</h3>'+
+    '<div class="final">'+esc(b.final)+'</div>'+
+    '<div class="linescore">'+head+row(b.awayId,b.awayLine,b.as)+row(b.homeId,b.homeLine,b.hs)+'</div>'+
+    b.plays.map(function(t){return '<div class="play">'+esc(t)+'</div>';}).join("")+
+  '</section>';
+}
+function resultsHtml(results){
+  if(!results || !results.length) return "";
+  return '<h3>本輪其他戰況</h3>'+results.map(function(r){
+    var mine = r.home===0||r.away===0;
+    var awayWin = r.as>r.hs;
+    return '<div class="result'+(mine?" mine":"")+'"><span>'+
+      (awayWin?"<b>":"")+teamName(r.away)+(awayWin?"</b>":"")+" vs "+
+      (!awayWin?"<b>":"")+teamName(r.home)+(!awayWin?"</b>":"")+
+      '</span><span class="sc">'+r.as+" : "+r.hs+'</span></div>';
+  }).join("");
+}
+function miniStandingsHtml(limit){
+  var st = standings();
+  var rows = st.slice(0,limit||12).map(function(t,i){
+    var gb = i===0 ? "—" : (((st[0].w-t.w)+(t.l-st[0].l))/2).toFixed(1).replace(/\.0$/,"");
+    var pct = (t.w+t.l)? (t.w/(t.w+t.l)).toFixed(3).replace(/^0/,"") : ".000";
+    var streak = t.streak>0 ? "W"+t.streak : t.streak<0 ? "L"+(-t.streak) : "—";
+    var cut = i===6 ? '<div class="cutline"><span>季後賽門檻</span></div>' : "";
+    return cut+'<div class="srow'+(t.id===0?" mine":"")+'">'+
+      '<span>'+(i+1)+'</span><span>'+t.emoji+" "+t.name+(t.id===0?' <span class="chip green">我隊</span>':"")+'</span>'+
+      '<span class="num">'+t.w+'勝</span><span class="num">'+t.l+'敗</span>'+
+      '<span class="num">'+pct+'</span><span class="num hide-m">'+gb+' / '+streak+'</span></div>';
+  }).join("");
+  return '<div class="srow head"><span>#</span><span>球隊</span><span class="num">勝</span><span class="num">敗</span><span class="num">勝率</span><span class="num hide-m">勝差/連勝敗</span></div>'+rows;
+}
+
+/* ---------- 各階段主畫面 ---------- */
+function mainHtml(){
+  var phase = S.phase;
+  if(phase==="draft") return draftHtml();
+  if(phase==="freeagent") return freeAgentMainHtml();
+  if(phase==="season") return seasonHtml();
+  if(phase==="playoffs") return playoffsHtml();
+  if(phase==="champion") return championHtml();
+  if(phase==="renew") return renewHtml();
+  return "";
+}
+function draftHtml(){
+  var d = S.draft;
+  var order = draftOrderForRound(d.round);
+  var chips = order.map(function(teamId,i){
+    var cls = i<d.pickIdx ? "done" : i===d.pickIdx ? "now" : "";
+    return '<span class="ochip '+cls+'">'+(i+1)+". "+S.teams[teamId].emoji+" "+S.teams[teamId].name+'</span>';
+  }).join("");
+  var pool = d.pool.map(playerById).filter(Boolean)
+    .filter(function(p){ return ui.draftPos==="全部" || p.pos===ui.draftPos; })
+    .sort(function(a,b){ return (b.ovr+b.potential*0.4)-(a.ovr+a.potential*0.4); });
+  var cards = pool.map(function(p){
+    return playerCard(p,{footer:'<div class="offer"><span class="small muted">新秀年薪 '+money(draftPickSalary(d.round))+'・合約 3 年</span>'+
+      '<button class="btn small-btn" onclick="playerDraftPick('+p.id+')">選他！</button></div>'});
+  }).join("");
+  var log = d.log.length ? '<h3>選秀紀錄</h3><ul class="log">'+d.log.slice(0,14).map(function(l){return "<li>"+esc(l)+"</li>";}).join("")+"</ul>" : "";
+  return '<section class="panel"><h2>🎓 第 '+S.season+' 季選秀・第 '+d.round+' 輪（共 3 輪）</h2>'+
+    '<p class="muted">輪到胖包選人了！新秀年輕、便宜、潛力高，是球隊的未來。蛇形選秀：第 2 輪順序反轉。</p>'+
+    '<div class="order-chips">'+chips+'</div>'+msgHtml()+posFilters(ui.draftPos,"draftPos")+
+    '<div class="grid">'+cards+'</div>'+log+'</section>';
+}
+function freeAgentMainHtml(){
+  var top = S.faPool.map(playerById).filter(Boolean).sort(function(a,b){return b.ovr-a.ovr;}).slice(0,3);
+  return '<section class="panel"><h2>💼 自由球員市場</h2>'+
+    '<p class="muted">市場上有 <b>'+S.faPool.length+'</b> 名自由球員。提出年薪與合約年數競標——出價太低會被拒絕，甚至被別隊搶走；接近行情時球員會還價。'+
+    '目前薪資空間剩 <b>'+money(capFor(S.season)-payroll(0))+'</b>，名單 '+roster(0).length+' / '+MAX_ROSTER+' 人。</p>'+
+    msgHtml()+
+    '<h3>市場大咖</h3><div class="grid">'+top.map(function(p){return playerCard(p,{showAsking:true});}).join("")+'</div>'+
+    '<div class="btn-row"><button class="btn" onclick="setTab(\'fa\')">去自由球員市場出價</button>'+
+    '<button class="btn green" onclick="endFreeAgency()">結束市場，開季！</button></div>'+
+    '<p class="small muted">結束市場後，電腦 GM 會簽走剩下的好球員，然後 60 場例行賽正式開打。球季中仍可到自由球員分頁補強。</p></section>';
+}
+function seasonHtml(){
+  var me = S.teams[0];
+  var next = nextOpponent();
+  var nextLine = next ? '下一場（第 '+(S.currentRound+1)+' 場）：'+(next.home?"主場迎戰":"客場挑戰")+" <b>"+teamName(next.opp)+"</b>（"+S.teams[next.opp].w+"勝"+S.teams[next.opp].l+"敗）" : "";
+  var pct = Math.round(S.currentRound/60*100);
+  var recent = S.playerResults.slice(0,8).map(function(r){
+    var won = r.ms>r.os;
+    return '<div class="result mine"><span>第 '+r.round+' 場 '+(r.home?"vs":"@")+" "+teamName(r.opp)+'</span>'+
+      '<span class="sc '+(won?"win":"lose")+'">'+r.ms+" : "+r.os+" "+(won?"勝":"敗")+'</span></div>';
+  }).join("");
+  return '<section class="panel"><h2>🏟️ 例行賽進行中</h2>'+
+    '<p class="muted">'+nextLine+'</p>'+
+    '<div class="bar" aria-label="球季進度"><i style="width:'+pct+'%"></i></div>'+
+    '<p class="small muted">已打 '+S.currentRound+' / 60 場・肉包隊 '+me.w+' 勝 '+me.l+' 敗・排名第 '+myRank()+'（前 6 名進季後賽）</p>'+
+    msgHtml()+
+    '<div class="btn-row">'+
+      '<button class="btn" onclick="simRounds(1)">⚾ 打下一場</button>'+
+      '<button class="btn green" onclick="simRounds(7)">⏩ 快速模擬一週（7 場）</button>'+
+      '<button class="btn ghost" onclick="simRounds(60)">模擬到季末</button>'+
+    '</div>'+
+    broadcastHtml()+resultsHtml(S.lastResults)+
+    (recent ? '<h3>肉包隊近況</h3>'+recent : "")+
+    '<h3>戰績表</h3>'+miniStandingsHtml(12)+
+  '</section>';
+}
+function playoffsHtml(){
+  var po = S.playoffs;
+  var stages = ["外卡戰","準決賽","總冠軍賽"];
+  var html = '<section class="panel"><h2>🔥 季後賽・'+po.stage+'</h2>'+
+    '<p class="muted">種子順序：'+po.seeds.map(function(id,i){return (i+1)+". "+teamName(id);}).join("　")+'</p>'+msgHtml()+
+    '<div class="btn-row"><button class="btn" onclick="simPlayoffGame()">⚾ 打下一場季後賽</button>'+
+    '<button class="btn ghost" onclick="simAllPlayoffs()">模擬整個季後賽</button></div>';
+  stages.forEach(function(stage){
+    var list = po.series.filter(function(s){return s.stage===stage;});
+    if(!list.length) return;
+    html += '<h3>'+stage+(stage==="總冠軍賽"?"（5 戰 3 勝）":"（3 戰 2 勝）")+'</h3>';
+    list.forEach(function(s){
+      var winner = seriesWinner(s);
+      html += '<div class="result'+((s.a===0||s.b===0)?" mine":"")+'"><span>'+
+        (winner===s.a?"<b>":"")+teamName(s.a)+(winner===s.a?"</b> 👑":"")+" vs "+
+        (winner===s.b?"<b>":"")+teamName(s.b)+(winner===s.b?"</b> 👑":"")+
+        '</span><span class="sc">系列賽 '+s.wa+" : "+s.wb+'</span></div>';
+      s.games.forEach(function(g,i){
+        html += '<div class="result"><span class="muted">　第 '+(i+1)+' 戰 '+teamName(g.away)+" @ "+teamName(g.home)+'</span><span class="sc">'+g.as+" : "+g.hs+'</span></div>';
+      });
+    });
+  });
+  html += broadcastHtml()+'</section>';
+  return html;
+}
+function awardLine(label, p, statText){
+  if(!p) return "";
+  return '<div class="result'+(p.teamId===0?" mine":"")+'"><span>'+label+"："+p.emoji+" <b>"+esc(p.name)+"</b>（"+teamName(p.teamId)+"・"+p.pos+"）</span><span class=\"sc\">"+statText+"</span></div>";
+}
+function championHtml(){
+  var a = S.awards||{};
+  var mine = S.championId===0;
+  return '<section class="panel center"><div class="trophy">'+(mine?"🏆🐈‍⬛🎉":"🏆")+'</div>'+
+    '<h2>第 '+S.season+' 季總冠軍：'+teamName(S.championId)+'</h2>'+
+    '<p class="muted">'+(mine?"胖包 GM 率領肉包隊奪冠！獎盃將放在沙發旁邊，兼任枕頭。":"肉包隊本季 "+S.teams[0].w+" 勝 "+S.teams[0].l+" 敗，排名第 "+myRank()+"。明年再來！")+'</p>'+
+    msgHtml()+
+    '<div style="text-align:left"><h3>🏅 年度獎項</h3>'+
+    (a.mvp?awardLine("年度 MVP",a.mvp,a.mvp.stats.hr+" 轟・"+a.mvp.stats.rbi+" 打點"):"")+
+    (a.hrKing?awardLine("全壘打王",a.hrKing,a.hrKing.stats.hr+" 支"):"")+
+    (a.winKing?awardLine("勝投王",a.winKing,a.winKing.stats.w+" 勝"):"")+
+    (a.kKing?awardLine("三振王",a.kKing,a.kKing.stats.k+" 次"):"")+
+    '</div>'+
+    '<div class="btn-row"><button class="btn" onclick="startRenewal()">進入休賽季：談續約</button></div>'+
+  '</section>';
+}
+function renewHtml(){
+  var expiring = expiringPlayers();
+  var cards = expiring.map(function(p){
+    return playerCard(p,{showContract:true, footer: offerControls(p,"renew")+
+      '<div class="offer"><span class="small muted">行情約 '+money(demandOf(p))+'／年</span>'+
+      '<button class="btn ghost small-btn" onclick="letGo('+p.id+')">放他走</button></div>'});
+  }).join("");
+  return '<section class="panel"><h2>📝 休賽季續約</h2>'+
+    '<p class="muted">下季薪資上限 '+money(capFor(S.season+1))+'，目前已承諾年薪 '+money(payroll(0))+'。'+
+    (expiring.length? "以下 "+expiring.length+" 名球員合約到期：出價談新約，或放他走省錢簽新人。沒處理的會在進入下一季時自動變自由球員。"
+                     : "沒有合約到期的球員，全員續留！")+'</p>'+
+    msgHtml()+
+    (cards? '<div class="grid">'+cards+'</div>' : "")+
+    '<div class="btn-row"><button class="btn green" onclick="nextSeason()">完成續約，進入第 '+(S.season+1)+' 季選秀</button></div>'+
+  '</section>';
+}
+/* ---------- 其他分頁 ---------- */
+function rosterHtml(){
+  var cap = capFor(S.phase==="renew"||S.phase==="champion" ? S.season+1 : S.season);
+  var pay = payroll(0);
+  var pct = clamp(Math.round(pay/cap*100),0,100);
+  var list = roster(0).slice();
+  if(ui.rosterSort==="ovr") list.sort(function(a,b){return b.ovr-a.ovr;});
+  else if(ui.rosterSort==="salary") list.sort(function(a,b){return b.salary-a.salary;});
+  else if(ui.rosterSort==="pos") list.sort(function(a,b){return POSITIONS.indexOf(a.pos)-POSITIONS.indexOf(b.pos)||b.ovr-a.ovr;});
+  var posCount = POSITIONS.map(function(pos){
+    var n = roster(0).filter(function(p){return p.pos===pos;}).length;
+    return '<span class="ochip'+(n===0?" now":"")+'">'+pos+" × "+n+'</span>';
+  }).join("");
+  var cards = list.map(function(p){
+    var expiring = p.contractYears<=0;
+    var footer = '<div class="offer"><span class="small muted">'+
+      (expiring?'<span class="chip">合約到期</span>':"合約剩 "+p.contractYears+" 年")+'</span>'+
+      '<button class="btn '+(ui.confirmRelease===p.id?"danger":"ghost")+' small-btn" onclick="releasePlayer('+p.id+')">'+
+      (ui.confirmRelease===p.id?"確定釋出？":"釋出")+'</button></div>';
+    return playerCard(p,{showContract:true, footer:footer});
+  }).join("");
+  return '<section class="panel"><h2>🐈‍⬛ 黑貓肉包隊名單（'+list.length+' / '+MAX_ROSTER+' 人）</h2>'+
+    '<p class="muted">年薪總額 <b>'+money(pay)+'</b>／薪資上限 <b>'+money(cap)+'</b>，空間剩 <b>'+money(cap-pay)+'</b>。</p>'+
+    '<div class="bar'+(pay>cap?" over":"")+'"><i style="width:'+pct+'%"></i></div>'+
+    '<div class="order-chips" style="margin-top:12px">'+posCount+'</div>'+
+    '<div class="filters"><span class="small muted" style="align-self:center;font-weight:700">排序：</span>'+
+      '<button class="fbtn'+(ui.rosterSort==="ovr"?" on":"")+'" onclick="setFilter(\'rosterSort\',\'ovr\')">能力</button>'+
+      '<button class="fbtn'+(ui.rosterSort==="salary"?" on":"")+'" onclick="setFilter(\'rosterSort\',\'salary\')">薪資</button>'+
+      '<button class="fbtn'+(ui.rosterSort==="pos"?" on":"")+'" onclick="setFilter(\'rosterSort\',\'pos\')">位置</button></div>'+
+    msgHtml()+'<div class="grid">'+cards+'</div></section>';
+}
+function faHtml(){
+  var canSign = S.phase==="freeagent" || S.phase==="season";
+  var pool = S.faPool.map(playerById).filter(Boolean)
+    .filter(function(p){ return ui.faPos==="全部" || p.pos===ui.faPos; })
+    .sort(function(a,b){return b.ovr-a.ovr;});
+  var cards = pool.map(function(p){
+    return playerCard(p,{showAsking:true, footer: canSign ? offerControls(p,"fa") : ""});
+  }).join("");
+  var note = canSign
+    ? "提出年薪與年數競標。出價接近行情會被還價，太低可能被別隊搶走。薪資空間剩 <b>"+money(capFor(S.season)-payroll(0))+"</b>，名單 "+roster(0).length+" / "+MAX_ROSTER+" 人。"
+    : "目前是「"+PHASE_LABEL[S.phase]+"」階段，自由球員市場暫時關閉。選秀結束後會開市，球季中也能補強。";
+  var endBtn = S.phase==="freeagent"
+    ? '<div class="btn-row"><button class="btn green" onclick="endFreeAgency()">結束市場，開季！</button></div>' : "";
+  return '<section class="panel"><h2>💼 自由球員（'+pool.length+' 人）</h2>'+
+    '<p class="muted">'+note+'</p>'+msgHtml()+posFilters(ui.faPos,"faPos")+
+    (cards? '<div class="grid">'+cards+'</div>' : '<p class="muted">這個位置目前沒有自由球員。</p>')+
+    endBtn+'</section>';
+}
+function standingsHtml(){
+  var leaders = S.players.filter(function(p){return p.teamId!==null && p.teamId>=0 && p.pos!=="投手" && p.stats.g>0;})
+    .sort(function(a,b){return b.stats.hr-a.stats.hr;}).slice(0,5);
+  var kLeaders = S.players.filter(function(p){return p.teamId!==null && p.teamId>=0 && p.pos==="投手" && p.stats.g>0;})
+    .sort(function(a,b){return b.stats.k-a.stats.k;}).slice(0,5);
+  function leaderRows(list, fmt){
+    if(!list.length) return '<p class="muted small">球季開始後才有數據。</p>';
+    return list.map(function(p,i){
+      return '<div class="result'+(p.teamId===0?" mine":"")+'"><span>'+(i+1)+". "+p.emoji+" <b>"+esc(p.name)+"</b>（"+teamName(p.teamId)+"）</span><span class=\"sc\">"+fmt(p)+"</span></div>";
+    }).join("");
+  }
+  return '<section class="panel"><h2>📊 聯盟戰績表</h2>'+
+    '<p class="muted">第 '+S.season+' 季・'+PHASE_LABEL[S.phase]+'。前 6 名晉級季後賽。</p>'+
+    miniStandingsHtml(12)+
+    '<h3>💥 全壘打排行榜</h3>'+leaderRows(leaders,function(p){return p.stats.hr+" 支";})+
+    '<h3>🔥 三振排行榜</h3>'+leaderRows(kLeaders,function(p){return p.stats.k+" 次";})+
+  '</section>';
+}
+function leagueHtml(){
+  var cards = standings().map(function(t,i){
+    var r = roster(t.id).slice().sort(function(a,b){return b.ovr-a.ovr;});
+    var star = r[0];
+    var items = r.map(function(p){
+      return "<li>"+p.emoji+" "+esc(p.name)+"・"+p.pos+"・能力 "+p.ovr+"・"+money(p.salary)+"</li>";
+    }).join("");
+    return '<article class="pcard team-card'+(t.id===0?" mine":"")+'">'+
+      '<div class="head"><div class="avatar" aria-hidden="true">'+t.emoji+'</div>'+
+      '<div><div class="pname">'+(i+1)+". "+t.name+(t.id===0?' <span class="chip green">我隊</span>':"")+'</div>'+
+      '<div class="psub">GM '+esc(t.gm)+'・'+t.w+'勝'+t.l+'敗・名單 '+r.length+' 人</div></div></div>'+
+      '<div class="pfoot"><span>年薪總額 <b>'+money(payroll(t.id))+'</b></span>'+
+      (star?'<span>王牌 <b>'+star.emoji+" "+esc(star.name)+"</b>（"+star.pos+"・"+star.ovr+"）</span>":"")+'</div>'+
+      '<details><summary>看完整名單</summary><ul class="mini-list">'+items+'</ul></details></article>';
+  }).join("");
+  return '<section class="panel"><h2>🦁 聯盟 12 支球隊</h2>'+
+    '<p class="muted">知己知彼，百戰百勝。點開每隊名單，看看對手藏了哪些王牌。</p>'+
+    '<div class="grid">'+cards+'</div></section>';
+}
+function newsHtml(){
+  var items = S.news.map(function(n){
+    return '<div class="news-item"><span class="chip grey">第 '+n.season+' 季</span> '+esc(n.text)+'</div>';
+  }).join("");
+  var myGames = S.playerResults.map(function(r){
+    var won=r.ms>r.os;
+    return '<div class="result mine"><span>第 '+r.round+' 場 '+(r.home?"主場 vs":"客場 @")+" "+teamName(r.opp)+'</span><span class="sc '+(won?"win":"lose")+'">'+r.ms+" : "+r.os+" "+(won?"勝":"敗")+'</span></div>';
+  }).join("");
+  return '<section class="panel"><h2>📰 聯盟紀錄</h2>'+msgHtml()+
+    (myGames? '<h3>肉包隊本季戰績</h3>'+myGames : "")+
+    '<h3>聯盟新聞</h3>'+(items||'<p class="muted">尚無新聞。</p>')+'</section>';
+}
+
+/* ---------- 總渲染 ---------- */
+function render(){
+  var me = S.teams[0];
+  var quotes = QUOTES[S.phase]||QUOTES.season;
+  var quote = quotes[(S.season + S.currentRound) % quotes.length];
+  document.getElementById("bubble").innerHTML = "🐈‍⬛ <b>胖包碎碎念：</b>「"+quote+"」";
+  var cap = capFor(S.phase==="renew"||S.phase==="champion" ? S.season+1 : S.season);
+  document.getElementById("statStrip").innerHTML =
+    '<div class="stat"><div class="k">賽季／階段</div><div class="v">第 '+S.season+' 季 <small>'+PHASE_LABEL[S.phase]+'</small></div></div>'+
+    '<div class="stat"><div class="k">肉包隊戰績</div><div class="v">'+me.w+' 勝 '+me.l+' 敗 <small>第 '+myRank()+' 名</small></div></div>'+
+    '<div class="stat"><div class="k">年薪／上限</div><div class="v">'+payroll(0)+' <small>/ '+cap+' 萬</small></div></div>'+
+    '<div class="stat"><div class="k">名單人數</div><div class="v">'+roster(0).length+' <small>/ '+MAX_ROSTER+' 人</small></div></div>';
+
+  var tabs = [
+    ["main","⚾ 球季進行"],["roster","🐈‍⬛ 我的球隊"],["fa","💼 自由球員"],
+    ["standings","📊 戰績表"],["league","🦁 聯盟"],["news","📰 紀錄"]
+  ];
+  document.getElementById("tabs").innerHTML = tabs.map(function(t){
+    var dot = "";
+    if(t[0]==="fa" && S.phase==="freeagent") dot = '<span class="dot">'+S.faPool.length+'</span>';
+    if(t[0]==="main" && S.phase==="renew" && expiringPlayers().length) dot = '<span class="dot">'+expiringPlayers().length+'</span>';
+    return '<button class="tab'+(ui.tab===t[0]?" on":"")+'" onclick="setTab(\''+t[0]+'\')">'+t[1]+dot+'</button>';
+  }).join("");
+
+  var html = "";
+  if(ui.tab==="main") html = mainHtml();
+  else if(ui.tab==="roster") html = rosterHtml();
+  else if(ui.tab==="fa") html = faHtml();
+  else if(ui.tab==="standings") html = standingsHtml();
+  else if(ui.tab==="league") html = leagueHtml();
+  else if(ui.tab==="news") html = newsHtml();
+  document.getElementById("app").innerHTML = html;
+}
+
+/* ================= 啟動 ================= */
+if(!load()){
+  newGame();
+  setMsg("🐈‍⬛ 歡迎來到幻想動物棒球聯盟！你是黑貓肉包隊 GM 胖包。第一步：選秀挑新秀，3 輪選好選滿。","info");
+  save();
+}
+render();
+</script>
+</body>
+</html>
