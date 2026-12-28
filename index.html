@@ -519,7 +519,7 @@
       </div>
 
       <div class="steps" aria-label="投稿與投票流程">
-        <div class="step"><div class="n">01</div><h3>輸入家庭密碼</h3><p>只有家人知道的暗號，避免陌生人亂投稿。</p></div>
+        <div class="step"><div class="n">01</div><h3>拍下新姿勢</h3><p>胖包又擺出什麼好笑姿勢？隨手拍下來。</p></div>
         <div class="step"><div class="n">02</div><h3>上傳生活照</h3><p>選照片、寫一句話，就會出現在本週參賽牆。</p></div>
         <div class="step"><div class="n">03</div><h3>大家來投票</h3><p>訪客不用註冊，每台裝置每週一票。</p></div>
         <div class="step"><div class="n">04</div><h3>週一結算</h3><p>得票最高成為上週冠軍，留在下方歷屆冠軍。</p></div>
@@ -541,10 +541,6 @@
         <form id="upload-form" novalidate>
           <h3>家人投稿</h3>
           <p class="lead">拍到胖包的新姿勢了嗎？投稿上來，跟其他照片一起角逐本週最可愛。</p>
-          <div class="field">
-            <label for="up-password">家庭密碼 <small>（只有家人知道的暗號）</small></label>
-            <input type="password" id="up-password" autocomplete="off" placeholder="輸入家人約定的暗號">
-          </div>
           <div class="field">
             <label for="up-name">你的稱呼</label>
             <input type="text" id="up-name" maxlength="12" placeholder="例如：媽媽、阿嬤、哥哥">
@@ -574,7 +570,7 @@
             <li><b>照片與票數存在雲端</b>，投稿成功後，家人打開網站馬上看得到、投得到。</li>
             <li><b>每台裝置每週一票</b>，不用註冊帳號，投錯了也可以改票。</li>
             <li><b>每週一結算</b>，得票最高的照片成為上週冠軍，留在下方歷屆冠軍。</li>
-            <li><b>投稿需要家庭密碼</b>，只有家人能投稿；投票任何人都可以。</li>
+            <li><b>投稿不用密碼</b>，選好照片就能投稿；投票任何人都可以。</li>
             <li>照片上傳前會自動壓縮，手機拍的大圖也沒問題。</li>
           </ul>
         </aside>
@@ -1293,11 +1289,6 @@
   document.getElementById("upload-form").addEventListener("submit",function(ev){
     ev.preventDefault();
     if(busy)return;
-    var passcode=document.getElementById("up-password").value.trim();
-    if(!passcode){
-      upErr.textContent="請先輸入家庭密碼。";
-      document.getElementById("up-password").focus();return;
-    }
     if(!pendingFile){
       upErr.textContent="還沒選照片喔。點上方框框，選一張胖包的照片。";
       return;
@@ -1309,7 +1300,7 @@
     compressPhoto(pendingFile)
       .then(function(dataUrl){
         return sbFetch("/rest/v1/rpc/submit_entry",{method:"POST",body:{
-          p_passcode:passcode,p_nickname:nickname,p_caption:caption,p_photo:dataUrl
+          p_passcode:"",p_nickname:nickname,p_caption:caption,p_photo:dataUrl
         }});
       })
       .then(function(result){
@@ -1317,7 +1308,6 @@
         if(Array.isArray(id))id=id[0];
         if(id&&typeof id==="object")id=id.id||Object.values(id)[0];
         lastSubmittedId=id?String(id):null;
-        document.getElementById("up-password").value="";
         document.getElementById("up-caption").value="";
         pendingFile=null;upPhoto.value="";upPreview.hidden=true;
         if(previewUrl){URL.revokeObjectURL(previewUrl);previewUrl=null;}
@@ -1331,9 +1321,7 @@
       })
       .catch(function(err){
         busy=false;upSubmit.disabled=false;upSubmit.textContent="投稿到參賽牆";
-        if(err&&String(err.message).indexOf("wrong passcode")>-1){
-          upErr.textContent="家庭密碼不正確，請確認後再試一次。";
-          document.getElementById("up-password").focus();
+        if(false){
         }else{
           upErr.textContent="投稿沒有成功，請確認網路後再試一次。照片還在，不用重選。";
         }
