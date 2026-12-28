@@ -228,12 +228,12 @@
       <div><span class="n">2</span><span><b>蓋塔</b>：選下方建築再點格子。肉球砲台打單體、逗貓棒塔緩速、貓砂砲濺射、紙箱牆擋路。點已蓋好的塔可以升級或拆除。</span></div>
       <div><span class="n">3</span><span><b>擋波次</b>：按「開始波次」迎敵，波次列會預告下一波的敵人組成，新敵人登場時也會提示（下方「🐛 敵人圖鑑」可查每種敵人的弱點）。守滿 <b>15 波</b>獲勝，之後可挑戰無盡模式。敵人衝進倉庫會偷走罐罐，倉庫歸零就輸了。</span></div>
       <div><span class="n">4</span><span><b>五階進化與掉落素材</b>：四種塔共<b>五階</b>，第三階二選一分支，第四、五階沿分支進化成終極型態——但升四、五階除了資源，還要搭配<b>特定敵人的掉落素材</b>（例如鍋蓋碎片、影子鈴鐺、吸塵器核心）。素材跨局保留，下方「🎒 素材」可查數量與去哪打。</span></div>
-      <div><span class="n">5</span><span><b>地圖與轉生</b>：守到第 10 波解鎖下一張地圖（共六張）。通關後可<b>轉生</b>換肉球徽章，買永久強化，地圖解鎖與素材都不會重置。</span></div>
+      <div><span class="n">5</span><span><b>地圖與轉生</b>：守到第 10 波解鎖下一張地圖（共九張）。後三張有踏墊緩速、安全帽防禦格、貓跳台高地與微波爐熱氣等特殊地形，點空格子可看說明。通關後可<b>轉生</b>換肉球徽章，買永久強化，地圖解鎖與素材都不會重置。</span></div>
     </div>
     <div class="rowbtns">
       <button id="btnContinue" style="display:none">繼續上次進度</button>
       <button id="btnNew">開始新遊戲</button>
-      <button id="btnMapsStart" class="ghost">🗺 選擇地圖（共六張）</button>
+      <button id="btnMapsStart" class="ghost">🗺 選擇地圖（共九張）</button>
       <button id="btnFoesStart" class="ghost">🐛 敵人圖鑑（共 35 種）</button>
       <button id="btnMatsStart" class="ghost">🎒 素材背包（掉落物）</button>
       <button id="btnRebirthStart" class="ghost">✨ 轉生大廳</button>
@@ -318,8 +318,10 @@ var UNLOCK_WAVE=10; /* reach this wave (or clear) to unlock next map */
 
 var RES={food:{name:"飼料",color:"#e8a34e"},box:{name:"紙箱",color:"#d9b078"},litter:{name:"貓砂",color:"#b9c4c9"}};
 
-/* 六張地圖：入口、資源點、地形障礙、倉庫位置、難度與偏好資源都不同。
-   第 0 張與初版完全相同，舊存檔的建築不會跟新障礙重疊。 */
+/* 九張地圖：入口、資源點、地形障礙、倉庫位置、難度與偏好資源都不同。
+   第 0 張與初版完全相同，舊存檔的建築不會跟新障礙重疊。
+   第 7–9 張靈感來自家裡空間（走道砂盆、電視櫃玄關、梵谷貓抓板咖啡角），
+   全部程式原創繪製，並各有特殊地形／機關（specials / mechanism）。 */
 var MAPS=[
  {name:"客廳地毯防線",diff:1,stars:1,hpMul:1,rewardMul:1,favored:null,coreX:4,
   desc:"胖包的沙發主場，敵人從上方進來，資源分布平均。",
@@ -356,7 +358,39 @@ var MAPS=[
   floor:["#5f5648","#675d4f","#584f41","#706454","#50473b"],rug:"rgba(110,80,40,.5)",
   spawns:[{x:0,y:0},{x:4,y:0},{x:0,y:6}],
   nodes:[{x:8,y:1,res:"food"},{x:0,y:10,res:"food"},{x:8,y:10,res:"box"},{x:0,y:4,res:"box"},{x:8,y:6,res:"litter"},{x:4,y:10,res:"litter"}],
-  obstacles:[{x:2,y:2,k:"shelf"},{x:3,y:2,k:"shelf"},{x:4,y:2,k:"shelf"},{x:7,y:3,k:"shelf"},{x:4,y:5,k:"shelf"},{x:5,y:5,k:"shelf"},{x:6,y:5,k:"shelf"},{x:1,y:8,k:"shelf"},{x:2,y:8,k:"shelf"},{x:3,y:8,k:"shelf"},{x:7,y:8,k:"desk"}]}
+  obstacles:[{x:2,y:2,k:"shelf"},{x:3,y:2,k:"shelf"},{x:4,y:2,k:"shelf"},{x:7,y:3,k:"shelf"},{x:4,y:5,k:"shelf"},{x:5,y:5,k:"shelf"},{x:6,y:5,k:"shelf"},{x:1,y:8,k:"shelf"},{x:2,y:8,k:"shelf"},{x:3,y:8,k:"shelf"},{x:7,y:8,k:"desk"}]},
+ {name:"走道砂盆保衛戰",icon:"🧺",diff:7,stars:5,hpMul:2.16,rewardMul:1.84,favored:"litter",coreX:7,coreKind:"litterbox",
+  desc:"敵人只從深處走道單一路線湧出，穿過灰沙發與白色塑膠椅夾出的窄道，目標是右下角胖包鑽著的貓砂盆。砂盆前灰色踏墊讓敵人緩速 45%（飛行除外），沙發旁漢堡抱枕是飼料點，貓砂採集較快。",
+  floor:["#8d7d6b","#968670","#84735f","#9f8f78","#7a6a56"],rug:"rgba(96,104,112,.5)",
+  spawns:[{x:4,y:0}],
+  nodes:[{x:1,y:2,res:"food",label:"漢堡抱枕"},{x:8,y:6,res:"food"},{x:0,y:8,res:"box"},{x:2,y:9,res:"box"},{x:0,y:10,res:"litter"},{x:4,y:10,res:"litter"}],
+  specials:[{x:5,y:9,k:"slowmat"},{x:6,y:9,k:"slowmat"},{x:7,y:9,k:"slowmat"},{x:8,y:9,k:"slowmat"}],
+  obstacles:[{x:0,y:1,k:"wallpanel"},{x:1,y:1,k:"wallpanel"},{x:2,y:1,k:"wallpanel"},{x:6,y:1,k:"wallpanel"},{x:7,y:1,k:"wallpanel"},{x:8,y:1,k:"wallpanel"},
+    {x:0,y:3,k:"sofa"},{x:1,y:3,k:"sofa"},{x:0,y:4,k:"sofa"},{x:1,y:4,k:"sofa"},{x:0,y:5,k:"sofa"},{x:1,y:5,k:"sofa"},
+    {x:7,y:3,k:"chair"},{x:8,y:3,k:"chair"},{x:7,y:4,k:"chair"},{x:8,y:4,k:"chair"},{x:8,y:5,k:"chair"},
+    {x:0,y:7,k:"storage"},{x:1,y:7,k:"storage"},{x:2,y:7,k:"storage"},{x:6,y:7,k:"storage"},{x:7,y:7,k:"storage"},{x:8,y:7,k:"storage"},
+    {x:0,y:9,k:"shoe"},{x:1,y:9,k:"shoe"}]},
+ {name:"電視櫃玄關防線",icon:"📺",diff:8,stars:5,hpMul:2.4,rewardMul:2.0,favored:"box",coreX:4,
+  desc:"大門與窗邊貓跳台雙入口，敵人在電視櫃與鞋櫃之間的走道會合。電視櫃上藍色小安全帽格：建築受傷 -35%；貓跳台高地：炮塔射程 +25%；牆上胖包畫像守護圖騰讓附近炮塔傷害 +12%。紙箱採集較快。",
+  floor:["#7f7468","#887c6f","#756a5e","#918476","#6b6054"],rug:"rgba(70,96,128,.48)",
+  spawns:[{x:1,y:0},{x:8,y:3}],
+  nodes:[{x:0,y:3,res:"food"},{x:8,y:7,res:"food"},{x:3,y:8,res:"box"},{x:0,y:10,res:"box"},{x:5,y:2,res:"litter"},{x:8,y:10,res:"litter"}],
+  specials:[{x:2,y:4,k:"helmet"},{x:3,y:4,k:"helmet"},{x:5,y:4,k:"helmet"},{x:6,y:4,k:"helmet"},
+    {x:7,y:2,k:"highground"},{x:7,y:3,k:"highground"},{x:7,y:4,k:"highground"}],
+  obstacles:[{x:0,y:1,k:"plant"},{x:4,y:2,k:"portrait"},{x:8,y:2,k:"cattree"},
+    {x:0,y:5,k:"bench"},{x:1,y:5,k:"tvcabinet"},{x:2,y:5,k:"tvcabinet"},{x:3,y:5,k:"tvcabinet"},
+    {x:5,y:5,k:"shoe"},{x:6,y:5,k:"shoe"},{x:7,y:5,k:"shoe"},{x:8,y:5,k:"plant"},
+    {x:0,y:8,k:"sofa"},{x:1,y:8,k:"sofa"},{x:7,y:8,k:"desk"},{x:8,y:8,k:"desk"}]},
+ {name:"梵谷咖啡館",icon:"🎨",diff:9,stars:5,hpMul:2.66,rewardMul:2.18,favored:"food",coreX:4,coreKind:"boxsofa",
+  desc:"梵谷夜晚露天咖啡座貓抓板坐鎮中央，敵人從冰箱與黃、白行李箱之間繞進來，紙箱沙發貓抓板就是倉庫。冰箱上微波爐戰鬥中每 7 秒噴一次熱氣：範圍傷害並緩速 38%。飼料採集較快。",
+  floor:["#5d5a72","#66637c","#545166","#706c86","#4b485e"],rug:"rgba(38,54,110,.55)",
+  spawns:[{x:0,y:3},{x:8,y:3}],
+  nodes:[{x:2,y:1,res:"food"},{x:6,y:7,res:"food"},{x:8,y:8,res:"box"},{x:0,y:10,res:"box"},{x:2,y:7,res:"litter"},{x:8,y:10,res:"litter"}],
+  mechanism:{k:"microwave",x:2,y:2,period:7,radius:172,slow:0.38,slowT:1.8},
+  obstacles:[{x:1,y:2,k:"fridge"},{x:2,y:2,k:"microwave"},{x:1,y:3,k:"fridge"},{x:2,y:3,k:"fridge"},
+    {x:6,y:2,k:"suitcaseY"},{x:7,y:2,k:"suitcaseY"},{x:7,y:3,k:"suitcaseY"},{x:6,y:3,k:"suitcaseW"},
+    {x:4,y:5,k:"vangogh"},{x:5,y:5,k:"vangogh"},{x:4,y:6,k:"vangogh"},{x:5,y:6,k:"vangogh"},
+    {x:0,y:6,k:"plant"},{x:8,y:6,k:"shelf"},{x:1,y:9,k:"suitcaseW"},{x:7,y:9,k:"suitcaseY"}]}
 ];
 var OBSTACLE_STYLE={
   shoe:{label:"鞋櫃",color:"#7a5a3e"},bench:{label:"穿鞋椅",color:"#8a6a4a"},
@@ -365,7 +399,19 @@ var OBSTACLE_STYLE={
   plant:{label:"盆栽",color:"#4e7d46"},laundry:{label:"曬衣架",color:"#7d9aa6"},
   cup:{label:"水杯",color:"#6ea8c9"},pillow:{label:"枕頭",color:"#d8c9e0"},
   bed:{label:"床",color:"#8e7bb8"},wardrobe:{label:"衣櫃",color:"#6e4f6e"},
-  shelf:{label:"書櫃",color:"#7a5a34"},desk:{label:"書桌",color:"#96683c"}
+  shelf:{label:"書櫃",color:"#7a5a34"},desk:{label:"書桌",color:"#96683c"},
+  wallpanel:{label:"牆面",color:"#a89a86"},sofa:{label:"灰沙發",color:"#7d848c"},
+  chair:{label:"白色塑膠椅",color:"#e8e6df"},storage:{label:"收納箱",color:"#8a7a62"},
+  tvcabinet:{label:"電視櫃",color:"#6e5136"},portrait:{label:"胖包畫像",color:"#3e4a6e"},
+  cattree:{label:"貓跳台",color:"#9a7a52"},microwave:{label:"微波爐",color:"#4a4a54"},
+  suitcaseY:{label:"黃行李箱",color:"#e8c33c"},suitcaseW:{label:"白行李箱",color:"#e8e4da"},
+  vangogh:{label:"梵谷貓抓板",color:"#26366e"}
+};
+/* 特殊地形格（第 7–9 張地圖）：效果在塔屬性／建築受傷／敵人移動時結算 */
+var SPECIAL_STYLE={
+  slowmat:{label:"灰色踏墊",icon:"🐾",desc:"敵人踩上移動速度 -45%（飛行敵人除外，坦克貓與大王效果減半）。踏墊上不能蓋建築。"},
+  helmet:{label:"藍色小安全帽",icon:"🪖",desc:"防禦加成格：在這格蓋的建築受到的傷害 -35%。"},
+  highground:{label:"貓跳台高地",icon:"🗼",desc:"高地格：在這格蓋的炮塔射程 +25%。"}
 };
 var NODES=MAPS[0].nodes, CORE_CELLS=[], GOALS=[];
 function currentMap(){return MAPS[(S&&S.mapId)||0];}
@@ -377,6 +423,22 @@ function applyMapGlobals(){
 }
 function obstacleAt(x,y){var o=currentMap().obstacles;for(var i=0;i<o.length;i++)if(o[i].x===x&&o[i].y===y)return o[i];return null;}
 function spawnAt(x,y){var o=currentMap().spawns;for(var i=0;i<o.length;i++)if(o[i].x===x&&o[i].y===y)return true;return false;}
+function specialAt(x,y){
+  var o=currentMap().specials||[];
+  for(var i=0;i<o.length;i++)if(o[i].x===x&&o[i].y===y)return o[i];
+  return null;
+}
+/* 胖包畫像守護圖騰：附近（2.6 格內）炮塔傷害 +12% */
+function nearPortrait(x,y){
+  var o=currentMap().obstacles;
+  for(var i=0;i<o.length;i++){
+    if(o[i].k!=="portrait")continue;
+    var dx=o[i].x-x,dy=o[i].y-y;
+    if(dx*dx+dy*dy<=2.6*2.6)return true;
+  }
+  return false;
+}
+var microwaveT=3.5; /* 微波爐熱氣倒數（戰鬥中才走，開波時重置） */
 
 var DEFS={
   collector:{name:"採集器",desc:"蓋在資源點上，自動生產並輸送回倉庫",cost:{food:15},hp:90},
@@ -699,6 +761,11 @@ function normalizeMeta(m){
   if(!m)return out;
   out.badges=m.badges||0;out.rebirths=m.rebirths||0;
   out.unlocked=Math.max(0,Math.min(MAPS.length-1,m.unlocked||0));
+  /* 舊存檔升級：以前已守到第 10 波／通關的地圖，依既有規則補解鎖下一張
+     （例如舊版已通關書房迷宮，升級後直接解鎖走道砂盆，不必重打） */
+  while(out.unlocked<MAPS.length-1&&
+    ((Array.isArray(m.cleared)&&m.cleared.indexOf(out.unlocked)>=0)||
+     ((m.best||{})[out.unlocked]||0)>=UNLOCK_WAVE-1))out.unlocked++;
   out.cleared=Array.isArray(m.cleared)?m.cleared:[];
   out.best=m.best||{};out.upgrades=m.upgrades||{};
   out.seenFoes=m.seenFoes||{}; /* 舊存檔沒有此欄位，給空物件即可 */
@@ -793,6 +860,8 @@ function canBuild(type,x,y){
   if(obs)return "這裡是"+OBSTACLE_STYLE[obs.k].label+"，是地形障礙，不能蓋（敵人也會繞開它）";
   if(spawnAt(x,y))return "這格是敵人入口，不能蓋";
   if(y===0)return "最上排是敵人入口，不能蓋";
+  var sp=specialAt(x,y);
+  if(sp&&sp.k==="slowmat")return "這裡是"+SPECIAL_STYLE.slowmat.label+"："+SPECIAL_STYLE.slowmat.desc;
   var node=nodeAt(x,y);
   if(type==="collector"&&!node)return "採集器要蓋在資源點上（飼料碗／紙箱堆／貓砂盆）";
   if(type!=="collector"&&node)return "資源點上只能蓋採集器";
@@ -812,7 +881,11 @@ function build(type,x,y){
   };
   burst(cx(x),cy(y),"#ffd166",10);
   sfx.build();
-  setMsg("蓋好了："+DEFS[type].name+"。"+(canAfford(DEFS[type].cost)?"可以繼續蓋，或點別的建築。":"資源用完了，按開始波次吧！"));
+  var spB=specialAt(x,y),bonus="";
+  if(spB&&spB.k==="helmet")bonus=" 🪖 安全帽加成：這棟建築受傷 -35%。";
+  else if(spB&&spB.k==="highground"&&DEFS[type].range)bonus=" 🗼 高地加成：這座炮塔射程 +25%。";
+  if(DEFS[type].range&&nearPortrait(x,y))bonus+=" 🖼️ 胖包畫像守護：這座炮塔傷害 +12%。";
+  setMsg("蓋好了："+DEFS[type].name+"。"+bonus+(canAfford(DEFS[type].cost)?"可以繼續蓋，或點別的建築。":"資源用完了，按開始波次吧！"));
   repathAll();refreshUI();save(true);
 }
 function sellBuilding(b){
@@ -899,6 +972,8 @@ function evolveBuilding(b,evoId){
   return true;
 }
 function damageBuilding(b,dmg){
+  var spD=specialAt(b.x,b.y);
+  if(spD&&spD.k==="helmet")dmg*=0.65; /* 藍色小安全帽防禦格：受傷 -35% */
   b.hp-=dmg;
   if(b.hp<=0){
     delete S.buildings[key(b.x,b.y)];
@@ -1006,6 +1081,7 @@ function startWave(){
   spawning=getNextComposition().slice();
   nextComp=null;nextCompKey="";
   spawnT=0;waveActive=true;paused=false;
+  microwaveT=3.5; /* 微波爐開波 3.5 秒後第一次噴熱氣，之後每 7 秒一次 */
   sfx.wave();
   var news=[];
   spawning.forEach(function(t){
@@ -1186,6 +1262,10 @@ function towerStats(b){
     if(tier>=4){st.dmg*=1.5;st.splash+=30;st.burnDps=st.dmg*0.22;st.dotDur=3;}
     if(tier>=5){st.dmg*=1.65;st.splash+=44;st.burnDps=st.dmg*0.3;st.dotDur=4;st.range+=20;}
   }
+  /* 特殊地形：貓跳台高地射程 +25%；胖包畫像守護圖騰附近傷害 +12% */
+  var spT=specialAt(b.x,b.y);
+  if(spT&&spT.k==="highground")st.range*=1.25;
+  if(nearPortrait(b.x,b.y))st.dmg*=1.12;
   return st;
 }
 /* factor = 速度倍率（0.55 = 慢 45%）。紙箱坦克貓抗緩速，效果打折。 */
@@ -1216,6 +1296,28 @@ function leakEnemy(en){
 function update(dt){
   timeNow+=dt;
   if(shake>0)shake=Math.max(0,shake-dt*26);
+
+  /* 梵谷咖啡館機關：冰箱上微波爐戰鬥中每 7 秒噴熱氣，範圍傷害＋緩速 */
+  var mech=currentMap().mechanism;
+  if(mech&&waveActive&&!S.over){
+    microwaveT-=dt;
+    if(microwaveT<=0){
+      microwaveT=mech.period;
+      var mx=cx(mech.x),my=cy(mech.y),steamDmg=16+S.wave*2.4,hitN=0;
+      burst(mx,my-16,"#ffd9a8",26);burst(mx,my,"#fff4e3",16);
+      beep(240,.3,"sawtooth",.05);
+      enemies.slice().forEach(function(en){
+        if(en.dead)return;
+        var dx=en.x-mx,dy=en.y-my;
+        if(dx*dx+dy*dy<=mech.radius*mech.radius){
+          hitN++;
+          applySlow(en,1-mech.slow,mech.slowT);
+          damageEnemy(en,steamDmg,"steam");
+        }
+      });
+      floater(mx,my-52,"♨️ 微波爐熱氣！"+(hitN?" 燙到 "+hitN+" 隻":""),"#ffd9a8",16);
+    }
+  }
 
   /* spawning */
   if(spawning.length){
@@ -1497,6 +1599,12 @@ function update(dt){
     for(var wk in S.buildings){
       var wb=S.buildings[wk];
       if(wb.evo==="fortress"&&wb.level>=5&&Math.abs(cx(wb.x)-en.x)<120&&Math.abs(cy(wb.y)-en.y)<120){sp*=0.55;break;}
+    }
+    /* 灰色踏墊緩速區：踩上速度 -45%（飛行敵人飛越；坦克貓／大王效果減半） */
+    if(!en.flying){
+      var matSp=specialAt(Math.floor(en.x/CELL),Math.floor(en.y/CELL));
+      if(matSp&&matSp.k==="slowmat")
+        sp*=(en.type==="tankcat"||en.type==="boss")?0.775:0.55;
     }
     /* 無人機：飛越所有建築，直衝倉庫 */
     if(en.flying){
@@ -1798,8 +1906,58 @@ function drawFloor(){
   ctx.fillStyle="rgba(255,244,227,.8)";
   ctx.font="900 13px 'Noto Sans TC',sans-serif";ctx.textAlign="center";
   ctx.fillText("▼ "+m.name+" ▼",W/2,20);
+  /* 特殊地形格（踏墊／安全帽／高地） */
+  (m.specials||[]).forEach(drawSpecial);
+  /* 微波爐熱氣範圍預告：噴發前 1.4 秒亮起橘圈 */
+  if(m.mechanism&&waveActive&&microwaveT<=1.4){
+    ctx.save();
+    ctx.beginPath();ctx.arc(cx(m.mechanism.x),cy(m.mechanism.y),m.mechanism.radius,0,Math.PI*2);
+    ctx.fillStyle="rgba(245,155,60,.14)";ctx.fill();
+    ctx.strokeStyle="rgba(245,155,60,.75)";ctx.lineWidth=2.4;ctx.setLineDash([7,6]);ctx.stroke();
+    ctx.restore();
+  }
   /* terrain obstacles */
   m.obstacles.forEach(drawObstacle);
+}
+function drawSpecial(sp){
+  var st=SPECIAL_STYLE[sp.k],x=cx(sp.x),y=cy(sp.y);
+  ctx.save();ctx.translate(x,y);
+  if(sp.k==="slowmat"){
+    ctx.fillStyle="#8b9299";rr(-28,-24,56,48,7);ctx.fill();
+    ctx.fillStyle="#7a828a";rr(-28,-24,56,10,7);ctx.fill();
+    ctx.strokeStyle="rgba(255,255,255,.4)";ctx.lineWidth=1.6;
+    for(var i=-2;i<=2;i++){ctx.beginPath();ctx.moveTo(-24,i*9);ctx.lineTo(24,i*9);ctx.stroke();}
+    ctx.fillStyle="rgba(50,54,60,.75)";
+    ellipse(0,2,7,5.6);ctx.fill();
+    [[-9,-6],[-3,-9],[3,-9],[9,-6]].forEach(function(p){ellipse(p[0],p[1],2.8,3.6);ctx.fill();});
+    ctx.fillStyle="#fff4e3";ctx.font="900 10.5px 'Noto Sans TC',sans-serif";ctx.textAlign="center";
+    ctx.strokeStyle="rgba(30,18,8,.7)";ctx.lineWidth=3;
+    ctx.strokeText("緩速 -45%",0,20);ctx.fillText("緩速 -45%",0,20);
+  }else if(sp.k==="helmet"){
+    ctx.fillStyle="rgba(66,110,190,.34)";rr(-27,-27,54,54,10);ctx.fill();
+    ctx.strokeStyle="rgba(120,175,255,.85)";ctx.lineWidth=2;ctx.setLineDash([5,4]);
+    rr(-27,-27,54,54,10);ctx.stroke();ctx.setLineDash([]);
+    /* 藍色小安全帽 */
+    ctx.fillStyle="#3a6fd8";
+    ctx.beginPath();ctx.arc(0,-2,16,Math.PI,0);ctx.closePath();ctx.fill();
+    ctx.fillStyle="#2c57ad";rr(-20,-4,40,6,3);ctx.fill();
+    ctx.fillStyle="rgba(255,255,255,.55)";ellipse(-6,-12,5,3.4);ctx.fill();
+    ctx.fillStyle="#fff4e3";ctx.font="900 10.5px 'Noto Sans TC',sans-serif";ctx.textAlign="center";
+    ctx.strokeStyle="rgba(20,30,60,.8)";ctx.lineWidth=3;
+    ctx.strokeText("受傷 -35%",0,20);ctx.fillText("受傷 -35%",0,20);
+  }else if(sp.k==="highground"){
+    ctx.fillStyle="rgba(201,160,106,.5)";rr(-27,-27,54,54,10);ctx.fill();
+    ctx.strokeStyle="rgba(255,209,102,.9)";ctx.lineWidth=2;ctx.setLineDash([5,4]);
+    rr(-27,-27,54,54,10);ctx.stroke();ctx.setLineDash([]);
+    /* 貓跳台平台 */
+    ctx.fillStyle="#9a7a52";rr(-19,-14,38,9,4);ctx.fill();
+    ctx.fillStyle="#b08a5e";rr(-19,-14,38,4,4);ctx.fill();
+    ctx.fillStyle="#7a5f3e";rr(-4,-5,8,17,3);ctx.fill();
+    ctx.fillStyle="#fff4e3";ctx.font="900 10.5px 'Noto Sans TC',sans-serif";ctx.textAlign="center";
+    ctx.strokeStyle="rgba(50,32,10,.8)";ctx.lineWidth=3;
+    ctx.strokeText("射程 +25%",0,23);ctx.fillText("射程 +25%",0,23);
+  }
+  ctx.restore();
 }
 function drawObstacle(o){
   var st=OBSTACLE_STYLE[o.k],x=cx(o.x),y=cy(o.y);
@@ -1849,6 +2007,84 @@ function drawObstacle(o){
     ctx.beginPath();ctx.moveTo(-6,14);ctx.lineTo(-13,-17);ctx.stroke();
     ctx.strokeStyle="#4e8e87";
     ctx.beginPath();ctx.moveTo(7,14);ctx.lineTo(13,-15);ctx.stroke();
+  }else if(o.k==="sofa"){
+    ctx.fillStyle="#6e757d";rr(-24,-20,48,18,7);ctx.fill();
+    ctx.fillStyle="#8b9299";rr(-24,-4,48,20,7);ctx.fill();
+    ctx.strokeStyle="rgba(0,0,0,.28)";ctx.lineWidth=2;
+    ctx.beginPath();ctx.moveTo(0,-4);ctx.lineTo(0,16);ctx.stroke();
+    ctx.fillStyle="rgba(255,255,255,.16)";rr(-20,-17,16,10,5);ctx.fill();rr(4,-17,16,10,5);ctx.fill();
+  }else if(o.k==="chair"){
+    ctx.fillStyle="#f4f2ec";rr(-17,-21,34,20,5);ctx.fill();
+    ctx.strokeStyle="#b9b4a6";ctx.lineWidth=2.2;rr(-17,-21,34,20,5);ctx.stroke();
+    ctx.beginPath();ctx.moveTo(-17,-11);ctx.lineTo(17,-11);ctx.stroke();
+    ctx.fillStyle="#e8e6df";rr(-20,1,40,9,4);ctx.fill();
+    ctx.strokeStyle="#b9b4a6";
+    ctx.beginPath();ctx.moveTo(-15,10);ctx.lineTo(-17,20);ctx.moveTo(15,10);ctx.lineTo(17,20);ctx.stroke();
+  }else if(o.k==="wallpanel"||o.k==="storage"){
+    ctx.strokeStyle="rgba(0,0,0,.24)";ctx.lineWidth=2;
+    ctx.beginPath();ctx.moveTo(-26,-8);ctx.lineTo(26,-8);ctx.moveTo(-26,7);ctx.lineTo(26,7);ctx.stroke();
+    if(o.k==="storage"){ctx.fillStyle="rgba(255,244,227,.5)";rr(-10,-16,20,7,2);ctx.fill();}
+  }else if(o.k==="tvcabinet"){
+    ctx.fillStyle="#2c2c33";rr(-19,-21,38,23,3);ctx.fill();
+    ctx.fillStyle="#4a6b8a";rr(-16,-18,32,17,2);ctx.fill();
+    ctx.fillStyle="rgba(255,255,255,.35)";ellipse(-7,-12,6,3);ctx.fill();
+    ctx.fillStyle="rgba(0,0,0,.3)";ctx.fillRect(-23,8,46,3.4);
+  }else if(o.k==="portrait"){
+    /* 牆上胖包畫像：原創小黑貓畫框，守護圖騰 */
+    ctx.fillStyle="#c9a06a";rr(-20,-23,40,42,4);ctx.fill();
+    ctx.fillStyle="#f2e8d8";rr(-16,-19,32,34,3);ctx.fill();
+    ctx.fillStyle="#23232b";
+    ctx.beginPath();ctx.moveTo(-11,-6);ctx.lineTo(-13,-16);ctx.lineTo(-4,-11);ctx.closePath();ctx.fill();
+    ctx.beginPath();ctx.moveTo(11,-6);ctx.lineTo(13,-16);ctx.lineTo(4,-11);ctx.closePath();ctx.fill();
+    ellipse(0,-2,13,11.5);ctx.fill();
+    ellipse(0,10,10,6);ctx.fill();
+    ctx.fillStyle="#c9d64e";ellipse(-4.6,-3,2.6,3);ctx.fill();ellipse(4.6,-3,2.6,3);ctx.fill();
+    ctx.fillStyle="#14141a";ellipse(-4.6,-3,0.9,2.2);ctx.fill();ellipse(4.6,-3,0.9,2.2);ctx.fill();
+    ctx.fillStyle="#d98a96";
+    ctx.beginPath();ctx.moveTo(-1.8,1.6);ctx.lineTo(1.8,1.6);ctx.lineTo(0,3.8);ctx.closePath();ctx.fill();
+    ctx.strokeStyle="rgba(255,209,102,.85)";ctx.lineWidth=2;
+    ctx.beginPath();ctx.arc(0,-2,22,0,Math.PI*2);ctx.stroke();
+  }else if(o.k==="cattree"){
+    ctx.fillStyle="#7a5f3e";rr(-5,-6,10,26,3);ctx.fill();
+    ctx.strokeStyle="rgba(0,0,0,.3)";ctx.lineWidth=1.6;
+    for(var ci=0;ci<4;ci++){ctx.beginPath();ctx.moveTo(-5,-1+ci*6);ctx.lineTo(5,-1+ci*6);ctx.stroke();}
+    ctx.fillStyle="#b08a5e";rr(-21,-19,42,11,5);ctx.fill();
+    ctx.fillStyle="#c9a878";rr(-21,-19,42,5,5);ctx.fill();
+    ctx.fillStyle="#9a7a52";ellipse(14,8,11,7);ctx.fill();
+  }else if(o.k==="microwave"){
+    ctx.fillStyle="#33333c";rr(-23,-19,46,34,4);ctx.fill();
+    ctx.fillStyle="#f5b04e";rr(-19,-15,27,26,3);ctx.fill();
+    ctx.fillStyle="rgba(255,244,227,.75)";ellipse(-8,-4,7,5);ctx.fill();
+    ctx.fillStyle="#ffd166";ellipse(14,-11,2.6,2.6);ctx.fill();ellipse(14,-3,2.6,2.6);ctx.fill();
+    ctx.fillStyle="#8fd16a";rr(10,3,9,5,2);ctx.fill();
+    /* 熱氣倒數 */
+    ctx.fillStyle="#fff4e3";ctx.font="900 11px 'Noto Sans TC',sans-serif";ctx.textAlign="center";
+    ctx.strokeStyle="rgba(30,18,8,.85)";ctx.lineWidth=3;
+    var mwTxt=waveActive?("♨️ "+Math.max(0,microwaveT).toFixed(0)+"s"):"♨️ 每7秒熱氣";
+    ctx.strokeText(mwTxt,0,-24);ctx.fillText(mwTxt,0,-24);
+  }else if(o.k==="suitcaseY"||o.k==="suitcaseW"){
+    ctx.strokeStyle="rgba(0,0,0,.35)";ctx.lineWidth=2.4;
+    ctx.beginPath();ctx.moveTo(-9,-20);ctx.lineTo(-9,-14);ctx.moveTo(9,-20);ctx.lineTo(9,-14);ctx.stroke();
+    rr(-10,-22,20,5,2);ctx.stroke();
+    ctx.beginPath();ctx.moveTo(-14,-14);ctx.lineTo(-14,16);ctx.moveTo(0,-14);ctx.lineTo(0,16);ctx.moveTo(14,-14);ctx.lineTo(14,16);ctx.stroke();
+    ctx.fillStyle="rgba(0,0,0,.22)";
+    ellipse(-15,19,4,3);ctx.fill();ellipse(15,19,4,3);ctx.fill();
+    ctx.fillStyle=o.k==="suitcaseY"?"#c95a4e":"#4a6fd8";rr(8,-8,11,8,2);ctx.fill();
+  }else if(o.k==="vangogh"){
+    /* 梵谷夜晚露天咖啡座貓抓板：原創星夜＋黃色咖啡座意象 */
+    ctx.fillStyle="#1e2c5e";rr(-26,-24,52,46,6);ctx.fill();
+    ctx.strokeStyle="#7fc4e8";ctx.lineWidth=2;ctx.lineCap="round";
+    [[-14,-14,7],[10,-16,9],[-4,-6,6]].forEach(function(s){
+      ctx.beginPath();ctx.arc(s[0],s[1],s[2],0.4,4.6);ctx.stroke();
+    });
+    ctx.fillStyle="#ffd166";
+    [[-19,-18],[17,-9],[-9,-2],[20,-20]].forEach(function(s){ellipse(s[0],s[1],2.6,2.6);ctx.fill();});
+    /* 黃色咖啡座遮棚與小桌 */
+    ctx.fillStyle="#f2c33c";
+    ctx.beginPath();ctx.moveTo(-20,2);ctx.lineTo(2,-4);ctx.lineTo(20,2);ctx.lineTo(16,8);ctx.lineTo(-16,8);ctx.closePath();ctx.fill();
+    ctx.fillStyle="#e8a34e";rr(-15,10,9,9,2);ctx.fill();rr(6,10,9,9,2);ctx.fill();
+    ctx.strokeStyle="rgba(0,0,0,.35)";ctx.lineWidth=1.6;
+    for(var vi=0;vi<3;vi++){ctx.beginPath();ctx.moveTo(-24,14+vi*4);ctx.lineTo(24,14+vi*4);ctx.stroke();}
   }
   ctx.fillStyle="rgba(255,244,227,.92)";
   ctx.font="900 11px 'Noto Sans TC',sans-serif";ctx.textAlign="center";
@@ -1863,7 +2099,23 @@ function drawNode(node){
   /* soft highlight ring */
   ctx.strokeStyle="rgba(255,209,102,.65)";ctx.lineWidth=2;ctx.setLineDash([5,5]);
   ellipse(0,0,26,26);ctx.stroke();ctx.setLineDash([]);
-  if(node.res==="food"){
+  if(node.label==="漢堡抱枕"){
+    /* 沙發旁的橘色漢堡抱枕（飼料資源點） */
+    ellipse(0,13,23,8);ctx.fillStyle="#d98a3a";ctx.fill();
+    ctx.fillStyle="#7a4a2b";rr(-22,2,44,10,5);ctx.fill();
+    ctx.fillStyle="#8fd16a";
+    ctx.beginPath();ctx.moveTo(-23,3);
+    for(var hi=0;hi<6;hi++)ctx.quadraticCurveTo(-19+hi*8,10,-15+hi*8,3);
+    ctx.lineTo(23,-2);ctx.lineTo(-23,-2);ctx.closePath();ctx.fill();
+    ctx.fillStyle="#f2c33c";
+    ctx.beginPath();ctx.moveTo(-20,-1);ctx.lineTo(20,-1);ctx.lineTo(8,8);ctx.lineTo(-4,2);ctx.closePath();ctx.fill();
+    ellipse(0,-8,22,11);ctx.fillStyle="#e8a34e";ctx.fill();
+    ctx.fillStyle="#fff4e3";
+    [[-12,-11],[-3,-14],[7,-12],[13,-8],[0,-7]].forEach(function(p){ellipse(p[0],p[1],2.6,1.5);ctx.fill();});
+    ctx.fillStyle="#fff4e3";ctx.font="900 10.5px 'Noto Sans TC',sans-serif";ctx.textAlign="center";
+    ctx.strokeStyle="rgba(60,32,8,.85)";ctx.lineWidth=3;
+    ctx.strokeText("🍔 漢堡抱枕",0,26);ctx.fillText("🍔 漢堡抱枕",0,26);
+  }else if(node.res==="food"){
     ellipse(0,6,22,9);ctx.fillStyle="#7a4a2b";ctx.fill();
     ellipse(0,2,22,10);ctx.fillStyle="#a9713f";ctx.fill();
     ctx.fillStyle="#6e4423";
@@ -1957,7 +2209,50 @@ function drawPangBao(x,y,s){
 }
 
 function drawCore(){
-  var y=cy(11),kx=coreX();
+  var y=cy(11),kx=coreX(),kind=currentMap().coreKind;
+  if(kind==="litterbox"){
+    /* 右下角貓砂盆：胖包鑽在裡面守罐罐 */
+    ctx.save();
+    rr(CELL*(kx-1)+2,CELL*11-6,CELL*3-4,CELL+2,14);
+    ctx.fillStyle="#5f7d8a";ctx.fill();
+    ctx.strokeStyle="#ffd166";ctx.lineWidth=2.4;ctx.stroke();
+    rr(CELL*(kx-1)+8,CELL*11,CELL*3-16,CELL-12,10);
+    ctx.fillStyle="#c3ccd0";ctx.fill();
+    ctx.fillStyle="#9fb0b6";
+    [[-58,14],[-34,24],[38,18],[62,26],[8,28]].forEach(function(p){
+      ellipse(cx(kx)+p[0],y+p[1]-8,5,3);ctx.fill();
+    });
+    ctx.fillStyle="#fff4e3";ctx.font="900 11px 'Noto Sans TC',sans-serif";ctx.textAlign="center";
+    ctx.strokeStyle="rgba(30,40,46,.85)";ctx.lineWidth=3;
+    ctx.strokeText("🧺 胖包的貓砂盆",cx(kx),y+26);ctx.fillText("🧺 胖包的貓砂盆",cx(kx),y+26);
+    ctx.restore();
+    drawCan(cx(kx-1)-8,y+2,0.85,"#e86a4e");
+    drawCan(cx(kx+1)+10,y+2,0.85,"#3e8e87");
+    drawPangBao(cx(kx),y-20,0.92);
+    return;
+  }
+  if(kind==="boxsofa"){
+    /* 紙箱沙發貓抓板倉庫 */
+    ctx.save();
+    rr(CELL*(kx-1)+2,CELL*11-8,CELL*3-4,CELL+4,10);
+    ctx.fillStyle="#c9a06a";ctx.fill();
+    ctx.strokeStyle="#ffd166";ctx.lineWidth=2.4;ctx.stroke();
+    ctx.fillStyle="#dcb57e";rr(CELL*(kx-1)+2,CELL*11-8,CELL*3-4,16,10);ctx.fill();
+    ctx.strokeStyle="rgba(122,74,43,.65)";ctx.lineWidth=2;
+    for(var bi=0;bi<5;bi++){
+      ctx.beginPath();
+      ctx.moveTo(CELL*(kx-1)+14+bi*36,CELL*11+14);
+      ctx.lineTo(CELL*(kx-1)+26+bi*36,CELL*11+34);ctx.stroke();
+    }
+    ctx.fillStyle="#fff4e3";ctx.font="900 11px 'Noto Sans TC',sans-serif";ctx.textAlign="center";
+    ctx.strokeStyle="rgba(60,32,8,.85)";ctx.lineWidth=3;
+    ctx.strokeText("📦 紙箱沙發倉庫",cx(kx),y+26);ctx.fillText("📦 紙箱沙發倉庫",cx(kx),y+26);
+    ctx.restore();
+    drawCan(cx(kx-1)-6,y+0,0.9,"#e86a4e");
+    drawCan(cx(kx+1)+8,y+0,0.9,"#3e8e87");
+    drawPangBao(cx(kx),y-22,0.92);
+    return;
+  }
   /* warehouse mat */
   ctx.save();
   rr(CELL*(kx-1)+3,CELL*11+3,CELL*3-6,CELL-6,12);
@@ -2796,7 +3091,9 @@ function draw(){
     ctx.fillStyle=err?"rgba(255,90,70,.4)":"rgba(143,209,106,.45)";
     rr(hover.x*CELL+2,hover.y*CELL+2,CELL-4,CELL-4,8);ctx.fill();
     if(DEFS[tool].range){
-      ctx.beginPath();ctx.arc(cx(hover.x),cy(hover.y),DEFS[tool].range,0,Math.PI*2);
+      var hovSp=specialAt(hover.x,hover.y);
+      var hovRange=DEFS[tool].range*((hovSp&&hovSp.k==="highground")?1.25:1);
+      ctx.beginPath();ctx.arc(cx(hover.x),cy(hover.y),hovRange,0,Math.PI*2);
       ctx.fillStyle="rgba(255,209,102,.13)";ctx.fill();
       ctx.strokeStyle="rgba(255,209,102,.6)";ctx.lineWidth=1.6;ctx.stroke();
     }
@@ -2913,6 +3210,10 @@ function showBuildingPanel(b){
   var info="<b>"+(ev?ev.icon+" ":"")+buildingName(b)+(EVOS[b.type]?" "+stageLabel(b):" Lv."+b.level)+"</b> · 耐久 "+Math.ceil(b.hp)+"/"+b.maxHp;
   if(def.range){var st=towerStats(b);info+=" · 傷害 "+Math.round(st.dmg)+" · 射程 "+Math.round(st.range/CELL*10)/10+" 格";}
   if(b.type==="collector")info+=" · 生產"+RES[b.res].name;
+  var spP=specialAt(b.x,b.y);
+  if(spP&&spP.k==="helmet")info+=" · 🪖 安全帽格受傷 -35%";
+  if(spP&&spP.k==="highground"&&def.range)info+=" · 🗼 高地射程 +25%";
+  if(def.range&&nearPortrait(b.x,b.y))info+=" · 🖼️ 畫像守護傷害 +12%";
   if(ev&&b.level>=5)info+=" · "+ev.d5;
   else if(ev&&b.level===4)info+=" · "+ev.d4;
   else if(ev)info+=" · "+ev.desc;
@@ -3021,7 +3322,7 @@ function renderMaps(){
       :(cleared?"🏆 已通關":"可前往")+(best?"<br>最佳 "+best+" 波":"");
     html+='<button class="mapcard'+(cur?" cur":"")+(locked?" locked":"")+'" data-map="'+i+'"'+(locked?" disabled":"")+'>'+
       '<span class="thumb" style="background:linear-gradient(180deg,'+m.floor[1]+','+m.floor[4]+')"><i></i></span>'+
-      '<span class="info"><span class="t">'+(i+1)+'. '+m.name+' <span style="color:var(--accent)">'+starsText(m.stars)+'</span></span>'+
+      '<span class="info"><span class="t">'+(i+1)+'. '+(m.icon?m.icon+" ":"")+m.name+' <span style="color:var(--accent)">'+starsText(m.stars)+'</span></span>'+
       '<span class="d" style="display:block">'+m.desc+'</span></span>'+
       '<span class="st">'+status+'</span></button>';
   });
@@ -3218,12 +3519,24 @@ canvas.addEventListener("pointerdown",function(ev){
       floater(cx(c.x),cy(c.y)-26,"+2 "+RES[node.res].name,"#ffe9b8",15);
       burst(cx(c.x),cy(c.y),RES[node.res].color,7);
       sfx.coin();refreshUI();
-      setMsg("手動採集 +2 "+RES[node.res].name+"。蓋上<b>採集器</b>就能自動生產輸送，不用一直點。");
+      setMsg((node.label?"🍔 <b>"+node.label+"</b>":"手動採集")+" +2 "+RES[node.res].name+"。蓋上<b>採集器</b>就能自動生產輸送，不用一直點。");
     }
     return;
   }
   selKey=null;
-  setMsg("選一個建築，再點地圖上的格子蓋下去。");
+  var spC=specialAt(c.x,c.y),obsC=obstacleAt(c.x,c.y);
+  if(spC){
+    var stC=SPECIAL_STYLE[spC.k];
+    setMsg(stC.icon+" <b>"+stC.label+"</b>："+stC.desc);
+  }else if(obsC&&obsC.k==="portrait"){
+    setMsg("🖼️ <b>胖包畫像守護圖騰</b>：附近 2.6 格內的炮塔傷害 +12%。畫像本身是障礙，敵人會繞開。");
+  }else if(obsC&&obsC.k==="microwave"){
+    setMsg("♨️ <b>微波爐熱氣機關</b>：戰鬥中每 7 秒噴一次熱氣，範圍內敵人受傷害並緩速 38%（1.8 秒）。噴發前橘圈會預告範圍。");
+  }else if(obsC){
+    setMsg("<b>"+OBSTACLE_STYLE[obsC.k].label+"</b>是地形障礙，不能蓋建築，敵人也會繞開它。");
+  }else{
+    setMsg("選一個建築，再點地圖上的格子蓋下去。");
+  }
   refreshUI();
 });
 
