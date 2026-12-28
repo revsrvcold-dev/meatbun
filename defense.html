@@ -53,12 +53,12 @@
   /* ---------- board ---------- */
   .boardbox{display:flex;justify-content:center}
   canvas#board{
-    width:min(100%,calc((100dvh - 382px)*0.75),540px); min-width:min(100%,300px);
+    width:min(100%,calc((100dvh - 462px)*0.75),540px); min-width:min(100%,300px);
     aspect-ratio:3/4; border-radius:16px; display:block; touch-action:none;
     box-shadow:0 10px 28px rgba(0,0,0,.35), inset 0 0 0 2px rgba(0,0,0,.2);
     cursor:pointer; background:#8a5a34;
   }
-  @media (max-height:700px){ canvas#board{width:min(100%,calc((100dvh - 300px)*0.75),540px)} }
+  @media (max-height:700px){ canvas#board{width:min(100%,calc((100dvh - 380px)*0.75),540px)} }
   /* ---------- message / selection ---------- */
   .msg{min-height:34px;display:flex;align-items:center;gap:8px;background:var(--panel);
     border:1.5px solid var(--line);border-radius:12px;padding:5px 10px;font-size:13.5px;font-weight:700;line-height:1.35}
@@ -68,11 +68,14 @@
   .msg button.ghost{background:var(--panel2);color:var(--ink);border:1.5px solid var(--line)}
   .msg button:disabled{opacity:.45}
   /* ---------- build palette ---------- */
-  .palette{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+  .palette{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
   .tool{background:var(--panel);border:2px solid var(--line);border-radius:14px;padding:6px 2px 5px;
-    color:var(--ink);font-family:inherit;cursor:pointer;text-align:center;min-height:74px;
+    color:var(--ink);font-family:inherit;cursor:pointer;text-align:center;min-height:70px;
     display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:1px}
-  .tool svg{width:30px;height:30px;flex:none}
+  .tool svg{width:27px;height:27px;flex:none}
+  .tool .lock{font-size:10.5px;font-weight:900;color:var(--accent);line-height:1.25}
+  .tool.locked{opacity:.62}
+  .tool.locked svg{filter:grayscale(.7)}
   .tool .nm{font-size:12.5px;font-weight:900;line-height:1.15}
   .tool .cost{font-size:10.5px;font-weight:800;color:var(--muted);line-height:1.25}
   .tool .cost b{color:var(--ink)}
@@ -225,9 +228,9 @@
     <p>掃地機器人、吸塵器、搶罐野貓，加上自爆雷、護盾光環機、召喚鴿子、搶塔章魚、定時無敵機、冰箱怪等<b>共 35 種敵人</b>，正一波波往胖包的罐罐倉庫衝來。<br>採集、生產、蓋塔——守住罐罐！</p>
     <div class="how">
       <div><span class="n">1</span><span><b>採集</b>：點地圖上的飼料碗／紙箱堆／貓砂盆可手動採集；蓋上<b>採集器</b>就會自動生產，資源包沿輸送線送回倉庫。</span></div>
-      <div><span class="n">2</span><span><b>蓋塔</b>：選下方建築再點格子。肉球砲台打單體、逗貓棒塔緩速、貓砂砲濺射、紙箱牆擋路。點已蓋好的塔可以升級或拆除。</span></div>
+      <div><span class="n">2</span><span><b>蓋塔</b>：選下方建築再點格子。肉球砲台打單體、逗貓棒塔緩速、貓砂砲濺射、紙箱牆擋路；新塔<b>高壓水槍塔</b>（擊退＋潮濕，第 3 波解鎖）、<b>絨毛守護塔</b>（光環增益＋修復，第 5 波解鎖）、<b>星辰魔法塔</b>（連鎖閃電克護盾隱形，第 7 波解鎖）隨波次逐步開放。點已蓋好的塔可以升級或拆除。</span></div>
       <div><span class="n">3</span><span><b>擋波次</b>：按「開始波次」迎敵，波次列會預告下一波的敵人組成，新敵人登場時也會提示（下方「🐛 敵人圖鑑」可查每種敵人的弱點）。守滿 <b>15 波</b>獲勝，之後可挑戰無盡模式。敵人衝進倉庫會偷走罐罐，倉庫歸零就輸了。</span></div>
-      <div><span class="n">4</span><span><b>五階進化與掉落素材</b>：四種塔共<b>五階</b>，第三階二選一分支，第四、五階沿分支進化成終極型態——但升四、五階除了資源，還要搭配<b>特定敵人的掉落素材</b>（例如鍋蓋碎片、影子鈴鐺、吸塵器核心）。素材跨局保留，下方「🎒 素材」可查數量與去哪打。</span></div>
+      <div><span class="n">4</span><span><b>五階進化與掉落素材</b>：七種塔共<b>五階</b>，第三階二選一分支，第四、五階沿分支進化成終極型態——但升四、五階除了資源，還要搭配<b>特定敵人的掉落素材</b>（例如鍋蓋碎片、影子鈴鐺、吸塵器核心）。素材跨局保留，下方「🎒 素材」可查數量與去哪打。</span></div>
       <div><span class="n">5</span><span><b>地圖與轉生</b>：守到第 10 波解鎖下一張地圖（共九張）。後三張有踏墊緩速、安全帽防禦格、貓跳台高地與微波爐熱氣等特殊地形，點空格子可看說明。通關後可<b>轉生</b>換肉球徽章，買永久強化，地圖解鎖與素材都不會重置。</span></div>
     </div>
     <div class="rowbtns">
@@ -445,9 +448,27 @@ var DEFS={
   paw:{name:"肉球砲台",desc:"射速快，單體傷害穩定",cost:{food:25,box:10},hp:130,range:168,dmg:10,cd:0.55},
   wand:{name:"逗貓棒塔",desc:"逗得敵人暈頭轉向，大幅緩速",cost:{box:20,litter:15},hp:110,range:155,dmg:3,cd:0.8,slow:0.45,slowT:1.3},
   cannon:{name:"貓砂砲",desc:"拋射貓砂團，範圍濺射傷害",cost:{litter:30,food:15},hp:140,range:195,dmg:18,cd:1.45,splash:72},
-  wall:{name:"紙箱牆",desc:"胖包最愛的紙箱，擋路兼當肉盾",cost:{box:8},hp:260}
+  wall:{name:"紙箱牆",desc:"胖包最愛的紙箱，擋路兼當肉盾",cost:{box:8},hp:260},
+  /* 新三塔（家裡物件發想、原創繪製）：水槍擊退潮濕、絨毛光環修復、星辰連鎖魔法。
+     unlockWave = 曾經到達該波次後永久解鎖（跨地圖、跨轉生保留）。 */
+  water:{name:"高壓水槍塔",desc:"高壓水柱擊退敵人並淋濕，潮濕敵人受魔法與毒傷害加深",cost:{box:25,litter:20},hp:125,range:165,dmg:7,cd:0.85,knock:15,wetAmp:0.35,wetDur:3,unlockWave:3},
+  plush:{name:"絨毛守護塔",desc:"絨毛娃娃排排坐守護：光環提升周圍炮塔傷害與攻速，並緩慢修復建築（本身不攻擊）",cost:{food:30,box:35},hp:175,range:152,dmg:0,cd:1,unlockWave:5},
+  star:{name:"星辰魔法塔",desc:"星星魔法連鎖跳躍多個目標，繞過護盾、能鎖定隱形敵人並逼它現形",cost:{food:35,litter:30},hp:115,range:188,dmg:14,cd:1.05,chain:2,unlockWave:7}
 };
-var TOOL_ORDER=["collector","paw","wand","cannon","wall"];
+var TOOL_ORDER=["collector","paw","wand","cannon","water","plush","star","wall"];
+/* 新塔解鎖：曾經到達指定波次即永久解鎖（看歷史最佳、地圖解鎖與通關紀錄） */
+function maxWaveReached(){
+  if(!S)return 1;
+  var m=S.wave,best=S.meta.best||{};
+  for(var k in best)m=Math.max(m,(best[k]||0)+1);
+  if(S.meta.unlocked>0)m=Math.max(m,UNLOCK_WAVE);
+  if(S.meta.cleared&&S.meta.cleared.length)m=Math.max(m,WIN_WAVE+1);
+  return m;
+}
+function towerUnlocked(type){
+  var uw=DEFS[type]&&DEFS[type].unlockWave;
+  return !uw||maxWaveReached()>=uw;
+}
 var EVO_LEVEL=3; /* 第三階二選一分支；四、五階沿分支進化，需掉落素材 */
 var STAGE_NAMES=["一階","二階","三階","四階","五階"];
 function stageLabel(b){return STAGE_NAMES[Math.max(0,Math.min(4,b.level-1))];}
@@ -505,7 +526,46 @@ var EVOS={
      n4:"彈力堡牆",d4:"反彈傷害提升，攻擊者還會被彈退一段距離。",
      mats4:{spring:3,sack:2},
      n5:"彈力城牆",d5:"終極型態：攻擊者被狠狠彈飛並有機會暈眩，反彈傷害驚人，敵人越打越退。",
-     mats5:{spring:6,propeller:3}}]
+     mats5:{spring:6,propeller:3}}],
+  water:[
+    {id:"pressure",name:"強壓噴射",icon:"💦",cost:{box:50,litter:40},
+     desc:"水壓全開：擊退距離大幅提升、傷害增加，敵人被沖得連連後退（坦克貓與大王擊退效果減弱）。",
+     n4:"消防水柱",d4:"擊退與傷害再提升，連厚血敵人都被沖退一大段。",
+     mats4:{propeller:3,spray:2},
+     n5:"海嘯水炮",d5:"終極型態：一發水炮如海嘯席捲，命中點周圍敵人一起被沖退並淋濕，防線前寸步難行。",
+     mats5:{propeller:5,ice:3,core:1}},
+    {id:"soak",name:"浸透水霧",icon:"🫧",cost:{box:40,litter:55},
+     desc:"水柱化作水霧濺射：整群敵人被淋濕並微微緩速，潮濕時受魔法與毒傷害大幅加深，和星辰魔法塔、毒砂砲是絕配。",
+     n4:"潮濕領域",d4:"濺射範圍擴大、潮濕加深更強、緩速更明顯，整片敵人都濕透。",
+     mats4:{spray:3,sack:2},
+     n5:"深海浸透",d5:"終極型態：敵人全身浸透，魔法與毒傷害翻倍，移動也明顯變慢，是所有魔法與毒傷的放大器。",
+     mats5:{spray:5,venom:3}}],
+  plush:[
+    {id:"cheer",name:"應援娃娃",icon:"🧸",cost:{food:55,box:45},
+     desc:"娃娃們揮旗應援：光環內炮塔傷害與攻速提升幅度大增（同種增益多座取最強，不疊加）。",
+     n4:"娃娃應援團",d4:"應援光環範圍擴大，增益再提升，整排炮塔火力全開。",
+     mats4:{sack:3,plate:2},
+     n5:"絨毛嘉年華",d5:"終極型態：整座塔變成絨毛嘉年華，光環內炮塔傷害與攻速暴增，胖包看了都想加入。",
+     mats5:{sack:5,bell:3,core:1}},
+    {id:"mend",name:"修補娃娃",icon:"🪡",cost:{food:45,box:60},
+     desc:"娃娃們拿起針線：修復周圍建築的速度大幅提升，紙箱牆與炮塔邊打邊補。",
+     n4:"縫補工坊",d4:"修復更快、光環範圍擴大，光環內建築受到的傷害還減少 20%。",
+     mats4:{plate:3,spray:2},
+     n5:"絨毛醫院",d5:"終極型態：修復速度驚人，光環內建築受傷減少 30%，防線像被娃娃們緊緊抱住一樣穩固。",
+     mats5:{plate:6,spray:4}}],
+  star:[
+    {id:"chainlightning",name:"連鎖星雷",icon:"⚡",cost:{food:60,litter:50},
+     desc:"星雷在敵人間連鎖跳躍更多次，射速提升，整群敵人一起被電（連鎖傷害逐跳遞減）。",
+     n4:"星雷網絡",d4:"連鎖次數與傷害再提升，星雷織成電網覆蓋整條路線。",
+     mats4:{battery:3,bell:2},
+     n5:"銀河星爆",d5:"終極型態：星雷連鎖七次且幾乎不衰減，整片星空為胖包放電，護盾與隱形都無所遁形。",
+     mats5:{battery:5,bell:3,core:2}},
+    {id:"starfall",name:"星星隕落",icon:"🌠",cost:{food:70,litter:45},
+     desc:"改走重砲路線：召喚星星砸下，單發傷害與濺射大增、裝填較慢，命中還有機會震暈敵人。",
+     n4:"流星雨",d4:"星星更大顆，傷害與濺射範圍再提升。",
+     mats4:{battery:2,plate:3},
+     n5:"星辰墜落",d5:"終極型態：整顆星辰墜落，超大範圍毀滅傷害並震暈整群敵人，夜空都為之一亮。",
+     mats5:{core:3,battery:4}}]
 };
 function evoDef(b){
   if(!b||!b.evo||!EVOS[b.type])return null;
@@ -632,7 +692,7 @@ var ENEMY_DEFS={
   vacuum:{name:"吸塵器",icon:"🌀",intro:3,hp:118,speed:29,dmg:8,atk:13,reward:{litter:4,food:2},
     desc:"血厚、撞牆痛，移動慢。需要集火或毒砂持續扣血，紙箱牆能拖住它。"},
   shieldbot:{name:"鍋蓋機器人",icon:"🛡️",intro:4,hp:92,speed:34,dmg:6,atk:10,reward:{box:4,litter:2},
-    desc:"頂著鍋蓋當盾：肉球與逗貓棒的傷害被減免近半，但貓砂砲濺射和毒砂能繞過鍋蓋打滿傷害。"},
+    desc:"頂著鍋蓋當盾：肉球與逗貓棒的傷害被減免近半，但貓砂砲濺射、毒砂與星辰魔法塔的連鎖閃電能繞過鍋蓋打滿傷害。"},
   tankcat:{name:"紙箱坦克貓",icon:"📦",intro:5,hp:265,speed:20,dmg:12,atk:16,reward:{box:8,food:4},
     desc:"躲在紙箱坦克裡，血量極厚、拆牆超痛，而且抗緩速（緩速效果大打折扣、幾乎凍不住）。狙擊肉球與毒砂專打它。"},
   healer:{name:"治療噴霧瓶",icon:"🧴",intro:6,hp:72,speed:38,dmg:3,atk:5,reward:{litter:5,food:2},
@@ -646,7 +706,7 @@ var ENEMY_DEFS={
   squirrel:{name:"彈弓松鼠",icon:"🐿️",intro:9,hp:78,speed:40,dmg:4,atk:9,reward:{food:5,box:2},
     desc:"會停在遠處用彈弓射你的炮塔與採集器，不靠近也能拆建築。射程夠的塔或狙擊肉球能反制它。"},
   shadowcat:{name:"影子貓",icon:"🌑",intro:10,hp:68,speed:59,dmg:6,atk:8,reward:{box:5,litter:3},
-    desc:"會週期性隱形，隱形時炮塔鎖定不到它（範圍魅惑能把它逼現形）。在它現形時集火，或用範圍傷害掃。"},
+    desc:"會週期性隱形，隱形時一般炮塔鎖定不到它（範圍魅惑能把它逼現形，星辰魔法塔更能直接鎖定並逼它現形）。在它現形時集火，或用範圍傷害掃。"},
   thief:{name:"小偷浣熊",icon:"🦝",intro:11,hp:82,speed:67,dmg:2,atk:6,reward:{food:12,box:9,litter:7},
     desc:"衝進倉庫不只偷罐罐，還會順手摸走你的飼料、紙箱與貓砂；血量低時會加速逃竄。擊退它能拿回豐厚獎勵。"},
   bomber:{name:"自爆掃地雷",icon:"💣",intro:4,hp:52,speed:55,dmg:6,atk:6,reward:{food:4,litter:2},
@@ -855,6 +915,7 @@ function repathAll(){
 
 /* ---------------- building ---------------- */
 function canBuild(type,x,y){
+  if(!towerUnlocked(type))return DEFS[type].name+"尚未解鎖：曾經到達第 "+DEFS[type].unlockWave+" 波後永久解鎖（目前最高到達第 "+maxWaveReached()+" 波）";
   if(!inGrid(x,y)||isCore(x,y)||bAt(x,y))return "這格已經有東西了";
   var obs=obstacleAt(x,y);
   if(obs)return "這裡是"+OBSTACLE_STYLE[obs.k].label+"，是地形障礙，不能蓋（敵人也會繞開它）";
@@ -918,6 +979,8 @@ function buildingMaxHp(b){
   else if(b.level>=5)hp=Math.round(hp*1.85);
   if(b.evo==="fortress")hp=Math.round(hp*(b.level>=5?3.4:b.level>=4?2.8:2.2));
   else if(b.evo==="bounce")hp=Math.round(hp*(b.level>=5?2.0:b.level>=4?1.7:1.45));
+  else if(b.evo==="mend")hp=Math.round(hp*(b.level>=5?2.2:b.level>=4?1.9:1.6));
+  else if(b.evo==="cheer")hp=Math.round(hp*(b.level>=5?1.7:b.level>=4?1.5:1.3));
   return hp;
 }
 function upgradeBuilding(b){
@@ -964,7 +1027,7 @@ function evolveBuilding(b,evoId){
   pay(ev.cost);b.evo=evoId;b.cd=0;
   var newMax=buildingMaxHp(b);
   if(newMax>b.maxHp){b.hp+=newMax-b.maxHp;b.maxHp=newMax;}
-  if(evoId==="fortress")b.hp=b.maxHp;
+  if(evoId==="fortress"||evoId==="mend")b.hp=b.maxHp;
   burst(cx(b.x),cy(b.y),"#ffd166",26);sfx.win();
   floater(cx(b.x),cy(b.y)-38,ev.icon+" "+ev.name+"！","#ffd166",17);
   setMsg("<b>"+ev.name+"</b> 進階完成！"+ev.desc);
@@ -974,6 +1037,8 @@ function evolveBuilding(b,evoId){
 function damageBuilding(b,dmg){
   var spD=specialAt(b.x,b.y);
   if(spD&&spD.k==="helmet")dmg*=0.65; /* 藍色小安全帽防禦格：受傷 -35% */
+  var auraP=plushAuraFor(b);
+  if(auraP&&auraP.protect)dmg*=(1-auraP.protect); /* 修補娃娃四/五階光環減傷 */
   b.hp-=dmg;
   if(b.hp<=0){
     delete S.buildings[key(b.x,b.y)];
@@ -1120,7 +1185,7 @@ function spawnEnemy(type,opts){
     splitDone:false,announced:!!opts.quiet,
     summonT:3.2,summonLeft:4,absorbT:2.6,cleanseT:2.4,fridgeT:3.6,
     phaseT:2.6,invuln:false,phaseMsgT:0,cloneT:5.5,cloneLeft:type==="copier"?2:0,
-    poisonSpread:false,dotKind:"poison"
+    poisonSpread:false,dotKind:"poison",wetT:0,wetAmp:0
   };
   enemies.push(e);
   /* 首次登場提示（每種敵人只介紹一次，跨局保留） */
@@ -1225,6 +1290,44 @@ function buyPermUpgrade(id){
 }
 
 /* ---------------- combat update ---------------- */
+/* 絨毛守護塔光環數值：增益/修復/減傷/範圍（多座取最強，不疊加） */
+function plushStats(b){
+  var lv=b.level-1;
+  var st={
+    range:(DEFS.plush.range+lv*13)*(1+0.04*permLv("range")),
+    dmgBuff:0.10+0.02*lv, speedBuff:0.08+0.015*lv,
+    repair:3+0.8*lv, protect:0
+  };
+  if(b.evo==="cheer"){
+    st.dmgBuff=0.18+0.02*lv;st.speedBuff=0.14+0.015*lv;
+    if(b.level>=4){st.dmgBuff=0.26;st.speedBuff=0.20;st.range+=24;}
+    if(b.level>=5){st.dmgBuff=0.38;st.speedBuff=0.28;st.range+=40;}
+  }else if(b.evo==="mend"){
+    st.repair*=2.4;
+    if(b.level>=4){st.repair=(3+0.8*lv)*3.6;st.protect=0.20;st.range+=20;}
+    if(b.level>=5){st.repair=(3+0.8*lv)*5.5;st.protect=0.30;st.range+=36;}
+  }
+  var spP=specialAt(b.x,b.y);
+  if(spP&&spP.k==="highground")st.range*=1.25;
+  return st;
+}
+/* 建築 b 受到的絨毛光環：每種增益取範圍內最強一座（同種不疊加，
+   應援的火力增益與修補的減傷可以同時生效；自己是絨毛塔時不吃自己的） */
+function plushAuraFor(b){
+  var best=null;
+  for(var k in S.buildings){
+    var t=S.buildings[k];
+    if(t.type!=="plush"||t===b||t.disabledT>0)continue;
+    var ps=plushStats(t);
+    var dx=cx(t.x)-cx(b.x),dy=cy(t.y)-cy(b.y);
+    if(dx*dx+dy*dy>ps.range*ps.range)continue;
+    if(!best)best={dmgBuff:0,speedBuff:0,protect:0};
+    best.dmgBuff=Math.max(best.dmgBuff,ps.dmgBuff);
+    best.speedBuff=Math.max(best.speedBuff,ps.speedBuff);
+    best.protect=Math.max(best.protect,ps.protect);
+  }
+  return best;
+}
 function towerStats(b){
   var d=DEFS[b.type],lv=b.level-1;
   var st={
@@ -1234,7 +1337,8 @@ function towerStats(b){
     splash:d.splash?d.splash+lv*8:0,
     slow:d.slow,slowT:d.slowT,
     targets:1,freeze:0,freezeDur:0.85,poisonDps:0,dotDur:3,aura:false,
-    chain:0,bossMul:1,auraFreeze:0,spread:false,burnDps:0
+    chain:d.chain||0,chainFactor:0.6,bossMul:1,auraFreeze:0,spread:false,burnDps:0,
+    knock:d.knock||0,wetAmp:d.wetAmp||0,wetDur:d.wetDur||0
   };
   var tier=b.level;
   if(b.evo==="double"){
@@ -1261,11 +1365,33 @@ function towerStats(b){
     st.dmg*=1.95;st.splash+=48;st.cd*=1.5;
     if(tier>=4){st.dmg*=1.5;st.splash+=30;st.burnDps=st.dmg*0.22;st.dotDur=3;}
     if(tier>=5){st.dmg*=1.65;st.splash+=44;st.burnDps=st.dmg*0.3;st.dotDur=4;st.range+=20;}
+  }else if(b.evo==="pressure"){
+    st.knock=30;st.dmg*=1.3;st.cd*=0.9;
+    if(tier>=4){st.knock=42;st.dmg*=1.35;}
+    if(tier>=5){st.knock=58;st.dmg*=1.5;st.splash=54;st.range+=16;}
+  }else if(b.evo==="soak"){
+    st.knock=8;st.wetAmp=0.55;st.wetDur=4.5;st.splash=58;st.slow=0.18;st.slowT=1.2;
+    if(tier>=4){st.wetAmp=0.75;st.wetDur=5.2;st.splash=74;st.slow=0.25;}
+    if(tier>=5){st.wetAmp=1.0;st.wetDur=6;st.splash=92;st.slow=0.32;st.range+=18;}
+  }else if(b.evo==="chainlightning"){
+    st.chain=4;st.cd*=0.85;st.dmg*=0.92;
+    if(tier>=4){st.chain=5;st.cd*=0.85;st.dmg*=1.2;}
+    if(tier>=5){st.chain=7;st.dmg*=1.35;st.chainFactor=0.8;st.range+=20;}
+  }else if(b.evo==="starfall"){
+    st.chain=0;st.dmg*=2.1;st.cd*=1.6;st.splash=62;st.freeze=0.18;st.freezeDur=0.7;
+    if(tier>=4){st.dmg*=1.5;st.splash=84;st.freeze=0.24;}
+    if(tier>=5){st.dmg*=1.7;st.splash=112;st.freeze=0.32;st.freezeDur=0.95;st.range+=18;}
   }
+  if(b.type==="plush")st.range=plushStats(b).range;
   /* 特殊地形：貓跳台高地射程 +25%；胖包畫像守護圖騰附近傷害 +12% */
   var spT=specialAt(b.x,b.y);
-  if(spT&&spT.k==="highground")st.range*=1.25;
+  if(spT&&spT.k==="highground"&&b.type!=="plush")st.range*=1.25;
   if(nearPortrait(b.x,b.y))st.dmg*=1.12;
+  /* 絨毛守護塔光環：周圍炮塔傷害與攻速提升（取最強一座） */
+  if(b.type!=="plush"&&DEFS[b.type].range){
+    var auraB=plushAuraFor(b);
+    if(auraB){st.dmg*=1+auraB.dmgBuff;st.cd*=1-auraB.speedBuff;}
+  }
   return st;
 }
 /* factor = 速度倍率（0.55 = 慢 45%）。紙箱坦克貓抗緩速，效果打折。 */
@@ -1359,10 +1485,25 @@ function update(dt){
       fb.hp=Math.min(fb.maxHp,fb.hp+(fb.level>=5?16:7)*dt);
     if(fb.disabledT>0)fb.disabledT-=dt;
   }
+  /* 絨毛守護塔：緩慢修復光環內建築（不含自己；被佔領/凍結時停止） */
+  for(var pk in S.buildings){
+    var pb=S.buildings[pk];
+    if(pb.type!=="plush"||pb.disabledT>0)continue;
+    var psR=plushStats(pb);
+    for(var rk2 in S.buildings){
+      var rb=S.buildings[rk2];
+      if(rb===pb||rb.hp>=rb.maxHp)continue;
+      var rdx=cx(rb.x)-cx(pb.x),rdy=cy(rb.y)-cy(pb.y);
+      if(rdx*rdx+rdy*rdy<=psR.range*psR.range){
+        rb.hp=Math.min(rb.maxHp,rb.hp+psR.repair*dt);
+        if(Math.random()<dt*2.2)burst(cx(rb.x),cy(rb.y)-14,"#ffb3c2",1);
+      }
+    }
+  }
   /* towers */
   for(var k2 in S.buildings){
     var t=S.buildings[k2],def=DEFS[t.type];
-    if(!def.range)continue;
+    if(!def.range||t.type==="plush")continue; /* 絨毛守護塔不攻擊，靠光環與修復 */
     if(t.disabledT>0)continue; /* 被章魚佔領或冰箱凍結 */
     var st=towerStats(t);
     /* 磁力干擾機：附近炮塔攻速大幅變慢 */
@@ -1378,8 +1519,8 @@ function update(dt){
       if(dist<=st.range)inRange.push({en:en,score:Math.abs(en.x-cx(coreX()))+Math.abs(en.y-cy(11))});
     });
     inRange.sort(function(a,b){return a.score-b.score;});
-    /* 影子貓隱形時一般炮塔鎖定不到；範圍魅惑是範圍效果，能把它逼現形 */
-    var visible=inRange.filter(function(it){return !it.en.invis;});
+    /* 影子貓隱形時一般炮塔鎖定不到；範圍魅惑能逼現形，星辰魔法塔能直接鎖定隱形 */
+    var visible=t.type==="star"?inRange:inRange.filter(function(it){return !it.en.invis;});
     var best=visible.length?visible[0].en:null;
     if(st.aura){
       t.angle+=dt*2.4;
@@ -1408,11 +1549,12 @@ function update(dt){
           projectiles.push({
             x:txp+Math.cos(t.angle)*20,y:typ+Math.sin(t.angle)*20,
             target:visible[ti].en,
-            speed:t.type==="cannon"?300:(t.evo==="sniper"?640:460),
+            speed:t.type==="cannon"?300:(t.evo==="sniper"?640:t.type==="star"?540:t.type==="water"?500:460),
             dmg:st.dmg*(visible[ti].en.type==="boss"||visible[ti].en.type==="tankcat"||visible[ti].en.type==="fridge"?st.bossMul:1),
             splash:st.splash,slow:st.slow,slowT:st.slowT,
             freeze:st.freeze,freezeDur:st.freezeDur,poisonDps:st.poisonDps,
             burnDps:st.burnDps,dotDur:st.dotDur,spread:st.spread,chain:st.chain,
+            chainFactor:st.chainFactor,knock:st.knock,wetAmp:st.wetAmp,wetDur:st.wetDur,
             kind:t.type,evo:t.evo,source:t
           });
         }
@@ -1436,6 +1578,9 @@ function update(dt){
             var ddx=en.x-tg.x,ddy=en.y-tg.y;
             if(Math.sqrt(ddx*ddx+ddy*ddy)<=pr.splash){
               if(pr.slow)applySlow(en,1-pr.slow,pr.slowT);
+              if(pr.wetAmp){en.wetT=Math.max(en.wetT,pr.wetDur);en.wetAmp=Math.max(en.wetAmp,pr.wetAmp);}
+              if(pr.knock)knockEnemy(en,pr.knock*0.55);
+              if(pr.kind==="star"&&en.invis){en.invis=false;en.revealT=1.5;en.stealthT=2.4;}
               if(pr.poisonDps&&en.type!=="cleanser"){
                 en.poisonT=pr.dotDur||3;en.poisonDps=Math.max(en.poisonDps,pr.poisonDps*0.7);
                 en.poisonSpread=!!pr.spread;en.dotKind="poison";
@@ -1481,6 +1626,7 @@ function update(dt){
       if(Math.random()<dt*6)burst(en.x,en.y-8,"#8fd16a",1);
     }
     if(en.slowT>0){en.slowT-=dt;if(en.slowT<=0)en.slowF=1;}
+    if(en.wetT>0){en.wetT-=dt;if(en.wetT<=0)en.wetAmp=0;}
     /* 影子貓：週期隱形（被範圍魅惑逼現形後暫時不能再隱形） */
     if(en.type==="shadowcat"){
       if(en.revealT>0){en.revealT-=dt;en.invis=false;}
@@ -1703,9 +1849,22 @@ function update(dt){
   saveT+=dt;
   if(saveT>6){saveT=0;save(false);}
 }
+/* 高壓水槍擊退：沿敵人前進方向反推（坦克貓/大王效果減弱） */
+function knockEnemy(en,px){
+  if(en.dead||px<=0)return;
+  if(en.type==="boss")px*=0.22;
+  else if(en.type==="tankcat"||en.type==="fridge")px*=0.4;
+  var tx2,ty2;
+  if(en.flying||en.pathI>=en.path.length){tx2=cx(coreX());ty2=cy(10);}
+  else{var wp2=en.path[en.pathI];tx2=cx(wp2.x);ty2=cy(wp2.y);}
+  var dx2=tx2-en.x,dy2=ty2-en.y,dd2=Math.sqrt(dx2*dx2+dy2*dy2)||1;
+  en.x-=dx2/dd2*px;en.y-=dy2/dd2*px;
+  en.x=Math.max(-30,Math.min(W+30,en.x));en.y=Math.max(-30,Math.min(H,en.y));
+  if(px>=34&&en.pathI>0)en.pathI--;
+}
 function hitEnemy(en,pr){
-  /* 閃避蝴蝶：閃避直接射擊（範圍/毒傷躲不掉） */
-  if(en.type==="butterfly"&&Math.random()<0.35){
+  /* 閃避蝴蝶：閃避直接射擊（範圍/毒傷/星辰魔法躲不掉） */
+  if(en.type==="butterfly"&&pr.kind!=="star"&&Math.random()<0.35){
     floater(en.x,en.y-30,"🦋 閃避！","#ffb3c2",13);
     burst(en.x,en.y,"#ffb3c2",5);
     return;
@@ -1723,24 +1882,39 @@ function hitEnemy(en,pr){
     en.poisonT=pr.dotDur||3;en.poisonDps=Math.max(en.poisonDps,pr.burnDps);
     en.dotKind="burn";
   }
+  /* 高壓水槍：淋濕（魔法/毒傷害加深）＋擊退 */
+  if(pr.wetAmp){
+    var wasDry=en.wetT<=0;
+    en.wetT=Math.max(en.wetT,pr.wetDur);en.wetAmp=Math.max(en.wetAmp,pr.wetAmp);
+    if(wasDry)floater(en.x,en.y-34,"💧 潮濕","#7fc4e8",13);
+  }
+  if(pr.knock){knockEnemy(en,pr.knock);burst(en.x,en.y,"#7fc4e8",7);}
+  /* 星辰魔法：命中逼隱形敵人現形 */
+  if(pr.kind==="star"&&en.invis){
+    en.invis=false;en.revealT=1.6;en.stealthT=2.6;
+    floater(en.x,en.y-40,"⭐ 現形！","#ffd166",14);
+  }
   damageEnemy(en,pr.dmg,pr.kind,pr.source);
-  burst(en.x,en.y,pr.evo==="freeze"?"#bfe6f5":pr.evo==="poison"?"#8fd16a":pr.kind==="wand"?"#ffd166":pr.kind==="cannon"?"#cfd8dc":"#ffb3c2",5);
-  /* 五階千手肉球：連鎖彈跳 */
-  if(pr.chain>0&&!en.dead||pr.chain>0){
-    var chainLeft=pr.chain,from=en,chainDmg=pr.dmg*0.55,guard=0;
-    while(chainLeft>0&&guard<4){
+  burst(en.x,en.y,pr.kind==="star"?"#ffd166":pr.kind==="water"?"#7fc4e8":pr.evo==="freeze"?"#bfe6f5":pr.evo==="poison"?"#8fd16a":pr.kind==="wand"?"#ffd166":pr.kind==="cannon"?"#cfd8dc":"#ffb3c2",5);
+  /* 連鎖彈跳（五階千手肉球／星辰魔法塔）：不重複打同一隻 */
+  if(pr.chain>0){
+    var chainLeft=pr.chain,from=en,chainDmg=pr.dmg*(pr.chainFactor||0.55),guard=0;
+    var visited=[en];
+    while(chainLeft>0&&guard<10){
       guard++;
-      var bestC=null,bestCD=118;
+      var bestC=null,bestCD=pr.kind==="star"?132:118;
       enemies.forEach(function(o){
-        if(o.dead||o===from)return;
+        if(o.dead||visited.indexOf(o)>=0)return;
         var cdx=o.x-from.x,cdy=o.y-from.y,cd=Math.sqrt(cdx*cdx+cdy*cdy);
         if(cd<bestCD){bestCD=cd;bestC=o;}
       });
       if(!bestC)break;
-      floater(bestC.x,bestC.y-32,"🐾 連鎖","#ffd166",12);
+      visited.push(bestC);
+      if(pr.kind==="star"&&bestC.invis){bestC.invis=false;bestC.revealT=1.6;bestC.stealthT=2.6;}
+      floater(bestC.x,bestC.y-32,pr.kind==="star"?"⚡ 連鎖":"🐾 連鎖","#ffd166",12);
       burst(bestC.x,bestC.y,"#ffd166",7);
-      damageEnemy(bestC,chainDmg,"paw",pr.source);
-      from=bestC;chainDmg*=0.7;chainLeft--;
+      damageEnemy(bestC,chainDmg,pr.kind==="star"?"star":"paw",pr.source);
+      from=bestC;chainDmg*=0.78;chainLeft--;
     }
   }
 }
@@ -1771,8 +1945,10 @@ function damageEnemy(en,dmg,kind,source){
   }
   /* 鍋蓋護盾：肉球/逗貓棒傷害減免近半；貓砂砲、毒、魅惑、反彈繞過鍋蓋 */
   if(en.type==="shieldbot"&&(kind==="paw"||kind==="wand"))dmg*=0.55;
-  /* 護盾光環：同伴傷害 -40%（毒/灼燒/魅惑繞過） */
-  if(en.type!=="shieldaura"&&kind!=="poison"&&kind!=="burn"&&kind!=="charm"&&
+  /* 潮濕敵人受魔法（星辰）與毒傷害加深——水槍塔的搭配價值 */
+  if(en.wetT>0&&(kind==="star"||kind==="poison"))dmg*=1+(en.wetAmp||0.35);
+  /* 護盾光環：同伴傷害 -40%（毒/灼燒/魅惑/星辰魔法繞過） */
+  if(en.type!=="shieldaura"&&kind!=="poison"&&kind!=="burn"&&kind!=="charm"&&kind!=="star"&&
      enemies.some(function(o){
        return !o.dead&&o.type==="shieldaura"&&Math.abs(o.x-en.x)<108&&Math.abs(o.y-en.y)<108;
      }))dmg*=0.6;
@@ -2268,6 +2444,17 @@ function drawCore(){
 
 function drawBuilding(b){
   var x=cx(b.x),y=cy(b.y);
+  /* 絨毛守護塔光環範圍（選取時更明顯） */
+  if(b.type==="plush"&&b.disabledT<=0){
+    var psD=plushStats(b),selD=selKey===key(b.x,b.y);
+    ctx.save();
+    ctx.beginPath();ctx.arc(x,y,psD.range,0,Math.PI*2);
+    ctx.fillStyle=b.evo==="mend"?"rgba(143,209,106,"+(selD?0.13:0.05)+")":"rgba(255,179,194,"+(selD?0.14:0.06)+")";
+    ctx.fill();
+    ctx.strokeStyle=b.evo==="mend"?"rgba(143,209,106,.55)":"rgba(255,143,171,.55)";
+    ctx.lineWidth=1.8;ctx.setLineDash([6,7]);ctx.lineDashOffset=-timeNow*16;ctx.stroke();
+    ctx.restore();
+  }
   ctx.save();ctx.translate(x,y);
   /* shadow */
   ellipse(0,20,24,7);ctx.fillStyle="rgba(0,0,0,.28)";ctx.fill();
@@ -2393,6 +2580,143 @@ function drawBuilding(b){
     ctx.restore();
     ellipse(0,-6,13,11);ctx.fillStyle=b.evo==="poison"?"#6a9a5e":b.evo==="meteor"?"#a85f3a":"#648894";ctx.fill();
     ellipse(-4,-10,5.4,3.8);ctx.fillStyle="rgba(255,255,255,.2)";ctx.fill();
+  }else if(b.type==="water"){
+    /* 高壓水槍塔：綠/藍機身＋黃色大水箱（原創繪製） */
+    var tankC=b.evo==="soak"?"#3a9ad8":"#f2c33c",bodyC=b.evo==="pressure"?"#2e9e5b":"#2e7fc9";
+    ctx.fillStyle=tankC;rr(-23,-4,30,25,9);ctx.fill();
+    ctx.fillStyle="rgba(255,255,255,.35)";rr(-23,-4,30,8,9);ctx.fill();
+    ctx.strokeStyle="rgba(0,0,0,.3)";ctx.lineWidth=2;rr(-23,-4,30,25,9);ctx.stroke();
+    ellipse(-8,9,8.6,7.6);ctx.fillStyle="rgba(127,196,232,.9)";ctx.fill();
+    ctx.fillStyle="#fff4e3";ctx.font="900 10px 'Noto Sans TC',sans-serif";ctx.textAlign="center";
+    ctx.fillText("水",-8,12.5);
+    /* pressure gauge */
+    ellipse(-17,-11,6.4,6.4);ctx.fillStyle="#fff4e3";ctx.fill();
+    ctx.strokeStyle="#8a5a30";ctx.lineWidth=2;ellipse(-17,-11,6.4,6.4);ctx.stroke();
+    ctx.strokeStyle="#e86a4e";ctx.lineWidth=2.2;ctx.lineCap="round";
+    var ga=-2.2+b.level*0.55+Math.sin(timeNow*6+b.x)*0.14;
+    ctx.beginPath();ctx.moveTo(-17,-11);ctx.lineTo(-17+Math.cos(ga)*4.6,-11+Math.sin(ga)*4.6);ctx.stroke();
+    ctx.save();ctx.rotate(b.angle);
+    ctx.fillStyle=bodyC;rr(-2,-8,26,16,7);ctx.fill();
+    ctx.fillStyle="rgba(255,255,255,.28)";rr(-2,-8,26,6,7);ctx.fill();
+    ctx.fillStyle="#ffd166";rr(20,-5.4,10,10.8,4);ctx.fill();
+    ctx.fillStyle="#8a5a30";ellipse(30,0,2.8,4.2);ctx.fill();
+    if(b.evo==="pressure"){ctx.fillStyle="#ffd166";ellipse(8,-11,6,4.6);ctx.fill();ellipse(16,-11,6,4.6);ctx.fill();}
+    if(b.evo==="soak"){
+      ctx.fillStyle="rgba(191,230,245,.9)";
+      [[34,-9],[38,0],[34,9]].forEach(function(pp){ellipse(pp[0],pp[1],2.8,2.8);ctx.fill();});
+    }
+    ctx.restore();
+    ellipse(0,-7,10.6,8.6);ctx.fillStyle=bodyC;ctx.fill();
+    ellipse(-3,-10,4.6,3.2);ctx.fillStyle="rgba(255,255,255,.3)";ctx.fill();
+    if(b.level>=3){ctx.fillStyle="#7fc4e8";ctx.font="900 13px 'Noto Sans TC',sans-serif";ctx.textAlign="center";
+      ctx.fillText("💧",17,-20+Math.sin(timeNow*5+b.x)*2.4);}
+  }else if(b.type==="star"){
+    /* 星辰魔法塔：藍色星星魔法帽（原創繪製）＋魔法書底座 */
+    ctx.fillStyle="#3a3a6e";rr(-22,8,44,14,4);ctx.fill();
+    ctx.fillStyle="#f2e8d8";rr(-18,10,36,9,3);ctx.fill();
+    ctx.strokeStyle="#b8a888";ctx.lineWidth=1.6;
+    ctx.beginPath();ctx.moveTo(0,10);ctx.lineTo(0,19);ctx.stroke();
+    ctx.fillStyle="#ffd166";ctx.font="900 10px 'Noto Sans TC',sans-serif";ctx.textAlign="center";
+    ctx.fillText("✦",-9,17.5);ctx.fillText("✦",9,17.5);
+    var hatH=30+b.level*3.4,swayS=Math.sin(timeNow*2.6+b.x)*2.2;
+    ctx.fillStyle=b.evo==="starfall"?"#5a3a9e":"#2e5fc9";
+    ctx.beginPath();
+    ctx.moveTo(-17,10);ctx.quadraticCurveTo(-8,-hatH*0.55,swayS,-hatH);
+    ctx.quadraticCurveTo(9,-hatH*0.5,17,10);ctx.closePath();ctx.fill();
+    ctx.fillStyle="rgba(255,255,255,.16)";
+    ctx.beginPath();ctx.moveTo(-17,10);ctx.quadraticCurveTo(-8,-hatH*0.55,swayS,-hatH);
+    ctx.quadraticCurveTo(-2,-hatH*0.5,-3,10);ctx.closePath();ctx.fill();
+    ellipse(0,11,23,6.4);ctx.fillStyle=b.evo==="starfall"?"#4a2e84":"#244a9e";ctx.fill();
+    /* stars & moon on hat, more with level */
+    ctx.fillStyle="#ffd166";ctx.font="900 11px 'Noto Sans TC',sans-serif";
+    var starPts=[[-8,-4],[6,-12],[-3,-20],[8,-26],[0,-33]];
+    for(var si=0;si<Math.min(starPts.length,1+b.level);si++)
+      ctx.fillText("★",starPts[si][0]+swayS*0.4,starPts[si][1]);
+    ctx.font="900 13px 'Noto Sans TC',sans-serif";
+    ctx.fillText("☾",-11,-16);
+    /* orbiting magic stars */
+    for(var oi2=0;oi2<2+(b.level>=4?1:0);oi2++){
+      var oa2=timeNow*2.6+oi2*Math.PI*2/3+b.x;
+      ctx.fillStyle=b.evo==="chainlightning"?"#ffe97a":"#bfe6f5";
+      ctx.font="900 13px 'Noto Sans TC',sans-serif";
+      ctx.fillText("✦",Math.cos(oa2)*25,-8+Math.sin(oa2)*13);
+    }
+    if(b.evo==="chainlightning"){
+      ctx.strokeStyle="rgba(255,233,122,.9)";ctx.lineWidth=2.2;ctx.lineCap="round";
+      ctx.beginPath();ctx.moveTo(14,-26);ctx.lineTo(9,-14);ctx.lineTo(15,-14);ctx.lineTo(10,-2);ctx.stroke();
+    }
+  }else if(b.type==="plush"){
+    /* 絨毛守護塔：三隻原創絨毛娃娃排排坐（小熊/兔兔/小貓） */
+    ctx.fillStyle="#8a5a6e";rr(-26,12,52,11,5);ctx.fill();
+    ctx.fillStyle="#a8748c";rr(-26,12,52,5,5);ctx.fill();
+    var bobP=Math.sin(timeNow*3.4+b.x)*1.6;
+    /* bear (left) */
+    ctx.save();ctx.translate(-16,2+bobP*0.5);
+    ellipse(-6,-13,4.6,4.6);ctx.fillStyle="#b9824a";ctx.fill();
+    ellipse(6,-13,4.6,4.6);ctx.fill();
+    ellipse(-6,-13,2.4,2.4);ctx.fillStyle="#e8c8a0";ctx.fill();
+    ellipse(6,-13,2.4,2.4);ctx.fill();
+    ellipse(0,4,9.6,8.6);ctx.fillStyle="#c9925a";ctx.fill();
+    ellipse(0,6,5.6,5);ctx.fillStyle="#f2d9b8";ctx.fill();
+    ellipse(0,-7,8.6,7.6);ctx.fillStyle="#c9925a";ctx.fill();
+    ellipse(0,-4.4,4.2,3.2);ctx.fillStyle="#f2d9b8";ctx.fill();
+    ellipse(-3.4,-8.6,1.5,1.9);ctx.fillStyle="#2c1c10";ctx.fill();
+    ellipse(3.4,-8.6,1.5,1.9);ctx.fill();
+    ellipse(0,-5.6,1.7,1.3);ctx.fill();
+    ctx.restore();
+    /* bunny (middle, taller) */
+    ctx.save();ctx.translate(0,-2-bobP*0.6);
+    ctx.fillStyle="#e8e0ee";
+    ctx.save();ctx.rotate(-0.16);ellipse(-4.6,-19,3.6,9);ctx.fill();ctx.restore();
+    ctx.save();ctx.rotate(0.16);ellipse(4.6,-19,3.6,9);ctx.fill();ctx.restore();
+    ctx.fillStyle="#ffb3c2";
+    ctx.save();ctx.rotate(-0.16);ellipse(-4.6,-19,1.7,6);ctx.fill();ctx.restore();
+    ctx.save();ctx.rotate(0.16);ellipse(4.6,-19,1.7,6);ctx.fill();ctx.restore();
+    ellipse(0,7,9.6,8.6);ctx.fillStyle="#f2ecf6";ctx.fill();
+    ellipse(0,-5,8.6,7.6);ctx.fill();
+    ellipse(-3.4,-6.6,1.5,1.9);ctx.fillStyle="#2c2438";ctx.fill();
+    ellipse(3.4,-6.6,1.5,1.9);ctx.fill();
+    ctx.fillStyle="#ff8fab";
+    ctx.beginPath();ctx.moveTo(-1.6,-3);ctx.lineTo(1.6,-3);ctx.lineTo(0,-1);ctx.closePath();ctx.fill();
+    ellipse(-6,-2.6,2.4,1.7);ctx.fillStyle="rgba(255,143,171,.65)";ctx.fill();
+    ellipse(6,-2.6,2.4,1.7);ctx.fill();
+    ctx.restore();
+    /* kitty (right) */
+    ctx.save();ctx.translate(16,2+bobP*0.4);
+    ctx.fillStyle="#f2c33c";
+    ctx.beginPath();ctx.moveTo(-8,-10);ctx.lineTo(-9,-19);ctx.lineTo(-2,-13);ctx.closePath();ctx.fill();
+    ctx.beginPath();ctx.moveTo(8,-10);ctx.lineTo(9,-19);ctx.lineTo(2,-13);ctx.closePath();ctx.fill();
+    ctx.fillStyle="#ffb3c2";
+    ctx.beginPath();ctx.moveTo(-7,-12);ctx.lineTo(-7.6,-16.4);ctx.lineTo(-3.6,-13);ctx.closePath();ctx.fill();
+    ctx.beginPath();ctx.moveTo(7,-12);ctx.lineTo(7.6,-16.4);ctx.lineTo(3.6,-13);ctx.closePath();ctx.fill();
+    ellipse(0,4,9.6,8.6);ctx.fillStyle="#f7cf5e";ctx.fill();
+    ellipse(0,-6,8.6,7.6);ctx.fill();
+    ellipse(-3.4,-7.6,1.5,1.9);ctx.fillStyle="#2c1c10";ctx.fill();
+    ellipse(3.4,-7.6,1.5,1.9);ctx.fill();
+    ctx.fillStyle="#ff8fab";
+    ctx.beginPath();ctx.moveTo(-1.6,-4);ctx.lineTo(1.6,-4);ctx.lineTo(0,-2);ctx.closePath();ctx.fill();
+    ctx.strokeStyle="rgba(120,80,20,.7)";ctx.lineWidth=1.3;ctx.lineCap="round";
+    ctx.beginPath();ctx.moveTo(-8,-4);ctx.lineTo(-12,-5);ctx.moveTo(8,-4);ctx.lineTo(12,-5);ctx.stroke();
+    ctx.restore();
+    if(b.evo==="cheer"){
+      ctx.strokeStyle="#8a5a30";ctx.lineWidth=2.2;ctx.lineCap="round";
+      ctx.beginPath();ctx.moveTo(-24,-6);ctx.lineTo(-24,-22);ctx.moveTo(24,-6);ctx.lineTo(24,-22);ctx.stroke();
+      ctx.fillStyle="#ff8fab";
+      ctx.beginPath();ctx.moveTo(-24,-22);ctx.lineTo(-13,-18.6);ctx.lineTo(-24,-15);ctx.closePath();ctx.fill();
+      ctx.fillStyle="#7fc4e8";
+      ctx.beginPath();ctx.moveTo(24,-22);ctx.lineTo(13,-18.6);ctx.lineTo(24,-15);ctx.closePath();ctx.fill();
+    }else if(b.evo==="mend"){
+      ctx.fillStyle="#8fd16a";ctx.font="900 14px 'Noto Sans TC',sans-serif";ctx.textAlign="center";
+      ctx.fillText("✚",0,-30+Math.sin(timeNow*4+b.x)*2.4);
+      ctx.strokeStyle="#e8e4da";ctx.lineWidth=2;ctx.lineCap="round";
+      ctx.beginPath();ctx.moveTo(20,-14);ctx.quadraticCurveTo(27,-6,22,2);ctx.stroke();
+      ellipse(20,-15,2.6,2.6);ctx.fillStyle="#c7ccd1";ctx.fill();
+    }
+    if(b.level>=2){
+      ctx.fillStyle="#ffb3c2";ctx.font="900 11px 'Noto Sans TC',sans-serif";ctx.textAlign="center";
+      ctx.fillText("♥",-20,-24+Math.sin(timeNow*4.2+b.x)*2.4);
+      ctx.fillText("♥",20,-26+Math.cos(timeNow*4.2+b.y)*2.4);
+    }
   }
   ctx.restore();
 
@@ -3070,6 +3394,11 @@ function drawEnemy(en){
     ctx.fillStyle="#8fd16a";ctx.font="900 13px 'Noto Sans TC',sans-serif";ctx.textAlign="center";
     ctx.fillText("☠",-15,-24+Math.sin(timeNow*7+en.wob)*2.4);
   }
+  if(en.wetT>0){
+    ctx.globalAlpha=0.22;ellipse(0,0,24,20);ctx.fillStyle="#4a9ad8";ctx.fill();ctx.globalAlpha=1;
+    ctx.fillStyle="#7fc4e8";ctx.font="900 14px 'Noto Sans TC',sans-serif";ctx.textAlign="center";
+    ctx.fillText("💧",16,-24+Math.sin(timeNow*7+en.wob)*2.4);
+  }
   ctx.restore();
   /* hp bar */
   var bw=en.type==="boss"?64:en.type==="tankcat"?56:en.type==="roach"||en.type==="minibroom"?30:40;
@@ -3141,9 +3470,15 @@ function draw(){
     if(p.kind==="paw"){
       ellipse(p.x,p.y,6.4,5.6);ctx.fillStyle="#e8a0ae";ctx.fill();
       ctx.fillStyle="#23232b";ellipse(p.x,p.y-4,3,2.4);ctx.fill();
-    }else if(p.kind==="wand"){
-      ctx.fillStyle="#ffd166";ctx.font="900 14px 'Noto Sans TC',sans-serif";ctx.textAlign="center";
-      ctx.fillText("✦",p.x,p.y+5);
+    }else if(p.kind==="wand"||p.kind==="star"){
+      ctx.fillStyle=p.kind==="star"?"#ffe97a":"#ffd166";
+      ctx.font="900 "+(p.kind==="star"?17:14)+"px 'Noto Sans TC',sans-serif";ctx.textAlign="center";
+      ctx.strokeStyle="rgba(58,58,140,.8)";ctx.lineWidth=2.6;
+      ctx.strokeText("✦",p.x,p.y+6);ctx.fillText("✦",p.x,p.y+6);
+    }else if(p.kind==="water"){
+      ellipse(p.x,p.y,7,5.4);ctx.fillStyle="#4a9ad8";ctx.fill();
+      ellipse(p.x-2,p.y-1.6,2.6,1.9);ctx.fillStyle="rgba(255,255,255,.8)";ctx.fill();
+      ellipse(p.x+6,p.y+3,3,2.4);ctx.fillStyle="rgba(127,196,232,.85)";ctx.fill();
     }else{
       ellipse(p.x,p.y,p.evo==="meteor"?11:8,p.evo==="meteor"?9.6:7);
       ctx.fillStyle=p.evo==="poison"?"#8fd16a":p.evo==="meteor"?"#f59b3c":"#c3ccd0";ctx.fill();
@@ -3182,7 +3517,10 @@ var TOOL_ICONS={
   paw:'<svg viewBox="0 0 40 40"><rect x="6" y="24" width="28" height="11" rx="3" fill="#c9a06a"/><ellipse cx="20" cy="17" rx="10" ry="8.6" fill="#23232b"/><ellipse cx="20" cy="19" rx="4.8" ry="4" fill="#e8a0ae"/><circle cx="12" cy="12" r="3" fill="#e8a0ae"/><circle cx="17" cy="9.4" r="3" fill="#e8a0ae"/><circle cx="23" cy="9.4" r="3" fill="#e8a0ae"/><circle cx="28" cy="12" r="3" fill="#e8a0ae"/></svg>',
   wand:'<svg viewBox="0 0 40 40"><rect x="11" y="29" width="18" height="8" rx="3" fill="#7a4a6e"/><line x1="16" y1="30" x2="27" y2="9" stroke="#8a5a30" stroke-width="3.4" stroke-linecap="round"/><path d="M27 9 Q34 15 30 22" stroke="#e8e4da" stroke-width="1.8" fill="none"/><path d="M30 20 l2 4.4 4.8.6 -3.5 3.3 1 4.7 -4.3-2.4 -4.3 2.4 1-4.7 -3.5-3.3 4.8-.6Z" fill="#ffd166" transform="translate(-3.5,-6) scale(.92)"/></svg>',
   cannon:'<svg viewBox="0 0 40 40"><rect x="5" y="23" width="30" height="12" rx="4" fill="#5f7d8a"/><ellipse cx="20" cy="26" rx="11" ry="3.6" fill="#c3ccd0"/><rect x="15" y="9" width="19" height="10" rx="4" fill="#46606b" transform="rotate(-18 24 14)"/><ellipse cx="33" cy="8" rx="3" ry="4.6" fill="#141e23" transform="rotate(-18 33 8)"/><circle cx="16" cy="17" r="6.4" fill="#648894"/></svg>',
-  wall:'<svg viewBox="0 0 40 40"><rect x="5" y="18" width="30" height="17" rx="3" fill="#c9a06a"/><rect x="5" y="18" width="30" height="6" rx="3" fill="#dcb57e"/><rect x="11" y="6" width="18" height="13" rx="3" fill="#d9b078"/><line x1="20" y1="6" x2="20" y2="35" stroke="#a37c46" stroke-width="2.2"/><ellipse cx="27" cy="28" rx="3.4" ry="2.8" fill="rgba(122,74,43,.7)"/></svg>'
+  wall:'<svg viewBox="0 0 40 40"><rect x="5" y="18" width="30" height="17" rx="3" fill="#c9a06a"/><rect x="5" y="18" width="30" height="6" rx="3" fill="#dcb57e"/><rect x="11" y="6" width="18" height="13" rx="3" fill="#d9b078"/><line x1="20" y1="6" x2="20" y2="35" stroke="#a37c46" stroke-width="2.2"/><ellipse cx="27" cy="28" rx="3.4" ry="2.8" fill="rgba(122,74,43,.7)"/></svg>',
+  water:'<svg viewBox="0 0 40 40"><rect x="4" y="18" width="20" height="17" rx="6" fill="#f2c33c"/><ellipse cx="14" cy="27" rx="5.4" ry="4.6" fill="#7fc4e8"/><rect x="14" y="9" width="17" height="10" rx="4" fill="#2e7fc9" transform="rotate(-14 22 14)"/><rect x="29" y="5" width="7" height="7" rx="2" fill="#ffd166" transform="rotate(-14 32 8)"/><circle cx="9" cy="12" r="4.4" fill="#fff4e3" stroke="#8a5a30" stroke-width="1.8"/><path d="M35 16 q3 3 0 6" stroke="#7fc4e8" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg>',
+  plush:'<svg viewBox="0 0 40 40"><rect x="4" y="30" width="32" height="6" rx="3" fill="#8a5a6e"/><circle cx="10" cy="14" r="3" fill="#b9824a"/><circle cx="17" cy="14" r="3" fill="#b9824a"/><ellipse cx="13.5" cy="23" rx="6.4" ry="6" fill="#c9925a"/><circle cx="13.5" cy="19" r="5.4" fill="#c9925a"/><ellipse cx="26" cy="9" rx="2.6" ry="6.4" fill="#e8e0ee" transform="rotate(-12 26 9)"/><ellipse cx="31" cy="9" rx="2.6" ry="6.4" fill="#e8e0ee" transform="rotate(12 31 9)"/><ellipse cx="28.5" cy="24" rx="6" ry="5.6" fill="#f2ecf6"/><circle cx="28.5" cy="19" r="5.2" fill="#f2ecf6"/><circle cx="11.6" cy="18.6" r="1" fill="#2c1c10"/><circle cx="15.4" cy="18.6" r="1" fill="#2c1c10"/><circle cx="26.6" cy="18.6" r="1" fill="#2c2438"/><circle cx="30.4" cy="18.6" r="1" fill="#2c2438"/><path d="M20 8 l1.2 2.6 2.8.4 -2 2 .5 2.8 -2.5-1.3 -2.5 1.3 .5-2.8 -2-2 2.8-.4Z" fill="#ffb3c2"/></svg>',
+  star:'<svg viewBox="0 0 40 40"><rect x="7" y="30" width="26" height="7" rx="2" fill="#3a3a6e"/><rect x="10" y="31.6" width="20" height="4" rx="1.6" fill="#f2e8d8"/><path d="M11 30 Q13 12 24 4 Q24 16 29 30Z" fill="#2e5fc9"/><ellipse cx="20" cy="30" rx="12" ry="3.4" fill="#244a9e"/><path d="M17 17 l1.1 2.4 2.6.4 -1.9 1.8 .5 2.6 -2.3-1.2 -2.3 1.2 .5-2.6 -1.9-1.8 2.6-.4Z" fill="#ffd166"/><path d="M23 9 l.8 1.7 1.9.3 -1.4 1.3 .4 1.9 -1.7-.9 -1.7.9 .4-1.9 -1.4-1.3 1.9-.3Z" fill="#ffd166"/><path d="M13.5 24 a3.4 3.4 0 1 0 3 4.6 a2.8 2.8 0 1 1 -3-4.6Z" fill="#ffd166"/></svg>'
 };
 function buildPalette(){
   var pal=document.getElementById("palette");pal.innerHTML="";
@@ -3190,8 +3528,14 @@ function buildPalette(){
     var d=DEFS[type];
     var btn=document.createElement("button");
     btn.className="tool";btn.dataset.type=type;
-    btn.innerHTML=TOOL_ICONS[type]+'<span class="nm">'+d.name+'</span><span class="cost">'+costText(d.cost)+'</span>';
+    btn.innerHTML=TOOL_ICONS[type]+'<span class="nm">'+d.name+'</span><span class="cost">'+costText(d.cost)+'</span>'+
+      (d.unlockWave?'<span class="lock"></span>':"");
     btn.addEventListener("click",function(){
+      if(!towerUnlocked(type)){
+        tool=null;selKey=null;
+        setMsg("🔒 <b>"+d.name+"</b>尚未解鎖：曾經到達<b>第 "+d.unlockWave+" 波</b>後永久解鎖（目前最高到達第 "+maxWaveReached()+" 波）。"+d.desc+"。");
+        refreshUI();return;
+      }
       tool=(tool===type)?null:type;selKey=null;
       if(tool)setMsg("<b>"+d.name+"</b>："+d.desc+"。點地圖格子蓋下去。");
       else setMsg("選一個建築，再點地圖上的格子蓋下去。");
@@ -3208,7 +3552,18 @@ function showBuildingPanel(b){
   var bar=document.getElementById("msgBar");
   var def=DEFS[b.type],ev=evoDef(b);
   var info="<b>"+(ev?ev.icon+" ":"")+buildingName(b)+(EVOS[b.type]?" "+stageLabel(b):" Lv."+b.level)+"</b> · 耐久 "+Math.ceil(b.hp)+"/"+b.maxHp;
-  if(def.range){var st=towerStats(b);info+=" · 傷害 "+Math.round(st.dmg)+" · 射程 "+Math.round(st.range/CELL*10)/10+" 格";}
+  if(b.type==="plush"){
+    var psI=plushStats(b);
+    info+=" · 光環 "+Math.round(psI.range/CELL*10)/10+" 格 · 炮塔傷害 +"+Math.round(psI.dmgBuff*100)+
+      "% · 攻速 +"+Math.round(psI.speedBuff*100)+"% · 修復 "+psI.repair.toFixed(1)+" HP/秒"+
+      (psI.protect?" · 光環內建築受傷 -"+Math.round(psI.protect*100)+"%":"");
+  }else if(def.range){
+    var st=towerStats(b);
+    info+=" · 傷害 "+Math.round(st.dmg)+" · 射程 "+Math.round(st.range/CELL*10)/10+" 格";
+    if(b.type==="star"&&st.chain)info+=" · ⚡ 連鎖 "+st.chain+" 次";
+    if(b.type==="star")info+=" · 克護盾/隱形";
+    if(b.type==="water")info+=" · 擊退 "+Math.round(st.knock)+" · 💧潮濕魔法/毒傷 +"+Math.round(st.wetAmp*100)+"%";
+  }
   if(b.type==="collector")info+=" · 生產"+RES[b.res].name;
   var spP=specialAt(b.x,b.y);
   if(spP&&spP.k==="helmet")info+=" · 🪖 安全帽格受傷 -35%";
@@ -3264,8 +3619,12 @@ function refreshUI(){
   document.getElementById("btnSound").textContent=S.muted?"🔇":"🔊";
   var tools=document.querySelectorAll(".tool");
   tools.forEach(function(el){
+    var unlocked=towerUnlocked(el.dataset.type);
     el.classList.toggle("sel",el.dataset.type===tool);
-    el.classList.toggle("cant",!canAfford(DEFS[el.dataset.type].cost));
+    el.classList.toggle("cant",unlocked&&!canAfford(DEFS[el.dataset.type].cost));
+    el.classList.toggle("locked",!unlocked);
+    var lockEl=el.querySelector(".lock");
+    if(lockEl)lockEl.textContent=unlocked?"":"🔒 第 "+DEFS[el.dataset.type].unlockWave+" 波解鎖";
   });
 }
 
@@ -3622,8 +3981,9 @@ document.getElementById("btnContinue").addEventListener("click",function(){
   refreshUI();
 });
 document.addEventListener("keydown",function(ev){
-  if(ev.key>="1"&&ev.key<="5"){
+  if(ev.key>="1"&&ev.key<="8"){
     var type=TOOL_ORDER[Number(ev.key)-1];
+    if(!type||!towerUnlocked(type)){if(type)setMsg("🔒 <b>"+DEFS[type].name+"</b>尚未解鎖：第 "+DEFS[type].unlockWave+" 波解鎖。");return;}
     tool=tool===type?null:type;selKey=null;refreshUI();
   }else if(ev.key===" "){
     ev.preventDefault();
