@@ -196,6 +196,7 @@
   <div class="foot">
     <button class="menubtn" id="btnMaps">🗺 地圖</button>
     <button class="menubtn" id="btnFoes">🐛 敵人圖鑑</button>
+    <button class="menubtn" id="btnMats">🎒 素材 <span id="matLbl">0</span></button>
     <button class="menubtn" id="btnRebirth">✨ 轉生 · 🐾 <span id="badgeLbl">0</span></button>
     <span id="saveLbl">進度會自動存檔</span>
     <button id="btnReset">重新開始</button>
@@ -221,18 +222,20 @@
       <ellipse cx="44" cy="108" rx="10" ry="6" fill="#2a2a33"/><ellipse cx="76" cy="108" rx="10" ry="6" fill="#2a2a33"/>
     </svg>
     <h1>胖包罐罐防衛戰</h1>
-    <p>掃地機器人、吸塵器、搶罐野貓，加上高速老鼠玩具、紙箱坦克貓、會治療的噴霧瓶、飛越紙箱牆的無人機、隱形影子貓等<b>共 15 種敵人</b>，正一波波往胖包的罐罐倉庫衝來（難度已提升約 20%）。<br>採集、生產、蓋塔——守住罐罐！</p>
+    <p>掃地機器人、吸塵器、搶罐野貓，加上自爆雷、護盾光環機、召喚鴿子、搶塔章魚、定時無敵機、冰箱怪等<b>共 35 種敵人</b>，正一波波往胖包的罐罐倉庫衝來。<br>採集、生產、蓋塔——守住罐罐！</p>
     <div class="how">
       <div><span class="n">1</span><span><b>採集</b>：點地圖上的飼料碗／紙箱堆／貓砂盆可手動採集；蓋上<b>採集器</b>就會自動生產，資源包沿輸送線送回倉庫。</span></div>
       <div><span class="n">2</span><span><b>蓋塔</b>：選下方建築再點格子。肉球砲台打單體、逗貓棒塔緩速、貓砂砲濺射、紙箱牆擋路。點已蓋好的塔可以升級或拆除。</span></div>
       <div><span class="n">3</span><span><b>擋波次</b>：按「開始波次」迎敵，波次列會預告下一波的敵人組成，新敵人登場時也會提示（下方「🐛 敵人圖鑑」可查每種敵人的弱點）。守滿 <b>15 波</b>獲勝，之後可挑戰無盡模式。敵人衝進倉庫會偷走罐罐，倉庫歸零就輸了。</span></div>
-      <div><span class="n">4</span><span><b>進階與轉生</b>：塔升到 <b>Lv.3</b> 可二選一分支進階；守到第 10 波解鎖下一張地圖（共六張）。通關後可<b>轉生</b>換肉球徽章，買永久強化，地圖解鎖不會重置。</span></div>
+      <div><span class="n">4</span><span><b>五階進化與掉落素材</b>：四種塔共<b>五階</b>，第三階二選一分支，第四、五階沿分支進化成終極型態——但升四、五階除了資源，還要搭配<b>特定敵人的掉落素材</b>（例如鍋蓋碎片、影子鈴鐺、吸塵器核心）。素材跨局保留，下方「🎒 素材」可查數量與去哪打。</span></div>
+      <div><span class="n">5</span><span><b>地圖與轉生</b>：守到第 10 波解鎖下一張地圖（共六張）。通關後可<b>轉生</b>換肉球徽章，買永久強化，地圖解鎖與素材都不會重置。</span></div>
     </div>
     <div class="rowbtns">
       <button id="btnContinue" style="display:none">繼續上次進度</button>
       <button id="btnNew">開始新遊戲</button>
       <button id="btnMapsStart" class="ghost">🗺 選擇地圖（共六張）</button>
-      <button id="btnFoesStart" class="ghost">🐛 敵人圖鑑（共 15 種）</button>
+      <button id="btnFoesStart" class="ghost">🐛 敵人圖鑑（共 35 種）</button>
+      <button id="btnMatsStart" class="ghost">🎒 素材背包（掉落物）</button>
       <button id="btnRebirthStart" class="ghost">✨ 轉生大廳</button>
     </div>
   </div>
@@ -285,9 +288,20 @@
 <div class="overlay" id="ovFoes">
   <div class="card wide">
     <h2>🐛 敵人圖鑑</h2>
-    <p class="sub">共 15 種敵人，隨波次逐步登場。每種的行為都不同——先看懂再佈防，緩速、濺射與集火各有派上用場的時候。</p>
+    <p class="sub">共 35 種敵人，隨波次逐步登場。每種的行為都不同——先看懂再佈防，緩速、濺射與集火各有派上用場的時候。標示掉落素材的敵人，是塔升四、五階的關鍵。</p>
     <div class="maplist" id="foeList"></div>
     <div class="rowbtns"><button id="btnFoesClose" class="ghost">關閉</button></div>
+  </div>
+</div>
+
+<!-- material backpack -->
+<div class="overlay" id="ovMats">
+  <div class="card wide">
+    <h2>🎒 素材背包</h2>
+    <p class="sub">塔升<b>四階、五階</b>需要特定敵人的掉落素材。素材跨地圖、跨轉生保留，不會消失；同種敵人連續沒掉會有保底，正常推進波次就能逐步湊齊。</p>
+    <div class="badgebar" id="matInfo"></div>
+    <div class="maplist" id="matList"></div>
+    <div class="rowbtns"><button id="btnMatsClose" class="ghost">關閉</button></div>
   </div>
 </div>
 
@@ -372,36 +386,154 @@ var DEFS={
   wall:{name:"紙箱牆",desc:"胖包最愛的紙箱，擋路兼當肉盾",cost:{box:8},hp:260}
 };
 var TOOL_ORDER=["collector","paw","wand","cannon","wall"];
-var EVO_LEVEL=3; /* towers can branch-evolve from this level */
-/* 分支進階：每種塔二選一，進階後仍可升級到 Lv.5 */
+var EVO_LEVEL=3; /* 第三階二選一分支；四、五階沿分支進化，需掉落素材 */
+var STAGE_NAMES=["一階","二階","三階","四階","五階"];
+function stageLabel(b){return STAGE_NAMES[Math.max(0,Math.min(4,b.level-1))];}
+/* 五階成長：1→2 階用資源升級，3 階二選一分支，
+   4、5 階沿分支進化成更強型態，且必須搭配特定敵人的掉落素材（mats4/mats5）。 */
 var EVOS={
   paw:[
     {id:"double",name:"雙爪連射",icon:"🐾🐾",cost:{food:55,box:30},
-     desc:"兩隻肉球左右開弓，同時打兩個目標，射速大幅提升，單發傷害略降。"},
+     desc:"兩隻肉球左右開弓，同時打兩個目標，射速大幅提升，單發傷害略降。",
+     n4:"四爪狂舞",d4:"四隻肉球同時出爪，一次打三個目標，射速再提升。",
+     mats4:{spring:3,lid:2},
+     n5:"千手肉球",d5:"終極型態：同時打四個目標，命中還會連鎖彈跳到附近敵人，彷彿千手胖包分身齊出爪。",
+     mats5:{spring:5,propeller:2,battery:2}},
     {id:"sniper",name:"狙擊肉球",icon:"🎯",cost:{food:70,litter:35},
-     desc:"射程大增、單發傷害翻倍多，專打吸塵器與大王；出爪較慢。"}],
+     desc:"射程大增、單發傷害翻倍多，專打吸塵器與大王；出爪較慢。",
+     n4:"穿雲狙擊",d4:"射程與單發傷害再大幅提升，對血厚敵人與大王有額外傷害。",
+     mats4:{sling:3,bell:2},
+     n5:"天罰肉球",d5:"終極型態：一爪如天罰，超高傷害還帶小範圍震波，對大王傷害再加倍。",
+     mats5:{core:2,bell:3,battery:2}}],
   wand:[
     {id:"charm",name:"範圍魅惑",icon:"💗",cost:{box:45,litter:40},
-     desc:"整片範圍的敵人都被逗得暈頭轉向，持續緩速並受小傷害。"},
+     desc:"整片範圍的敵人都被逗得暈頭轉向，持續緩速並受小傷害。",
+     n4:"魅惑領域",d4:"魅惑範圍擴大、緩速更強，範圍內敵人持續受傷，隱形敵人無所遁形。",
+     mats4:{spray:2,sack:2},
+     n5:"萬貓朝拜",d5:"終極型態：整片領域的敵人被逗到定格，有機會直接被魅惑凍住，緩速接近定身。",
+     mats5:{bell:3,spray:4}},
     {id:"freeze",name:"冰凍羽毛",icon:"❄️",cost:{box:40,litter:55},
-     desc:"羽毛帶寒氣：緩速更強，還有機會把敵人直接凍在原地。"}],
+     desc:"羽毛帶寒氣：緩速更強，還有機會把敵人直接凍在原地。",
+     n4:"寒霜羽毛",d4:"冰凍機率與時間提升，命中時寒氣擴散，緩速周圍敵人。",
+     mats4:{ice:3,lid:2},
+     n5:"絕對零度",d5:"終極型態：羽毛所到之處接近絕對零度，冰凍機率過半、凍結更久，寒氣大範圍擴散。",
+     mats5:{ice:6,core:1}}],
   cannon:[
     {id:"poison",name:"毒砂砲",icon:"☠️",cost:{litter:60,food:35},
-     desc:"貓砂沾了毒，命中後持續掉血，濺射範圍內的敵人也中毒。"},
+     desc:"貓砂沾了毒，命中後持續掉血，濺射範圍內的敵人也中毒。",
+     n4:"劇毒砂砲",d4:"毒性大幅增強，中毒敵人倒下時毒霧會傳染給周圍同伴。",
+     mats4:{spray:3,broom:2},
+     n5:"瘟疫砂暴",d5:"終極型態：毒砂如瘟疫擴散，中毒更久更痛，倒下傳染範圍更大，厚血敵人的噩夢。",
+     mats5:{venom:4,spray:3}},
     {id:"meteor",name:"隕石砂砲",icon:"☄️",cost:{litter:70,box:40},
-     desc:"整團貓砂像隕石砸下，傷害與濺射範圍大增，裝填較慢。"}],
+     desc:"整團貓砂像隕石砸下，傷害與濺射範圍大增，裝填較慢。",
+     n4:"流星砂砲",d4:"隕石更大顆，傷害與濺射範圍再提升，命中點留下灼燒。",
+     mats4:{plate:3,core:1},
+     n5:"隕星滅世",d5:"終極型態：整團貓砂化作隕星墜落，超大範圍毀滅傷害並持續灼燒，一發清掉整群。",
+     mats5:{core:3,plate:5}}],
   wall:[
     {id:"fortress",name:"紙箱堡壘",icon:"🏰",cost:{box:45},
-     desc:"紙箱疊成堡壘，耐久大增並立刻修復，撞它的敵人會受小傷。"},
+     desc:"紙箱疊成堡壘，耐久大增並立刻修復，撞它的敵人會受小傷。",
+     n4:"紙箱要塞",d4:"耐久再大幅提升，會緩慢自我修復，撞它的敵人反傷更痛。",
+     mats4:{plate:4,lid:3},
+     n5:"罐罐要塞",d5:"終極型態：胖包親自坐鎮的要塞，耐久驚人、快速修復，周圍敵人被威壓緩速。",
+     mats5:{plate:7,core:2}},
     {id:"bounce",name:"反彈牆",icon:"🪃",cost:{box:35,litter:25},
-     desc:"彈性紙箱：攻擊它的敵人被反彈受傷並緩速，耐久也提升。"}]
+     desc:"彈性紙箱：攻擊它的敵人被反彈受傷並緩速，耐久也提升。",
+     n4:"彈力堡牆",d4:"反彈傷害提升，攻擊者還會被彈退一段距離。",
+     mats4:{spring:3,sack:2},
+     n5:"彈力城牆",d5:"終極型態：攻擊者被狠狠彈飛並有機會暈眩，反彈傷害驚人，敵人越打越退。",
+     mats5:{spring:6,propeller:3}}]
 };
 function evoDef(b){
   if(!b||!b.evo||!EVOS[b.type])return null;
   for(var i=0;i<EVOS[b.type].length;i++)if(EVOS[b.type][i].id===b.evo)return EVOS[b.type][i];
   return null;
 }
-function buildingName(b){var e=evoDef(b);return e?e.name:DEFS[b.type].name;}
+function buildingName(b){
+  var e=evoDef(b);
+  if(!e)return DEFS[b.type].name;
+  if(b.level>=5)return e.n5;
+  if(b.level>=4)return e.n4;
+  return e.name;
+}
+/* ---- 掉落素材：特定敵人掉特定素材，塔升四/五階必備 ----
+   掉率 45–80%，同種敵人連續 3 次沒掉、第 4 次保底掉落，不用肝。
+   素材存在 meta，跨地圖、跨轉生、跨局保留。 */
+var MATS={
+  spring:{name:"發條彈簧",icon:"🔩",from:"mouse"},
+  lid:{name:"鍋蓋碎片",icon:"🛡️",from:"shieldbot"},
+  propeller:{name:"無人機螺旋槳",icon:"🚁",from:"drone"},
+  bell:{name:"影子貓鈴鐺",icon:"🔔",from:"shadowcat"},
+  core:{name:"吸塵器核心",icon:"⚙️",from:"vacuum"},
+  plate:{name:"坦克紙箱板",icon:"📦",from:"tankcat"},
+  spray:{name:"治療噴頭",icon:"🧴",from:"healer"},
+  sling:{name:"彈弓橡皮筋",icon:"🪀",from:"squirrel"},
+  sack:{name:"浣熊布袋",icon:"🎒",from:"thief"},
+  broom:{name:"竹掃把柄",icon:"🧹",from:"splitter"},
+  ice:{name:"冰晶鞋釘",icon:"🧊",from:"slipper"},
+  venom:{name:"毒蜘蛛腺體",icon:"🧪",from:"spider"},
+  battery:{name:"磁力電池",icon:"🔋",from:"magnetbot"}
+};
+var MAT_ORDER=["spring","lid","propeller","bell","core","plate","spray","sling","sack","broom","ice","venom","battery"];
+/* enemy type -> drop {mat, chance, qty, pity(連續未掉保底次數)} */
+var DROP_TABLE={
+  mouse:{mat:"spring",chance:0.5,qty:1,pity:3},
+  shieldbot:{mat:"lid",chance:0.6,qty:1,pity:3},
+  drone:{mat:"propeller",chance:0.6,qty:1,pity:3},
+  shadowcat:{mat:"bell",chance:0.6,qty:1,pity:3},
+  vacuum:{mat:"core",chance:0.45,qty:1,pity:2},
+  boss:{mat:"core",chance:1,qty:2,pity:0},
+  tankcat:{mat:"plate",chance:0.75,qty:1,pity:2},
+  healer:{mat:"spray",chance:0.6,qty:1,pity:3},
+  squirrel:{mat:"sling",chance:0.6,qty:1,pity:3},
+  thief:{mat:"sack",chance:0.8,qty:1,pity:2},
+  splitter:{mat:"broom",chance:0.55,qty:1,pity:3},
+  slipper:{mat:"ice",chance:0.55,qty:1,pity:3},
+  fridge:{mat:"ice",chance:0.85,qty:2,pity:2},
+  spider:{mat:"venom",chance:0.6,qty:1,pity:3},
+  magnetbot:{mat:"battery",chance:0.55,qty:1,pity:3},
+  phasebot:{mat:"battery",chance:0.5,qty:1,pity:3}
+};
+function matCount(id){return (S&&S.meta&&S.meta.mats&&S.meta.mats[id])||0;}
+function matTotal(){var n=0;MAT_ORDER.forEach(function(id){n+=matCount(id);});return n;}
+/* 升下一階需要的素材（只有三階→四階、四階→五階需要） */
+function materialCost(b){
+  var e=evoDef(b);
+  if(!e)return null;
+  if(b.level===3)return e.mats4;
+  if(b.level===4)return e.mats5;
+  return null;
+}
+function canAffordMats(mats){
+  if(!mats)return true;
+  for(var id in mats)if(matCount(id)<mats[id])return false;
+  return true;
+}
+function payMats(mats){
+  if(!mats)return;
+  if(!S.meta.mats)S.meta.mats={};
+  for(var id in mats)S.meta.mats[id]=matCount(id)-mats[id];
+}
+function matsText(mats,showHave){
+  if(!mats)return "";
+  var parts=[];
+  for(var id in mats){
+    var m=MATS[id];
+    parts.push(m.icon+m.name+"×"+mats[id]+(showHave?"（有 "+matCount(id)+"）":""));
+  }
+  return parts.join("、");
+}
+function missingMatsText(mats){
+  var parts=[];
+  for(var id in mats){
+    if(matCount(id)<mats[id]){
+      var m=MATS[id],src=ENEMY_DEFS[m.from];
+      parts.push(m.icon+m.name+" 還缺 "+(mats[id]-matCount(id))+"（打"+src.icon+src.name+"掉落）");
+    }
+  }
+  return parts.join("；");
+}
 
 /* 轉生永久強化（肉球徽章購買，跨局保留） */
 var PERM_UPGRADES=[
@@ -413,7 +545,7 @@ var PERM_UPGRADES=[
  {id:"reward",name:"幸運肉球",icon:"🍀",max:3,base:5,desc:"每級擊退敵人與波次獎勵 +10%（立即生效）"}
 ];
 function freshMeta(){
-  return {badges:0,rebirths:0,unlocked:0,cleared:[],best:{},upgrades:{},seenFoes:{}};
+  return {badges:0,rebirths:0,unlocked:0,cleared:[],best:{},upgrades:{},seenFoes:{},mats:{},dropPity:{}};
 }
 function permLv(id){return (S&&S.meta&&S.meta.upgrades[id])||0;}
 
@@ -422,9 +554,10 @@ function permLv(id){return (S&&S.meta&&S.meta.upgrades[id])||0;}
    逗貓棒緩速與火力重疊」的順序仍守得住。 */
 var DIFF={hp:1.20,speed:1.04,count:1.10,reward:1.10};
 
-/* 敵人共 15 種（原 4 種 + 新增 11 種），每種行為都不同：
-   高速、成群、護盾減傷、厚血抗緩、治療、分裂、飛行、遠程、隱形、偷資源。
-   intro = 首次登場波次，desc 顯示在圖鑑與登場提示。 */
+/* 敵人共 35 種，每種行為都不同：高速、成群、護盾、治療、分裂、飛行、遠程、
+   隱形、偷資源、自爆、光環、免疫緩速/毒、召喚、跳躍越牆、搶塔佔領、反射傷害、
+   血越低越快、定時無敵、吸收資源回血、死亡產卵、厚甲、閃避、磁力干擾、再生、
+   複製、遠程水槍、凍結炮塔。intro = 首次登場波次，desc 顯示在圖鑑與登場提示。 */
 var ENEMY_DEFS={
   robot:{name:"掃地機器人",icon:"🤖",intro:1,hp:27,speed:44,dmg:3,atk:7,reward:{food:3},
     desc:"基本款，數量多、血量中等。肉球砲台就能穩定處理。"},
@@ -454,11 +587,53 @@ var ENEMY_DEFS={
     desc:"會週期性隱形，隱形時炮塔鎖定不到它（範圍魅惑能把它逼現形）。在它現形時集火，或用範圍傷害掃。"},
   thief:{name:"小偷浣熊",icon:"🦝",intro:11,hp:82,speed:67,dmg:2,atk:6,reward:{food:12,box:9,litter:7},
     desc:"衝進倉庫不只偷罐罐，還會順手摸走你的飼料、紙箱與貓砂；血量低時會加速逃竄。擊退它能拿回豐厚獎勵。"},
+  bomber:{name:"自爆掃地雷",icon:"💣",intro:4,hp:52,speed:55,dmg:6,atk:6,reward:{food:4,litter:2},
+    desc:"被打倒時會爆炸，炸傷周圍的建築（血量越低跑越快）。別在炮塔旁邊打爆它，緩速後在空地處理。"},
+  slipper:{name:"溜冰拖鞋",icon:"🩴",intro:5,hp:64,speed:70,dmg:4,atk:6,reward:{box:4,litter:2},
+    desc:"滑溜到免疫緩速與冰凍，逗貓棒對它完全沒用。靠肉球與貓砂砲的硬傷害處理。掉落🧊冰晶鞋釘。"},
+  fanspeed:{name:"加速電風扇",icon:"🌀",intro:6,hp:84,speed:36,dmg:4,atk:6,reward:{food:4,box:3},
+    desc:"風力光環讓周圍同伴移動速度 +35%。先集火電風扇，整隊的速度就慢下來。"},
+  gel:{name:"再生清潔凝膠",icon:"🫧",intro:6,hp:96,speed:34,dmg:5,atk:7,reward:{litter:5},
+    desc:"會不斷再生回血，拖越久越打不死；但中毒或冰凍時無法再生。毒砂砲是它的剋星。"},
+  shieldaura:{name:"護盾光環機",icon:"🔰",intro:7,hp:110,speed:32,dmg:5,atk:7,reward:{box:5,litter:3},
+    desc:"護盾光環讓周圍同伴受到的傷害減少 40%（毒與魅惑可繞過）。優先打掉光環機本身。"},
+  jumper:{name:"跳跳彈簧蛙",icon:"🐸",intro:7,hp:58,speed:60,dmg:4,atk:0,reward:{food:4},
+    desc:"一跳一跳越過紙箱牆與所有建築，不拆牆、直衝倉庫。牆擋不住，靠炮塔射程覆蓋。"},
+  butterfly:{name:"閃避蝴蝶",icon:"🦋",intro:8,hp:46,speed:66,dmg:3,atk:4,reward:{food:5},
+    desc:"身法飄忽，35% 機率閃避炮塔的直接射擊；但範圍魅惑與毒傷躲不掉。"},
+  spider:{name:"產卵蜘蛛",icon:"🕷️",intro:8,hp:86,speed:44,dmg:5,atk:8,reward:{litter:4,box:3},
+    desc:"被打倒時會孵出三隻蟑螂玩具繼續衝。濺射傷害能一次清掉。掉落🧪毒蜘蛛腺體。"},
+  octopus:{name:"搶塔章魚",icon:"🐙",intro:9,hp:130,speed:38,dmg:5,atk:9,reward:{food:6,box:4},
+    desc:"會爬上附近的炮塔佔領它：被佔領的塔無法攻擊，還會被慢慢拆掉。別讓它靠近你的主力塔。"},
+  cleanser:{name:"抗毒清潔劑",icon:"🧽",intro:9,hp:92,speed:42,dmg:4,atk:6,reward:{litter:6},
+    desc:"免疫中毒，還會定期清除周圍同伴的中毒狀態。毒砂流派要先處理它，改用直接傷害。"},
+  berserker:{name:"血怒野狗",icon:"🐕",intro:10,hp:150,speed:46,dmg:7,atk:11,reward:{food:7,box:4},
+    desc:"血量越低跑越快、拆牆越痛，殘血時像瘋狗一樣衝刺。要嘛集火秒掉，要嘛緩速凍住它。"},
+  turtle:{name:"厚甲烏龜玩具",icon:"🐢",intro:10,hp:210,speed:22,dmg:8,atk:12,reward:{box:7,litter:4},
+    desc:"龜殼厚甲：每一下小傷害都被擋掉大半，連射塔打它像搔癢。貓砂砲大傷害與毒能打滿。"},
+  magnetbot:{name:"磁力干擾機",icon:"🧲",intro:11,hp:104,speed:36,dmg:5,atk:7,reward:{litter:5,food:3},
+    desc:"磁力場干擾附近炮塔，攻擊速度大幅變慢。射程外的狙擊肉球不受影響。掉落🔋磁力電池。"},
+  pigeon:{name:"召喚鴿子媽媽",icon:"🕊️",intro:11,hp:118,speed:34,dmg:4,atk:5,reward:{food:7},
+    desc:"會定期召喚高速老鼠玩具助陣，拖越久小怪越多。優先集火鴿子媽媽本體。"},
+  reflector:{name:"反射鏡面機",icon:"🪞",intro:12,hp:124,speed:38,dmg:6,atk:8,reward:{box:6,litter:4},
+    desc:"鏡面會反射 25% 傷害回攻擊它的炮塔，連射塔打它自己先受傷。用紙箱牆反彈或毒慢慢磨。"},
+  sponge:{name:"吸資源海綿",icon:"🧼",intro:12,hp:108,speed:40,dmg:4,atk:6,reward:{food:9,box:7,litter:6},
+    desc:"會定期吸收你的資源並回血，活越久偷越多。擊退它能拿回豐厚獎勵，別放它在場上久留。"},
+  phasebot:{name:"定時無敵機",icon:"⏱️",intro:13,hp:116,speed:44,dmg:6,atk:9,reward:{litter:6,box:4},
+    desc:"每隔幾秒進入 1.2 秒無敵狀態，所有傷害都打不進去（毒的持續傷害也無效）。抓它現形的空檔集火。掉落🔋磁力電池。"},
+  watergun:{name:"遠程水槍怪",icon:"🔫",intro:13,hp:96,speed:38,dmg:4,atk:10,reward:{food:6,litter:4},
+    desc:"射程比彈弓松鼠更遠，專門狙擊你的採集器。狙擊肉球或把採集器放在火力覆蓋內保護。"},
+  copier:{name:"複製影印機",icon:"🖨️",intro:14,hp:168,speed:30,dmg:7,atk:10,reward:{box:8,food:5},
+    desc:"會定期影印出一個半血的自己，數量越拖越多。集火本體、濺射清複製品。"},
+  fridge:{name:"冰箱怪",icon:"🧊",intro:14,hp:340,speed:24,dmg:11,atk:15,reward:{litter:10,food:6},
+    desc:"會定期噴冷氣凍結附近一座炮塔數秒，血量也很厚。分散炮塔位置，別把火力全擠在一起。掉落🧊冰晶鞋釘×2。"},
   boss:{name:"吸塵器大王",icon:"👑",intro:5,hp:950,speed:23,dmg:25,atk:26,reward:{food:40,box:30,litter:30},
-    desc:"每 5 波出現一次的巨無霸，血量與拆牆能力都驚人。提前升級、進階，並在倉庫前備好紙箱牆。"}
+    desc:"每 5 波出現一次的巨無霸，血量與拆牆能力都驚人，必掉⚙️吸塵器核心×2。提前升級、進階，並在倉庫前備好紙箱牆。"}
 };
-var FOE_ORDER=["robot","cat","mouse","roach","vacuum","shieldbot","tankcat","healer",
-  "splitter","minibroom","drone","squirrel","shadowcat","thief","boss"];
+var FOE_ORDER=["robot","cat","mouse","roach","vacuum","shieldbot","bomber","tankcat","slipper",
+  "healer","fanspeed","gel","splitter","minibroom","shieldaura","jumper","drone","butterfly",
+  "spider","squirrel","octopus","cleanser","shadowcat","berserker","turtle","thief","magnetbot",
+  "pigeon","reflector","sponge","phasebot","watergun","copier","fridge","boss"];
 
 /* ---------------- state ---------------- */
 var S=null;
@@ -527,6 +702,8 @@ function normalizeMeta(m){
   out.cleared=Array.isArray(m.cleared)?m.cleared:[];
   out.best=m.best||{};out.upgrades=m.upgrades||{};
   out.seenFoes=m.seenFoes||{}; /* 舊存檔沒有此欄位，給空物件即可 */
+  out.mats=m.mats||{};         /* 掉落素材（舊存檔預設空背包） */
+  out.dropPity=m.dropPity||{}; /* 掉落保底計數 */
   return out;
 }
 function save(showLbl){
@@ -555,7 +732,7 @@ function applySave(d){
   S.kills=d.kills||0;
   S.buildings=d.buildings||{};S.endless=!!d.endless;S.won=!!d.won;
   S.muted=!!d.muted;S.speed=d.speed||1;S.auto=!!d.auto;
-  for(var k in S.buildings){var b=S.buildings[k];b.cd=0;b.angle=-Math.PI/2;b.prodT=0.6;if(!b.evo)b.evo=null;}
+  for(var k in S.buildings){var b=S.buildings[k];b.cd=0;b.angle=-Math.PI/2;b.prodT=0.6;b.disabledT=0;if(!b.evo)b.evo=null;}
   applyMapGlobals();
 }
 
@@ -630,7 +807,7 @@ function build(type,x,y){
   S.buildings[key(x,y)]={
     type:type,x:x,y:y,level:1,evo:null,
     hp:DEFS[type].hp,maxHp:DEFS[type].hp,
-    cd:0,angle:-Math.PI/2,prodT:0.5,
+    cd:0,angle:-Math.PI/2,prodT:0.5,disabledT:0,
     res:node?node.res:null
   };
   burst(cx(x),cy(y),"#ffd166",10);
@@ -643,29 +820,66 @@ function sellBuilding(b){
   for(var r in base)refund[r]=Math.max(1,Math.round(base[r]*0.6*b.level));
   var ev=evoDef(b);
   if(ev)for(var r2 in ev.cost)refund[r2]=(refund[r2]||0)+Math.round(ev.cost[r2]*0.5);
+  /* 拆除四/五階塔回收一半素材，不會白打 */
+  var matRefund=[];
+  if(ev&&b.level>=4){
+    if(!S.meta.mats)S.meta.mats={};
+    [ev.mats4,b.level>=5?ev.mats5:null].forEach(function(mats){
+      if(!mats)return;
+      for(var mid in mats){
+        var back=Math.floor(mats[mid]/2);
+        if(back>0){S.meta.mats[mid]=matCount(mid)+back;matRefund.push(MATS[mid].icon+MATS[mid].name+"×"+back);}
+      }
+    });
+  }
   gain(refund);
   delete S.buildings[key(b.x,b.y)];
   selKey=null;burst(cx(b.x),cy(b.y),"#d9b078",10);
-  setMsg("拆除了"+buildingName(b)+"，回收 "+costText(refund).replace(/<[^>]+>/g,"")+"。");
+  setMsg("拆除了"+buildingName(b)+"，回收 "+costText(refund).replace(/<[^>]+>/g,"")+
+    (matRefund.length?"，素材回收 "+matRefund.join("、"):"")+"。");
   repathAll();refreshUI();save(true);
 }
 function buildingMaxHp(b){
   var hp=Math.round(DEFS[b.type].hp*(1+0.55*(b.level-1)));
-  if(b.evo==="fortress")hp=Math.round(hp*2.2);
-  else if(b.evo==="bounce")hp=Math.round(hp*1.45);
+  if(b.level===4)hp=Math.round(hp*1.35);
+  else if(b.level>=5)hp=Math.round(hp*1.85);
+  if(b.evo==="fortress")hp=Math.round(hp*(b.level>=5?3.4:b.level>=4?2.8:2.2));
+  else if(b.evo==="bounce")hp=Math.round(hp*(b.level>=5?2.0:b.level>=4?1.7:1.45));
   return hp;
 }
 function upgradeBuilding(b){
-  if(b.level>=5){setMsg("已經滿級了（Lv.5）。");return;}
-  var cost=upgradeCost(b);
-  if(!canAfford(cost)){setMsg("升級資源不夠，需要 "+costText(cost).replace(/<[^>]+>/g,"")+"。");return;}
-  pay(cost);b.level++;
+  if(b.level>=5){setMsg("已經是<b>五階</b>終極型態了。");return false;}
+  /* 三階必須先二選一分支，才能往四階進化 */
+  if(EVOS[b.type]&&b.level>=EVO_LEVEL&&!b.evo){
+    setMsg("先完成<b>三階分支進階</b>（點塔上的「✨ 分支進階」二選一），才能升四階。");
+    return false;
+  }
+  var cost=upgradeCost(b),mats=materialCost(b);
+  if(!canAfford(cost)){setMsg("升級資源不夠，需要 "+costText(cost).replace(/<[^>]+>/g,"")+"。");return false;}
+  if(mats&&!canAffordMats(mats)){
+    setMsg("升"+STAGE_NAMES[b.level]+"還缺掉落素材：<b>"+missingMatsText(mats)+"</b>。素材背包（🎒）可查全部來源。");
+    beep(160,.12,"square",.05);
+    return false;
+  }
+  pay(cost);
+  if(mats)payMats(mats); /* 四/五階確實消耗指定掉落物 */
+  b.level++;
   var newMax=buildingMaxHp(b);
   b.hp+=newMax-b.maxHp;b.maxHp=newMax;
-  burst(cx(b.x),cy(b.y),"#8fd16a",14);sfx.coin();
-  var hint=(EVOS[b.type]&&!b.evo&&b.level>=EVO_LEVEL)?" 已經可以<b>分支進階</b>了，點它選一條路！":"";
-  setMsg(buildingName(b)+" 升到 Lv."+b.level+"！"+hint);
+  if(b.level>=5)b.hp=b.maxHp;
+  burst(cx(b.x),cy(b.y),b.level>=5?"#ffd166":"#8fd16a",b.level>=5?34:14);
+  if(b.level>=4)sfx.win();else sfx.coin();
+  var ev=evoDef(b);
+  if(b.level>=5)floater(cx(b.x),cy(b.y)-42,"👑 "+buildingName(b)+" 五階！","#ffd166",18);
+  else if(b.level===4)floater(cx(b.x),cy(b.y)-42,"⭐ "+buildingName(b)+" 四階！","#ffd166",16);
+  var hint="";
+  if(EVOS[b.type]&&!b.evo&&b.level>=EVO_LEVEL)hint=" 已經可以<b>分支進階</b>了，點它選一條路！";
+  else if(ev&&b.level===3)hint=" 下一階進化成<b>"+ev.n4+"</b>，需要素材："+matsText(ev.mats4,true)+"。";
+  else if(ev&&b.level===4)hint=" "+ev.d4+" 最終五階<b>"+ev.n5+"</b>需要素材："+matsText(ev.mats5,true)+"。";
+  else if(ev&&b.level>=5)hint=" "+ev.d5;
+  setMsg("<b>"+buildingName(b)+"</b> 升到<b>"+stageLabel(b)+"</b>！"+(mats?"（消耗素材 "+matsText(mats)+"）":"")+hint);
   refreshUI();save(true);
+  return true;
 }
 function canEvolve(b){return !!(EVOS[b.type]&&!b.evo&&b.level>=EVO_LEVEL);}
 function evolveBuilding(b,evoId){
@@ -713,14 +927,17 @@ function waveComposition(w){
   var pool=[["robot",34]];
   if(w>=2){pool.push(["cat",24],["mouse",15]);}
   if(w>=3){pool.push(["vacuum",11+Math.min(8,w*0.5)]);}
-  if(w>=4)pool.push(["shieldbot",11]);
-  if(w>=5)pool.push(["tankcat",6]);
-  if(w>=6)pool.push(["healer",7]);
-  if(w>=7)pool.push(["splitter",9]);
-  if(w>=8)pool.push(["drone",9]);
-  if(w>=9)pool.push(["squirrel",8]);
-  if(w>=10)pool.push(["shadowcat",9]);
-  if(w>=11)pool.push(["thief",6]);
+  if(w>=4){pool.push(["shieldbot",11],["bomber",8]);}
+  if(w>=5){pool.push(["tankcat",6],["slipper",9]);}
+  if(w>=6){pool.push(["healer",7],["fanspeed",7],["gel",8]);}
+  if(w>=7){pool.push(["splitter",9],["shieldaura",6],["jumper",8]);}
+  if(w>=8){pool.push(["drone",9],["butterfly",8],["spider",7]);}
+  if(w>=9){pool.push(["squirrel",8],["octopus",6],["cleanser",7]);}
+  if(w>=10){pool.push(["shadowcat",9],["berserker",7],["turtle",6]);}
+  if(w>=11){pool.push(["thief",6],["magnetbot",6],["pigeon",6]);}
+  if(w>=12){pool.push(["reflector",7],["sponge",6]);}
+  if(w>=13){pool.push(["phasebot",7],["watergun",7]);}
+  if(w>=14){pool.push(["copier",5],["fridge",4]);}
   var totalW=0;pool.forEach(function(p){totalW+=p[1];});
   var list=[],i;
   for(i=0;i<n;i++){
@@ -735,13 +952,19 @@ function waveComposition(w){
     for(i=0;i<roaches;i++)list.splice(at+i,0,"roach");
   }
   /* 新敵人登場波次保證出現，方便玩家認識它 */
-  var introAdds={2:["mouse","mouse","mouse"],4:["shieldbot","shieldbot"],
-    5:["tankcat"],6:["healer","healer"],7:["splitter","splitter"],
-    8:["drone","drone","drone"],9:["squirrel","squirrel"],
-    10:["shadowcat","shadowcat","shadowcat"],11:["thief"]};
+  var introAdds={2:["mouse","mouse","mouse"],4:["shieldbot","shieldbot","bomber","bomber"],
+    5:["tankcat","slipper","slipper"],6:["healer","healer","fanspeed","gel","gel"],
+    7:["splitter","splitter","shieldaura","jumper","jumper"],
+    8:["drone","drone","drone","butterfly","butterfly","spider"],
+    9:["squirrel","squirrel","octopus","cleanser"],
+    10:["shadowcat","shadowcat","shadowcat","berserker","turtle"],
+    11:["thief","magnetbot","pigeon"],12:["reflector","sponge"],
+    13:["phasebot","watergun"],14:["copier","fridge"]};
   if(introAdds[w])list=list.concat(introAdds[w]);
   /* 治療/坦克/小偷數量上限，避免無解組合 */
-  var caps={healer:1+Math.floor(w/4),tankcat:1+Math.floor(w/5),thief:2};
+  var caps={healer:1+Math.floor(w/4),tankcat:1+Math.floor(w/5),thief:2,
+    shieldaura:2,fanspeed:2,pigeon:2,copier:2,fridge:1,octopus:2,
+    magnetbot:2,sponge:2,reflector:3,phasebot:3,watergun:3,turtle:3};
   for(var ct in caps){
     var seen=0;
     list=list.filter(function(t){
@@ -818,7 +1041,10 @@ function spawnEnemy(type,opts){
     flying:type==="drone",
     healT:1.2+Math.random(),healPulse:0,
     stealthT:1.6,invis:false,revealT:0,
-    splitDone:false,announced:!!opts.quiet
+    splitDone:false,announced:!!opts.quiet,
+    summonT:3.2,summonLeft:4,absorbT:2.6,cleanseT:2.4,fridgeT:3.6,
+    phaseT:2.6,invuln:false,phaseMsgT:0,cloneT:5.5,cloneLeft:type==="copier"?2:0,
+    poisonSpread:false,dotKind:"poison"
   };
   enemies.push(e);
   /* 首次登場提示（每種敵人只介紹一次，跨局保留） */
@@ -931,18 +1157,40 @@ function towerStats(b){
     cd:(d.cd||1)*Math.pow(0.92,lv),
     splash:d.splash?d.splash+lv*8:0,
     slow:d.slow,slowT:d.slowT,
-    targets:1,freeze:0,poisonDps:0,aura:false
+    targets:1,freeze:0,freezeDur:0.85,poisonDps:0,dotDur:3,aura:false,
+    chain:0,bossMul:1,auraFreeze:0,spread:false,burnDps:0
   };
-  if(b.evo==="double"){st.cd*=0.5;st.dmg*=0.78;st.targets=2;}
-  else if(b.evo==="sniper"){st.range+=95;st.dmg*=2.6;st.cd*=1.75;}
-  else if(b.evo==="charm"){st.aura=true;st.slow=0.5;st.slowT=0.6;st.cd=0.5;st.dmg*=0.9;}
-  else if(b.evo==="freeze"){st.slow=0.72;st.slowT=1.6;st.freeze=0.28;st.dmg*=1.5;}
-  else if(b.evo==="poison"){st.poisonDps=st.dmg*0.55;st.splash+=16;}
-  else if(b.evo==="meteor"){st.dmg*=1.95;st.splash+=48;st.cd*=1.5;}
+  var tier=b.level;
+  if(b.evo==="double"){
+    st.cd*=0.5;st.dmg*=0.78;st.targets=2;
+    if(tier>=4){st.targets=3;st.cd*=0.85;st.dmg*=1.15;}
+    if(tier>=5){st.targets=4;st.cd*=0.82;st.dmg*=1.25;st.chain=2;st.range+=22;}
+  }else if(b.evo==="sniper"){
+    st.range+=95;st.dmg*=2.6;st.cd*=1.75;
+    if(tier>=4){st.range+=45;st.dmg*=1.45;st.bossMul=1.6;}
+    if(tier>=5){st.range+=40;st.dmg*=1.55;st.bossMul=2.2;st.splash=58;}
+  }else if(b.evo==="charm"){
+    st.aura=true;st.slow=0.5;st.slowT=0.6;st.cd=0.5;st.dmg*=0.9;
+    if(tier>=4){st.range+=34;st.slow=0.62;st.dmg*=1.7;}
+    if(tier>=5){st.range+=34;st.slow=0.78;st.dmg*=1.9;st.auraFreeze=0.16;st.cd=0.42;}
+  }else if(b.evo==="freeze"){
+    st.slow=0.72;st.slowT=1.6;st.freeze=0.28;st.dmg*=1.5;
+    if(tier>=4){st.freeze=0.42;st.freezeDur=1.15;st.splash=62;st.dmg*=1.3;}
+    if(tier>=5){st.freeze=0.56;st.freezeDur=1.5;st.splash=92;st.slow=0.85;st.dmg*=1.5;st.range+=24;}
+  }else if(b.evo==="poison"){
+    st.poisonDps=st.dmg*0.55;st.splash+=16;
+    if(tier>=4){st.poisonDps*=1.8;st.dotDur=4;st.spread=true;st.splash+=14;}
+    if(tier>=5){st.poisonDps*=1.9;st.dotDur=5.5;st.splash+=26;st.dmg*=1.35;}
+  }else if(b.evo==="meteor"){
+    st.dmg*=1.95;st.splash+=48;st.cd*=1.5;
+    if(tier>=4){st.dmg*=1.5;st.splash+=30;st.burnDps=st.dmg*0.22;st.dotDur=3;}
+    if(tier>=5){st.dmg*=1.65;st.splash+=44;st.burnDps=st.dmg*0.3;st.dotDur=4;st.range+=20;}
+  }
   return st;
 }
 /* factor = 速度倍率（0.55 = 慢 45%）。紙箱坦克貓抗緩速，效果打折。 */
 function applySlow(en,factor,dur){
+  if(en.type==="slipper")return; /* 溜冰拖鞋免疫緩速 */
   if(en.type==="tankcat")factor=1-(1-factor)*0.4;
   if(en.type==="boss")factor=1-(1-factor)*0.6;
   en.slowF=Math.min(en.slowF===1?factor:en.slowF,factor);
@@ -1002,12 +1250,25 @@ function update(dt){
     if(p.t>=1){S.res[p.res]+=1;packets.splice(pi,1);refreshRes();}
   }
 
+  /* 紙箱要塞四/五階自我修復 */
+  for(var fk in S.buildings){
+    var fb=S.buildings[fk];
+    if(fb.evo==="fortress"&&fb.level>=4&&fb.hp<fb.maxHp)
+      fb.hp=Math.min(fb.maxHp,fb.hp+(fb.level>=5?16:7)*dt);
+    if(fb.disabledT>0)fb.disabledT-=dt;
+  }
   /* towers */
   for(var k2 in S.buildings){
     var t=S.buildings[k2],def=DEFS[t.type];
     if(!def.range)continue;
+    if(t.disabledT>0)continue; /* 被章魚佔領或冰箱凍結 */
     var st=towerStats(t);
-    t.cd-=dt;
+    /* 磁力干擾機：附近炮塔攻速大幅變慢 */
+    var magnetNear=enemies.some(function(en){
+      return !en.dead&&en.type==="magnetbot"&&
+        Math.abs(en.x-cx(t.x))<150&&Math.abs(en.y-cy(t.y))<150;
+    });
+    t.cd-=dt*(magnetNear?0.42:1);
     var txp=cx(t.x),typ=cy(t.y),inRange=[];
     enemies.forEach(function(en){
       if(en.dead)return;
@@ -1025,7 +1286,9 @@ function update(dt){
         inRange.forEach(function(it){
           if(it.en.invis){it.en.invis=false;it.en.revealT=1.2;it.en.stealthT=2.2;}
           applySlow(it.en,1-st.slow,st.slowT);
-          damageEnemy(it.en,st.dmg,"charm");
+          if(st.auraFreeze&&Math.random()<st.auraFreeze&&it.en.type!=="boss"&&it.en.type!=="slipper")
+            it.en.freezeT=Math.max(it.en.freezeT,0.9);
+          damageEnemy(it.en,st.dmg,"charm",t);
         });
         burst(txp,typ,"#ffb3c2",6);
       }
@@ -1044,8 +1307,11 @@ function update(dt){
             x:txp+Math.cos(t.angle)*20,y:typ+Math.sin(t.angle)*20,
             target:visible[ti].en,
             speed:t.type==="cannon"?300:(t.evo==="sniper"?640:460),
-            dmg:st.dmg,splash:st.splash,slow:st.slow,slowT:st.slowT,
-            freeze:st.freeze,poisonDps:st.poisonDps,kind:t.type,evo:t.evo
+            dmg:st.dmg*(visible[ti].en.type==="boss"||visible[ti].en.type==="tankcat"||visible[ti].en.type==="fridge"?st.bossMul:1),
+            splash:st.splash,slow:st.slow,slowT:st.slowT,
+            freeze:st.freeze,freezeDur:st.freezeDur,poisonDps:st.poisonDps,
+            burnDps:st.burnDps,dotDur:st.dotDur,spread:st.spread,chain:st.chain,
+            kind:t.type,evo:t.evo,source:t
           });
         }
         if(t.type!=="wand")sfx.shoot();
@@ -1067,8 +1333,16 @@ function update(dt){
           if(en!==tg&&!en.dead){
             var ddx=en.x-tg.x,ddy=en.y-tg.y;
             if(Math.sqrt(ddx*ddx+ddy*ddy)<=pr.splash){
-              if(pr.poisonDps){en.poisonT=3;en.poisonDps=Math.max(en.poisonDps,pr.poisonDps*0.7);}
-              damageEnemy(en,pr.dmg*0.6,pr.kind);
+              if(pr.slow)applySlow(en,1-pr.slow,pr.slowT);
+              if(pr.poisonDps&&en.type!=="cleanser"){
+                en.poisonT=pr.dotDur||3;en.poisonDps=Math.max(en.poisonDps,pr.poisonDps*0.7);
+                en.poisonSpread=!!pr.spread;en.dotKind="poison";
+              }
+              if(pr.burnDps){
+                en.poisonT=pr.dotDur||3;en.poisonDps=Math.max(en.poisonDps,pr.burnDps*0.7);
+                en.dotKind="burn";
+              }
+              damageEnemy(en,pr.dmg*0.6,pr.kind,pr.source);
             }
           }
         });
@@ -1100,7 +1374,7 @@ function update(dt){
     en.flash=Math.max(0,en.flash-dt*6);
     en.healPulse=Math.max(0,(en.healPulse||0)-dt*2.2);
     if(en.poisonT>0){
-      en.poisonT-=dt;damageEnemy(en,en.poisonDps*dt,"poison");
+      en.poisonT-=dt;damageEnemy(en,en.poisonDps*dt,en.dotKind||"poison");
       if(en.dead){enemies.splice(ei,1);continue;}
       if(Math.random()<dt*6)burst(en.x,en.y-8,"#8fd16a",1);
     }
@@ -1134,11 +1408,96 @@ function update(dt){
         if(healed)floater(en.x,en.y-34,"🧴 治療 ×"+healed,"#8fd16a",13);
       }
     }
+    /* 定時無敵機：週期進入無敵 */
+    if(en.type==="phasebot"){
+      en.phaseT-=dt;en.phaseMsgT=Math.max(0,en.phaseMsgT-dt);
+      if(en.phaseT<=0){en.invuln=!en.invuln;en.phaseT=en.invuln?1.2:3.2;burst(en.x,en.y,"#7fc4e8",8);}
+    }
+    /* 再生凝膠：中毒/冰凍時無法再生 */
+    if(en.type==="gel"&&en.poisonT<=0&&en.freezeT<=0&&en.hp<en.maxHp)
+      en.hp=Math.min(en.maxHp,en.hp+en.maxHp*0.014*dt);
+    if(en.freezeT<=0){
+      /* 抗毒清潔劑：清除同伴中毒 */
+      if(en.type==="cleanser"){
+        en.cleanseT-=dt;
+        if(en.cleanseT<=0){
+          en.cleanseT=2.6;
+          enemies.forEach(function(ally){
+            if(ally.dead||ally.poisonT<=0)return;
+            var adx=ally.x-en.x,ady=ally.y-en.y;
+            if(adx*adx+ady*ady<=110*110){ally.poisonT=0;burst(ally.x,ally.y-10,"#bfe6f5",4);}
+          });
+        }
+      }
+      /* 召喚鴿子媽媽 */
+      if(en.type==="pigeon"&&en.summonLeft>0){
+        en.summonT-=dt;
+        if(en.summonT<=0){
+          en.summonT=4.6;en.summonLeft--;
+          spawnEnemy("mouse",{x:en.x+18,y:en.y+8,quiet:true});
+          floater(en.x,en.y-36,"🕊️ 召喚！","#ffe9b8",14);
+          burst(en.x,en.y,"#e8e4da",8);
+        }
+      }
+      /* 吸資源海綿：吸收資源回血 */
+      if(en.type==="sponge"){
+        en.absorbT-=dt;
+        if(en.absorbT<=0){
+          en.absorbT=3.1;
+          var resKeys=["food","box","litter"],rk=resKeys[Math.floor(Math.random()*3)];
+          var took=Math.min(S.res[rk],3);
+          S.res[rk]-=took;
+          en.hp=Math.min(en.maxHp,en.hp+en.maxHp*0.07);
+          if(took>0)floater(en.x,en.y-36,"🧼 吸走"+RES[rk].name+"×"+took,"#ffb3c2",13);
+          refreshRes();
+        }
+      }
+      /* 複製影印機 */
+      if(en.type==="copier"&&en.cloneLeft>0){
+        en.cloneT-=dt;
+        if(en.cloneT<=0){
+          en.cloneT=6.5;en.cloneLeft--;
+          var clone=spawnEnemy("copier",{x:en.x-20,y:en.y+6,quiet:true});
+          clone.hp=clone.maxHp*0.55;clone.cloneLeft=0;
+          floater(en.x,en.y-40,"🖨️ 複製！","#ffe9b8",14);
+        }
+      }
+      /* 冰箱怪：凍結附近炮塔 */
+      if(en.type==="fridge"){
+        en.fridgeT-=dt;
+        if(en.fridgeT<=0){
+          en.fridgeT=5.2;
+          var nearT=null,nearTD=200;
+          for(var bk2 in S.buildings){
+            var bb2=S.buildings[bk2];
+            if(!DEFS[bb2.type].range)continue;
+            var bdx2=cx(bb2.x)-en.x,bdy2=cy(bb2.y)-en.y,bd2=Math.sqrt(bdx2*bdx2+bdy2*bdy2);
+            if(bd2<nearTD){nearTD=bd2;nearT=bb2;}
+          }
+          if(nearT){
+            nearT.disabledT=Math.max(nearT.disabledT||0,2.4);
+            floater(cx(nearT.x),cy(nearT.y)-40,"🧊 炮塔被凍結！","#bfe6f5",15);
+            burst(cx(nearT.x),cy(nearT.y),"#bfe6f5",14);
+          }
+        }
+      }
+    }
     if(en.freezeT>0){en.freezeT-=dt;continue;}
     en.atkCd-=dt;
     var sp=en.speed*en.slowF;
     if(en.type==="mouse")sp*=1+0.38*Math.max(0,Math.sin(timeNow*4.2+en.wob)); /* 衝刺一陣陣 */
     if(en.type==="thief"&&en.hp<en.maxHp*0.32)sp*=1.45; /* 低血加速逃竄 */
+    if(en.type==="bomber"&&en.hp<en.maxHp*0.4)sp*=1.4; /* 自爆雷殘血加速 */
+    if(en.type==="berserker")sp*=1+(1-en.hp/en.maxHp)*0.95; /* 血越低越快 */
+    /* 加速電風扇光環 */
+    if(en.type!=="fanspeed"&&enemies.some(function(o){
+      return !o.dead&&o.type==="fanspeed"&&Math.abs(o.x-en.x)<108&&Math.abs(o.y-en.y)<108;
+    }))sp*=1.35;
+    /* 五階罐罐要塞威壓緩速 */
+    for(var wk in S.buildings){
+      var wb=S.buildings[wk];
+      if(wb.evo==="fortress"&&wb.level>=5&&Math.abs(cx(wb.x)-en.x)<120&&Math.abs(cy(wb.y)-en.y)<120){sp*=0.55;break;}
+    }
     /* 無人機：飛越所有建築，直衝倉庫 */
     if(en.flying){
       var fx=cx(coreX())-en.x,fy=cy(10)-en.y,fd=Math.sqrt(fx*fx+fy*fy);
@@ -1149,20 +1508,42 @@ function update(dt){
     if(en.pathI>=en.path.length){
       leakEnemy(en);enemies.splice(ei,1);continue;
     }
-    /* 彈弓松鼠：建築進入射程就停下，遠程射擊、裝填，不靠近 */
-    if(en.type==="squirrel"){
-      var nearB=null,nearD=155;
+    /* 彈弓松鼠 / 遠程水槍怪：建築進入射程就停下遠程射擊（水槍射程更遠、專打採集器） */
+    if(en.type==="squirrel"||en.type==="watergun"){
+      var nearB=null,nearD=en.type==="watergun"?218:155;
       for(var bk in S.buildings){
         var bb=S.buildings[bk];
+        if(en.type==="watergun"&&bb.type!=="collector"&&nearB&&nearB.type==="collector")continue;
         var bdx=cx(bb.x)-en.x,bdy=cy(bb.y)-en.y,bd=Math.sqrt(bdx*bdx+bdy*bdy);
-        if(bd<nearD){nearD=bd;nearB=bb;}
+        var score=bd-(en.type==="watergun"&&bb.type==="collector"?70:0);
+        if(bd<nearD&&(nearB===null||score<nearB._score)){nearB=bb;nearB._score=score;}
       }
       if(nearB){
         if(en.atkCd<=0){
-          en.atkCd=1.5;
+          en.atkCd=en.type==="watergun"?1.9:1.5;
           eprojs.push({sx:en.x+10,sy:en.y-14,x:en.x+10,y:en.y-14,
-            tx:cx(nearB.x),ty:cy(nearB.y),t:0,target:nearB,dmg:8+S.wave*0.7});
+            tx:cx(nearB.x),ty:cy(nearB.y),t:0,target:nearB,
+            dmg:(en.type==="watergun"?11:8)+S.wave*0.7});
           beep(520,.07,"square",.03);
+        }
+        continue;
+      }
+    }
+    /* 搶塔章魚：爬上附近炮塔佔領（塔無法攻擊）並慢慢拆 */
+    if(en.type==="octopus"){
+      var occB=null,occD=86;
+      for(var ok in S.buildings){
+        var ob=S.buildings[ok];
+        if(!DEFS[ob.type].range)continue;
+        var odx=cx(ob.x)-en.x,ody=cy(ob.y)-en.y,od=Math.sqrt(odx*odx+ody*ody);
+        if(od<occD){occD=od;occB=ob;}
+      }
+      if(occB){
+        occB.disabledT=Math.max(occB.disabledT||0,0.6);
+        if(en.atkCd<=0){
+          en.atkCd=0.9;
+          damageBuilding(occB,en.atk||9);
+          burst(cx(occB.x),cy(occB.y),"#c98ad9",6);sfx.hit();
         }
         continue;
       }
@@ -1171,17 +1552,25 @@ function update(dt){
     var blocker=bAt(wp.x,wp.y);
     var wx=cx(wp.x),wy=cy(wp.y);
     var ddx=wx-en.x,ddy=wy-en.y,dd=Math.sqrt(ddx*ddx+ddy*ddy);
-    if(blocker&&dd<CELL*0.86){
+    if(blocker&&dd<CELL*0.86&&en.type!=="jumper"){ /* 跳跳蛙越牆而過 */
       if(en.atkCd<=0){
         en.atkCd=0.8;
-        damageBuilding(blocker,en.atk||7);
+        var atkDmg=en.atk||7;
+        if(en.type==="berserker")atkDmg*=1+(1-en.hp/en.maxHp)*0.8;
+        damageBuilding(blocker,atkDmg);
         burst(wx,wy,"#e8d9b8",5);sfx.hit();
         if(blocker.evo==="bounce"){
-          damageEnemy(en,14+blocker.level*4,"bounce");
+          damageEnemy(en,14+blocker.level*7,"bounce",blocker);
           applySlow(en,0.45,1);
           burst(en.x,en.y,"#ffd166",7);
+          if(blocker.level>=4&&!en.dead){ /* 四階起彈退攻擊者 */
+            en.y-=blocker.level>=5?64:40;
+            en.pathI=Math.max(0,en.pathI-1);
+            floater(en.x,en.y-30,"🪃 彈飛！","#ffd166",14);
+            if(blocker.level>=5&&Math.random()<0.4)en.freezeT=Math.max(en.freezeT,0.8);
+          }
         }else if(blocker.evo==="fortress"){
-          damageEnemy(en,5+blocker.level*2,"bounce");
+          damageEnemy(en,5+blocker.level*5,"bounce",blocker);
         }
       }
       continue;
@@ -1207,20 +1596,87 @@ function update(dt){
   if(saveT>6){saveT=0;save(false);}
 }
 function hitEnemy(en,pr){
+  /* 閃避蝴蝶：閃避直接射擊（範圍/毒傷躲不掉） */
+  if(en.type==="butterfly"&&Math.random()<0.35){
+    floater(en.x,en.y-30,"🦋 閃避！","#ffb3c2",13);
+    burst(en.x,en.y,"#ffb3c2",5);
+    return;
+  }
   if(pr.slow)applySlow(en,1-pr.slow,pr.slowT);
-  if(pr.freeze&&Math.random()<pr.freeze&&en.type!=="boss"){
-    en.freezeT=en.type==="tankcat"?0.3:0.85; /* 坦克貓幾乎凍不住 */
+  if(pr.freeze&&Math.random()<pr.freeze&&en.type!=="boss"&&en.type!=="slipper"){
+    en.freezeT=en.type==="tankcat"?0.3:(pr.freezeDur||0.85); /* 坦克貓幾乎凍不住 */
     burst(en.x,en.y,"#bfe6f5",10);
   }
-  if(pr.poisonDps){en.poisonT=3;en.poisonDps=Math.max(en.poisonDps,pr.poisonDps);}
-  damageEnemy(en,pr.dmg,pr.kind);
+  if(pr.poisonDps&&en.type!=="cleanser"){ /* 抗毒清潔劑免疫中毒 */
+    en.poisonT=pr.dotDur||3;en.poisonDps=Math.max(en.poisonDps,pr.poisonDps);
+    en.poisonSpread=!!pr.spread;en.dotKind="poison";
+  }
+  if(pr.burnDps){
+    en.poisonT=pr.dotDur||3;en.poisonDps=Math.max(en.poisonDps,pr.burnDps);
+    en.dotKind="burn";
+  }
+  damageEnemy(en,pr.dmg,pr.kind,pr.source);
   burst(en.x,en.y,pr.evo==="freeze"?"#bfe6f5":pr.evo==="poison"?"#8fd16a":pr.kind==="wand"?"#ffd166":pr.kind==="cannon"?"#cfd8dc":"#ffb3c2",5);
+  /* 五階千手肉球：連鎖彈跳 */
+  if(pr.chain>0&&!en.dead||pr.chain>0){
+    var chainLeft=pr.chain,from=en,chainDmg=pr.dmg*0.55,guard=0;
+    while(chainLeft>0&&guard<4){
+      guard++;
+      var bestC=null,bestCD=118;
+      enemies.forEach(function(o){
+        if(o.dead||o===from)return;
+        var cdx=o.x-from.x,cdy=o.y-from.y,cd=Math.sqrt(cdx*cdx+cdy*cdy);
+        if(cd<bestCD){bestCD=cd;bestC=o;}
+      });
+      if(!bestC)break;
+      floater(bestC.x,bestC.y-32,"🐾 連鎖","#ffd166",12);
+      burst(bestC.x,bestC.y,"#ffd166",7);
+      damageEnemy(bestC,chainDmg,"paw",pr.source);
+      from=bestC;chainDmg*=0.7;chainLeft--;
+    }
+  }
 }
-function damageEnemy(en,dmg,kind){
+/* 掉落素材：特定敵人掉特定素材，連續未掉達保底次數必掉 */
+function rollDrop(en){
+  var drop=DROP_TABLE[en.type];
+  if(!drop)return;
+  if(!S.meta.mats)S.meta.mats={};
+  if(!S.meta.dropPity)S.meta.dropPity={};
+  var misses=S.meta.dropPity[en.type]||0;
+  var guaranteed=drop.pity>0&&misses>=drop.pity;
+  if(guaranteed||Math.random()<drop.chance){
+    S.meta.dropPity[en.type]=0;
+    S.meta.mats[drop.mat]=matCount(drop.mat)+drop.qty;
+    var m=MATS[drop.mat];
+    floater(en.x,Math.max(40,en.y-48),"🎒 掉落 "+m.icon+m.name+"×"+drop.qty,"#ffd166",15);
+    saveMeta();
+  }else{
+    S.meta.dropPity[en.type]=misses+1;
+  }
+}
+function damageEnemy(en,dmg,kind,source){
   if(en.dead)return;
+  /* 定時無敵機：無敵期間所有傷害無效 */
+  if(en.type==="phasebot"&&en.invuln){
+    if(en.phaseMsgT<=0){en.phaseMsgT=0.9;floater(en.x,en.y-34,"⏱️ 無敵！","#7fc4e8",13);}
+    return;
+  }
   /* 鍋蓋護盾：肉球/逗貓棒傷害減免近半；貓砂砲、毒、魅惑、反彈繞過鍋蓋 */
   if(en.type==="shieldbot"&&(kind==="paw"||kind==="wand"))dmg*=0.55;
+  /* 護盾光環：同伴傷害 -40%（毒/灼燒/魅惑繞過） */
+  if(en.type!=="shieldaura"&&kind!=="poison"&&kind!=="burn"&&kind!=="charm"&&
+     enemies.some(function(o){
+       return !o.dead&&o.type==="shieldaura"&&Math.abs(o.x-en.x)<108&&Math.abs(o.y-en.y)<108;
+     }))dmg*=0.6;
+  /* 厚甲烏龜：小傷害被龜殼擋掉大半，大傷害/毒打滿 */
+  if(en.type==="turtle"&&(kind==="paw"||kind==="wand"||kind==="charm"||kind==="bounce"))
+    dmg=Math.max(1,dmg-7);
   en.hp-=dmg;en.flash=1;
+  /* 反射鏡面機：反射 25% 傷害回攻擊它的炮塔 */
+  if(en.type==="reflector"&&source&&S.buildings[key(source.x,source.y)]===source&&kind!=="bounce"){
+    damageBuilding(source,Math.min(9,dmg*0.25));
+    burst(cx(source.x),cy(source.y),"#bfe6f5",4);
+  }
   if(en.hp<=0){
     en.dead=true;S.kills++;
     gain(en.reward);
@@ -1228,12 +1684,46 @@ function damageEnemy(en,dmg,kind){
     floater(en.x,en.y-24,txt.join(" "),"#ffe9b8",13);
     burst(en.x,en.y,en.type==="cat"||en.type==="tankcat"?"#e8913a":
       en.type==="shadowcat"?"#8e7bb8":en.type==="healer"?"#8fd16a":"#9fb4bd",14);
+    rollDrop(en);
+    /* 劇毒/瘟疫：中毒敵人倒下傳染毒霧 */
+    if(en.poisonSpread&&en.poisonT>0){
+      enemies.forEach(function(o){
+        if(o.dead||o===en||o.type==="cleanser")return;
+        var pdx=o.x-en.x,pdy=o.y-en.y;
+        if(pdx*pdx+pdy*pdy<=104*104){
+          o.poisonT=Math.max(o.poisonT,3);
+          o.poisonDps=Math.max(o.poisonDps,en.poisonDps*0.8);
+          o.poisonSpread=true;o.dotKind="poison";
+          burst(o.x,o.y-8,"#8fd16a",5);
+        }
+      });
+      floater(en.x,en.y-58,"☠️ 毒霧傳染","#8fd16a",13);
+    }
+    /* 自爆掃地雷：倒下爆炸炸傷周圍建築 */
+    if(en.type==="bomber"){
+      floater(en.x,en.y-44,"💥 爆炸！","#ff7a66",16);
+      burst(en.x,en.y,"#f59b3c",30);shake=Math.min(10,shake+5);sfx.hurt();
+      var boomKeys=Object.keys(S.buildings);
+      boomKeys.forEach(function(bk3){
+        var bb3=S.buildings[bk3];
+        if(!bb3)return;
+        var bdx3=cx(bb3.x)-en.x,bdy3=cy(bb3.y)-en.y;
+        if(bdx3*bdx3+bdy3*bdy3<=98*98)damageBuilding(bb3,30+S.wave*2.2);
+      });
+    }
     /* 分裂掃把：倒下分裂成兩支小掃把 */
     if(en.type==="splitter"&&!en.splitDone){
       en.splitDone=true;
       floater(en.x,en.y-42,"🧹 分裂！","#ffd166",15);
       [-16,16].forEach(function(off){
         spawnEnemy("minibroom",{x:en.x+off,y:en.y+4,quiet:true});
+      });
+    }
+    /* 產卵蜘蛛：倒下孵出三隻蟑螂玩具 */
+    if(en.type==="spider"){
+      floater(en.x,en.y-44,"🕷️ 孵化！","#ffd166",15);
+      [-20,0,20].forEach(function(off){
+        spawnEnemy("roach",{x:en.x+off,y:en.y+6,quiet:true});
       });
     }
     sfx.coin();refreshUI();
@@ -1611,18 +2101,44 @@ function drawBuilding(b){
   }
   ctx.restore();
 
-  /* level pips + hp */
+  /* 四/五階光環與終極感 */
+  if(b.level>=4&&EVOS[b.type]){
+    ctx.save();
+    ctx.globalAlpha=b.level>=5?0.85:0.55;
+    ctx.strokeStyle=b.level>=5?"#ffd166":"#cfd8dc";
+    ctx.lineWidth=b.level>=5?3.4:2.4;
+    ctx.setLineDash([7,5]);ctx.lineDashOffset=-timeNow*(b.level>=5?34:18);
+    ctx.beginPath();ctx.arc(x,y,b.level>=5?31:28,0,Math.PI*2);ctx.stroke();
+    ctx.setLineDash([]);
+    if(b.level>=5){
+      for(var oi=0;oi<3;oi++){
+        var oa=timeNow*2.2+oi*Math.PI*2/3;
+        ellipse(x+Math.cos(oa)*31,y+Math.sin(oa)*31,4,4);
+        ctx.fillStyle="#ffd166";ctx.fill();
+      }
+      ctx.globalAlpha=1;
+      ctx.font="900 16px 'Noto Sans TC',sans-serif";ctx.textAlign="center";
+      ctx.fillText("👑",x,y-40);
+    }
+    ctx.restore();
+  }
+  if(b.disabledT>0){
+    ctx.font="900 17px 'Noto Sans TC',sans-serif";ctx.textAlign="center";
+    ctx.strokeStyle="rgba(30,18,8,.8)";ctx.lineWidth=3.4;
+    ctx.strokeText("💤",x+18,y-24);ctx.fillText("💤",x+18,y-24);
+  }
+  /* stage label + hp */
   var ev=evoDef(b);
   if(b.level>1||ev){
     ctx.font="900 11px 'Noto Sans TC',sans-serif";ctx.textAlign="center";
-    var lbl=(ev?ev.icon+" ":"")+"Lv."+b.level;
+    var lbl=EVOS[b.type]?((ev?ev.icon+" ":"")+stageLabel(b)):"Lv."+b.level;
     ctx.strokeStyle="rgba(30,18,8,.75)";ctx.lineWidth=3.2;
     ctx.strokeText(lbl,x,y-32);
-    ctx.fillStyle=ev?"#ffd166":"#fff4e3";
+    ctx.fillStyle=b.level>=5?"#ffd166":ev?"#ffe9b8":"#fff4e3";
     ctx.fillText(lbl,x,y-32);
   }else if(EVOS[b.type]){
     ctx.fillStyle="rgba(255,244,227,.65)";ctx.font="700 9.5px 'Noto Sans TC',sans-serif";ctx.textAlign="center";
-    ctx.fillText("Lv.3 可進階",x,y-30);
+    ctx.fillText("三階可分支",x,y-30);
   }
   if(b.hp<b.maxHp){
     ctx.fillStyle="rgba(0,0,0,.45)";rr(x-20,y+24,40,5,2.5);ctx.fill();
@@ -1916,6 +2432,297 @@ function drawEnemy(en){
     ellipse(15,-1,3,2.4);ctx.fillStyle="#33333d";ctx.fill();
     ctx.strokeStyle="#5a636b";ctx.lineWidth=2;ctx.lineCap="round";
     ctx.beginPath();ctx.moveTo(10,3);ctx.quadraticCurveTo(15,6,21,2);ctx.stroke();
+  }else if(en.type==="bomber"){
+    var fuse=Math.sin(timeNow*14+en.wob)>0;
+    ellipse(0,4,20,18);ctx.fillStyle="#33333d";ctx.fill();
+    ellipse(-6,-3,8,6);ctx.fillStyle="rgba(255,255,255,.22)";ctx.fill();
+    ctx.fillStyle="#8a939c";rr(-6,-20,12,8,3);ctx.fill();
+    ctx.strokeStyle="#c9922e";ctx.lineWidth=2.6;ctx.lineCap="round";
+    ctx.beginPath();ctx.moveTo(0,-20);ctx.quadraticCurveTo(8,-28,13,-24);ctx.stroke();
+    if(fuse){ctx.fillStyle="#ffd166";ctx.font="900 15px 'Noto Sans TC',sans-serif";ctx.textAlign="center";ctx.fillText("✦",15,-26);}
+    ellipse(-7,2,3.4,4);ctx.fillStyle="#ff5a4e";ctx.fill();
+    ellipse(7,2,3.4,4);ctx.fill();
+    ctx.strokeStyle="#ff5a4e";ctx.lineWidth=2.4;
+    ctx.beginPath();ctx.moveTo(-6,11);ctx.lineTo(6,11);ctx.stroke();
+    if(en.hp<en.maxHp*0.4){ctx.fillStyle="#ff7a66";ctx.font="900 12px 'Noto Sans TC',sans-serif";ctx.textAlign="center";ctx.fillText("要爆了！",0,-32);}
+  }else if(en.type==="slipper"){
+    ctx.save();ctx.rotate(Math.sin(timeNow*7+en.wob)*0.14);
+    ctx.fillStyle="#e86a8e";ellipse(0,8,15,20);ctx.fill();
+    ctx.fillStyle="#f28bab";ellipse(0,5,11,16);ctx.fill();
+    ctx.strokeStyle="#c94f74";ctx.lineWidth=5;ctx.lineCap="round";
+    ctx.beginPath();ctx.moveTo(-11,-2);ctx.lineTo(0,-12);ctx.lineTo(11,-2);ctx.stroke();
+    ellipse(-5,-4,2.8,3.4);ctx.fillStyle="#14141a";ctx.fill();
+    ellipse(5,-4,2.8,3.4);ctx.fill();
+    ctx.strokeStyle="#7a2b44";ctx.lineWidth=2.2;
+    ctx.beginPath();ctx.arc(0,4,5,0.15*Math.PI,0.85*Math.PI);ctx.stroke();
+    ctx.restore();
+    ctx.strokeStyle="rgba(191,230,245,.9)";ctx.lineWidth=2.6;ctx.lineCap="round";
+    ctx.beginPath();ctx.moveTo(-14,24);ctx.lineTo(14,24);ctx.stroke();
+    ctx.fillStyle="#dff3fc";ctx.font="900 12px 'Noto Sans TC',sans-serif";ctx.textAlign="center";
+    ctx.fillText("❄ 免疫緩速",0,-26);
+  }else if(en.type==="fanspeed"||en.type==="shieldaura"||en.type==="magnetbot"){
+    /* aura ring */
+    ctx.globalAlpha=0.35+0.15*Math.sin(timeNow*5+en.wob);
+    ctx.beginPath();ctx.arc(0,0,34,0,Math.PI*2);
+    ctx.strokeStyle=en.type==="fanspeed"?"#7fc4e8":en.type==="shieldaura"?"#ffd166":"#ff8fab";
+    ctx.lineWidth=3.4;ctx.stroke();ctx.globalAlpha=1;
+    ellipse(-9,17,5.6,5.6);ctx.fillStyle="#26262e";ctx.fill();
+    ellipse(10,17,5.6,5.6);ctx.fill();
+    ctx.fillStyle=en.type==="fanspeed"?"#4a7d9c":en.type==="shieldaura"?"#8e6a2e":"#8e3b63";
+    rr(-16,-16,32,32,9);ctx.fill();
+    ctx.fillStyle="rgba(255,255,255,.2)";rr(-16,-16,32,10,9);ctx.fill();
+    if(en.type==="fanspeed"){
+      ctx.save();ctx.translate(0,0);ctx.rotate(timeNow*16+en.wob);
+      ctx.fillStyle="#dff3fc";
+      for(var fi=0;fi<3;fi++){ctx.rotate(Math.PI*2/3);ellipse(0,-8,4.6,8);ctx.fill();}
+      ctx.restore();
+    }else if(en.type==="shieldaura"){
+      ctx.fillStyle="#ffd166";ctx.font="900 21px 'Noto Sans TC',sans-serif";ctx.textAlign="center";
+      ctx.fillText("🛡",0,8);
+    }else{
+      ctx.strokeStyle="#ff5a4e";ctx.lineWidth=7;ctx.lineCap="round";
+      ctx.beginPath();ctx.arc(0,-2,10,Math.PI,0);ctx.stroke();
+      ctx.beginPath();ctx.moveTo(-10,-2);ctx.lineTo(-10,9);ctx.moveTo(10,-2);ctx.lineTo(10,9);ctx.stroke();
+      ctx.strokeStyle="#e8ecef";ctx.lineWidth=7;
+      ctx.beginPath();ctx.moveTo(-10,5);ctx.lineTo(-10,10);ctx.moveTo(10,5);ctx.lineTo(10,10);ctx.stroke();
+    }
+    ellipse(-6,-11,2.4,3);ctx.fillStyle="#14141a";ctx.fill();
+    ellipse(6,-11,2.4,3);ctx.fill();
+  }else if(en.type==="gel"){
+    var squish=1+Math.sin(timeNow*8+en.wob)*0.08;
+    ctx.save();ctx.scale(squish,2-squish>1.12?1.12:1/Math.sqrt(squish));
+    ctx.beginPath();ctx.arc(0,6,19,Math.PI,0);ctx.lineTo(19,16);ctx.quadraticCurveTo(0,22,-19,16);ctx.closePath();
+    ctx.fillStyle="rgba(87,179,170,.88)";ctx.fill();
+    ellipse(-7,-4,7,5);ctx.fillStyle="rgba(255,255,255,.45)";ctx.fill();
+    ctx.restore();
+    ellipse(-6,4,2.8,3.6);ctx.fillStyle="#173f3a";ctx.fill();
+    ellipse(6,4,2.8,3.6);ctx.fill();
+    ctx.strokeStyle="#173f3a";ctx.lineWidth=2.2;ctx.lineCap="round";
+    ctx.beginPath();ctx.arc(0,9,5,0.15*Math.PI,0.85*Math.PI);ctx.stroke();
+    ctx.fillStyle="#8fd16a";ctx.font="900 14px 'Noto Sans TC',sans-serif";ctx.textAlign="center";
+    ctx.fillText("＋",13,-14+Math.sin(timeNow*4+en.wob)*2);
+  }else if(en.type==="jumper"){
+    var hop=Math.abs(Math.sin(timeNow*7+en.wob));
+    ctx.save();ctx.translate(0,-hop*16);
+    ellipse(-13,14,8,5);ctx.fillStyle="#4e7d46";ctx.fill();
+    ellipse(13,14,8,5);ctx.fill();
+    ellipse(0,4,19,15);ctx.fillStyle="#6aab5e";ctx.fill();
+    ellipse(0,9,11,8);ctx.fillStyle="#e8f2d8";ctx.fill();
+    ellipse(-9,-10,6,6);ctx.fillStyle="#6aab5e";ctx.fill();
+    ellipse(9,-10,6,6);ctx.fill();
+    ellipse(-9,-11,3.4,3.8);ctx.fillStyle="#ffffff";ctx.fill();
+    ellipse(9,-11,3.4,3.8);ctx.fill();
+    ellipse(-9,-11,1.6,2.2);ctx.fillStyle="#14141a";ctx.fill();
+    ellipse(9,-11,1.6,2.2);ctx.fill();
+    ctx.strokeStyle="#2e4d28";ctx.lineWidth=2.4;ctx.lineCap="round";
+    ctx.beginPath();ctx.arc(0,0,9,0.2*Math.PI,0.8*Math.PI);ctx.stroke();
+    ctx.restore();
+  }else if(en.type==="butterfly"){
+    var flap=Math.sin(timeNow*18+en.wob)*0.55;
+    ctx.save();ctx.translate(0,-12+Math.sin(timeNow*6+en.wob)*4);
+    ctx.fillStyle="#c98ad9";
+    ctx.save();ctx.rotate(-0.5-flap);ellipse(-14,-4,14,9);ctx.fill();ctx.restore();
+    ctx.save();ctx.rotate(0.5+flap);ellipse(14,-4,14,9);ctx.fill();ctx.restore();
+    ctx.fillStyle="#e8a0d9";
+    ctx.save();ctx.rotate(0.4+flap*0.7);ellipse(-11,8,10,7);ctx.fill();ctx.restore();
+    ctx.save();ctx.rotate(-0.4-flap*0.7);ellipse(11,8,10,7);ctx.fill();ctx.restore();
+    ellipse(0,2,5,13);ctx.fillStyle="#5a3a6e";ctx.fill();
+    ellipse(0,-11,5.6,5.6);ctx.fill();
+    ctx.strokeStyle="#5a3a6e";ctx.lineWidth=2;ctx.lineCap="round";
+    ctx.beginPath();ctx.moveTo(-2,-15);ctx.quadraticCurveTo(-9,-23,-12,-21);ctx.stroke();
+    ctx.beginPath();ctx.moveTo(2,-15);ctx.quadraticCurveTo(9,-23,12,-21);ctx.stroke();
+    ellipse(-2,-11,1.6,2);ctx.fillStyle="#fff";ctx.fill();
+    ellipse(2,-11,1.6,2);ctx.fill();
+    ctx.restore();
+  }else if(en.type==="spider"){
+    ctx.strokeStyle="#33333d";ctx.lineWidth=3.6;ctx.lineCap="round";
+    [-1,1].forEach(function(side){
+      for(var li=0;li<4;li++){
+        var ly=-6+li*6,sw=Math.sin(timeNow*13+en.wob+li)*3;
+        ctx.beginPath();ctx.moveTo(side*10,ly);
+        ctx.quadraticCurveTo(side*24,ly-8,side*27,ly+8+sw);ctx.stroke();
+      }
+    });
+    ellipse(-6,6,15,13);ctx.fillStyle="#4a3a55";ctx.fill();
+    ellipse(-6,2,9,6);ctx.fillStyle="rgba(255,255,255,.14)";ctx.fill();
+    ctx.fillStyle="#e8e4da";ellipse(-14,13,8,7);ctx.fill(); /* egg sac */
+    ellipse(11,-2,10,9);ctx.fillStyle="#5a4666";ctx.fill();
+    ellipse(8,-4,2.6,3.2);ctx.fillStyle="#ff5a4e";ctx.fill();
+    ellipse(14,-4,2.6,3.2);ctx.fill();
+    ctx.strokeStyle="#2c2438";ctx.lineWidth=2.4;
+    ctx.beginPath();ctx.moveTo(7,4);ctx.lineTo(9,8);ctx.moveTo(15,4);ctx.lineTo(13,8);ctx.stroke();
+  }else if(en.type==="octopus"){
+    ctx.strokeStyle="#b85a9e";ctx.lineWidth=6;ctx.lineCap="round";
+    for(var ti=0;ti<5;ti++){
+      var tx=-16+ti*8;
+      ctx.beginPath();ctx.moveTo(tx,10);
+      ctx.quadraticCurveTo(tx+Math.sin(timeNow*8+en.wob+ti)*5,18,tx+Math.cos(timeNow*8+ti)*6,22);ctx.stroke();
+    }
+    ctx.beginPath();ctx.arc(0,8,19,Math.PI,0);ctx.closePath();
+    ctx.fillStyle="#d97ab8";ctx.fill();
+    ellipse(-7,-6,7,5);ctx.fillStyle="rgba(255,255,255,.3)";ctx.fill();
+    ellipse(-7,1,3.4,4.2);ctx.fillStyle="#3a1a30";ctx.fill();
+    ellipse(7,1,3.4,4.2);ctx.fill();
+    ctx.strokeStyle="#7a2b5e";ctx.lineWidth=2.4;
+    ctx.beginPath();ctx.arc(0,8,5,1.15*Math.PI,1.85*Math.PI);ctx.stroke();
+    ctx.fillStyle="#ffd166";ctx.font="900 12px 'Noto Sans TC',sans-serif";ctx.textAlign="center";
+    ctx.fillText("佔領！",0,-24);
+  }else if(en.type==="cleanser"){
+    ellipse(-8,18,5.6,5.6);ctx.fillStyle="#26262e";ctx.fill();
+    ellipse(9,18,5.6,5.6);ctx.fill();
+    ctx.fillStyle="#57b3aa";rr(-15,-10,30,28,7);ctx.fill();
+    ctx.fillStyle="#8fd1c9";rr(-15,-10,30,9,7);ctx.fill();
+    ctx.fillStyle="#fff4e3";rr(-11,2,22,12,3);ctx.fill();
+    ctx.fillStyle="#3e8e87";ctx.font="900 11px 'Noto Sans TC',sans-serif";ctx.textAlign="center";
+    ctx.fillText("抗毒",0,11);
+    ctx.fillStyle="#2e6e68";rr(-5,-19,11,10,3);ctx.fill();
+    ellipse(-6,-4,2.6,3.2);ctx.fillStyle="#14141a";ctx.fill();
+    ellipse(5,-4,2.6,3.2);ctx.fill();
+    ctx.strokeStyle="rgba(191,230,245,.95)";ctx.lineWidth=2.4;ctx.lineCap="round";
+    ctx.beginPath();ctx.arc(0,2,23,Math.PI*1.15,Math.PI*1.85);ctx.stroke();
+  }else if(en.type==="berserker"){
+    var rage=1-en.hp/en.maxHp,drun=Math.sin(timeNow*(11+rage*8)+en.wob);
+    ctx.strokeStyle="#8a5a3a";ctx.lineWidth=6;ctx.lineCap="round";
+    ctx.beginPath();ctx.moveTo(-16,6);ctx.quadraticCurveTo(-29,-2,-25,-15+drun*3);ctx.stroke();
+    ctx.lineWidth=5.4;
+    ctx.beginPath();ctx.moveTo(-8,14);ctx.lineTo(-10+drun*5,22);ctx.stroke();
+    ctx.beginPath();ctx.moveTo(10,14);ctx.lineTo(12-drun*5,22);ctx.stroke();
+    ellipse(0,6,20,14.6);ctx.fillStyle="#a9713f";ctx.fill();
+    ctx.fillStyle="#8a5a3a";
+    ctx.beginPath();ctx.moveTo(4,-14);ctx.lineTo(6,-28);ctx.lineTo(15,-18);ctx.closePath();ctx.fill();
+    ctx.beginPath();ctx.moveTo(20,-13);ctx.lineTo(27,-24);ctx.lineTo(28,-10);ctx.closePath();ctx.fill();
+    ellipse(15,-8,13.6,11.6);ctx.fillStyle="#b9824a";ctx.fill();
+    ellipse(21,-3,7,5.6);ctx.fillStyle="#d9b078";ctx.fill();
+    ellipse(26,-5,3,2.6);ctx.fillStyle="#33333d";ctx.fill();
+    ellipse(10,-10,3,3.6);ctx.fillStyle="#ff5a4e";ctx.fill();
+    ellipse(19,-10,3,3.6);ctx.fill();
+    ctx.fillStyle="#ffffff";
+    ctx.beginPath();ctx.moveTo(17,2);ctx.lineTo(19,7);ctx.lineTo(21,2);ctx.closePath();ctx.fill();
+    ctx.beginPath();ctx.moveTo(23,2);ctx.lineTo(25,7);ctx.lineTo(27,2);ctx.closePath();ctx.fill();
+    if(rage>0.55){ctx.fillStyle="#ff7a66";ctx.font="900 13px 'Noto Sans TC',sans-serif";ctx.textAlign="center";ctx.fillText("💢 狂怒！",0,-30);}
+  }else if(en.type==="turtle"){
+    ellipse(-13,17,6.6,5);ctx.fillStyle="#4e7d46";ctx.fill();
+    ellipse(13,17,6.6,5);ctx.fill();
+    ctx.beginPath();ctx.arc(-2,12,23,Math.PI,0);ctx.closePath();
+    ctx.fillStyle="#5d8a50";ctx.fill();
+    ctx.strokeStyle="#3c6636";ctx.lineWidth=2.6;ctx.stroke();
+    ctx.beginPath();ctx.arc(-2,12,15,Math.PI,0);ctx.stroke();
+    ctx.beginPath();ctx.arc(-2,12,8,Math.PI,0);ctx.stroke();
+    ctx.beginPath();ctx.moveTo(-17,-2);ctx.lineTo(-13,12);ctx.moveTo(12,-2);ctx.lineTo(9,12);ctx.stroke();
+    ellipse(21,4,8.6,7.6);ctx.fillStyle="#8fbf7a";ctx.fill();
+    ellipse(23,2,2.4,3);ctx.fillStyle="#14141a";ctx.fill();
+    ctx.strokeStyle="#3c6636";ctx.lineWidth=2.2;ctx.lineCap="round";
+    ctx.beginPath();ctx.moveTo(20,8);ctx.quadraticCurveTo(24,10,27,7);ctx.stroke();
+  }else if(en.type==="pigeon"){
+    var pflap=Math.sin(timeNow*10+en.wob)*0.4;
+    ctx.strokeStyle="#8a939c";ctx.lineWidth=5;ctx.lineCap="round";
+    ctx.beginPath();ctx.moveTo(-14,8);ctx.lineTo(-27,15);ctx.stroke();
+    ellipse(0,6,18,14);ctx.fillStyle="#aab2b8";ctx.fill();
+    ctx.save();ctx.rotate(-0.35-pflap);
+    ellipse(-8,-2,14,7.6);ctx.fillStyle="#8a939c";ctx.fill();ctx.restore();
+    ellipse(14,-8,9.6,8.6);ctx.fillStyle="#b8c0c6";ctx.fill();
+    ellipse(11,-4,6,5);ctx.fillStyle="#57b3aa";ctx.fill();
+    ctx.fillStyle="#e8a34e";
+    ctx.beginPath();ctx.moveTo(22,-9);ctx.lineTo(30,-6);ctx.lineTo(22,-3);ctx.closePath();ctx.fill();
+    ellipse(16,-10,2.6,3.2);ctx.fillStyle="#14141a";ctx.fill();
+    ctx.strokeStyle="#c94f4f";ctx.lineWidth=2.6;
+    ctx.beginPath();ctx.moveTo(-3,18);ctx.lineTo(-3,23);ctx.moveTo(6,18);ctx.lineTo(6,23);ctx.stroke();
+    ctx.fillStyle="#ffe9b8";ellipse(-12,16,6,5);ctx.fill(); /* egg/nest */
+  }else if(en.type==="reflector"){
+    ellipse(-9,18,5.6,5.6);ctx.fillStyle="#26262e";ctx.fill();
+    ellipse(10,18,5.6,5.6);ctx.fill();
+    ctx.fillStyle="#c7d8e2";rr(-16,-18,32,34,8);ctx.fill();
+    ctx.strokeStyle="#8aa4b4";ctx.lineWidth=2.6;rr(-16,-18,32,34,8);ctx.stroke();
+    ctx.save();rr(-16,-18,32,34,8);ctx.clip();
+    ctx.fillStyle="rgba(255,255,255,.65)";
+    ctx.beginPath();ctx.moveTo(-16,10);ctx.lineTo(2,-18);ctx.lineTo(12,-18);ctx.lineTo(-6,10);ctx.closePath();ctx.fill();
+    ctx.restore();
+    ellipse(-6,-5,3,3.8);ctx.fillStyle="#33474e";ctx.fill();
+    ellipse(6,-5,3,3.8);ctx.fill();
+    ctx.strokeStyle="#5a7d94";ctx.lineWidth=2.4;ctx.lineCap="round";
+    ctx.beginPath();ctx.moveTo(-6,6);ctx.quadraticCurveTo(0,3,6,6);ctx.stroke();
+    ctx.fillStyle="#7fc4e8";ctx.font="900 13px 'Noto Sans TC',sans-serif";ctx.textAlign="center";
+    ctx.fillText("↩ 反射",0,-26);
+  }else if(en.type==="sponge"){
+    ctx.fillStyle="#f2d24e";rr(-19,-13,38,29,9);ctx.fill();
+    ctx.fillStyle="#f7e07a";rr(-19,-13,38,10,9);ctx.fill();
+    ctx.fillStyle="#d9b83a";
+    [[-11,-4],[-2,4],[8,-6],[13,6],[-13,8],[3,11]].forEach(function(p){ellipse(p[0],p[1],3.6,2.8);ctx.fill();});
+    ellipse(-6,-1,2.8,3.6);ctx.fillStyle="#5a4a14";ctx.fill();
+    ellipse(6,-1,2.8,3.6);ctx.fill();
+    ctx.strokeStyle="#8a741e";ctx.lineWidth=2.4;ctx.lineCap="round";
+    ctx.beginPath();ctx.arc(0,7,6,0.1*Math.PI,0.9*Math.PI);ctx.stroke();
+    ctx.fillStyle="rgba(255,255,255,.85)";
+    [[-16,-16],[0,-20],[16,-15]].forEach(function(p,i){
+      ellipse(p[0],p[1]+Math.sin(timeNow*5+en.wob+i)*2,4,4);ctx.fill();
+    });
+  }else if(en.type==="phasebot"){
+    if(en.invuln){
+      ctx.globalAlpha=0.5;
+      ctx.beginPath();ctx.arc(0,0,30,0,Math.PI*2);
+      ctx.fillStyle="#7fc4e8";ctx.fill();
+      ctx.globalAlpha=1;
+      ctx.strokeStyle="#dff3fc";ctx.lineWidth=3;
+      ctx.beginPath();ctx.arc(0,0,30,0,Math.PI*2);ctx.stroke();
+    }
+    ellipse(-9,17,5.6,5.6);ctx.fillStyle="#26262e";ctx.fill();
+    ellipse(10,17,5.6,5.6);ctx.fill();
+    ctx.fillStyle="#5a6ec9";rr(-16,-15,32,31,9);ctx.fill();
+    ctx.fillStyle="#7d90dd";rr(-16,-15,32,10,9);ctx.fill();
+    ellipse(0,2,10,10);ctx.fillStyle="#eef2f4";ctx.fill();
+    ctx.strokeStyle="#33474e";ctx.lineWidth=2.4;ctx.lineCap="round";
+    var handA=timeNow*4+en.wob;
+    ctx.beginPath();ctx.moveTo(0,2);ctx.lineTo(Math.cos(handA)*7,2+Math.sin(handA)*7);ctx.stroke();
+    ctx.beginPath();ctx.moveTo(0,2);ctx.lineTo(Math.cos(handA*0.4)*5,2+Math.sin(handA*0.4)*5);ctx.stroke();
+    ellipse(-6,-9,2.6,3.2);ctx.fillStyle="#14141a";ctx.fill();
+    ellipse(6,-9,2.6,3.2);ctx.fill();
+  }else if(en.type==="watergun"){
+    ellipse(-8,18,5.6,5.6);ctx.fillStyle="#26262e";ctx.fill();
+    ellipse(9,18,5.6,5.6);ctx.fill();
+    ctx.fillStyle="#e86a4e";rr(-14,-8,28,26,8);ctx.fill();
+    ctx.fillStyle="#f28a6e";rr(-14,-8,28,9,8);ctx.fill();
+    ellipse(0,6,9,8);ctx.fillStyle="rgba(127,196,232,.85)";ctx.fill();
+    ctx.fillStyle="#4a7d9c";rr(8,-16,24,8,4);ctx.fill();
+    ctx.fillStyle="#ffd166";rr(28,-15,6,6,2);ctx.fill();
+    ctx.strokeStyle="#4a7d9c";ctx.lineWidth=4;ctx.lineCap="round";
+    ctx.beginPath();ctx.moveTo(14,-8);ctx.lineTo(18,2);ctx.stroke();
+    ellipse(-6,-3,2.8,3.4);ctx.fillStyle="#14141a";ctx.fill();
+    ellipse(4,-3,2.8,3.4);ctx.fill();
+    if(Math.sin(timeNow*6+en.wob)>0.6){
+      ctx.fillStyle="#7fc4e8";
+      [[38,-16],[43,-12],[40,-7]].forEach(function(p){ellipse(p[0],p[1],2.4,2.4);ctx.fill();});
+    }
+  }else if(en.type==="copier"){
+    ellipse(-12,18,6,6);ctx.fillStyle="#26262e";ctx.fill();
+    ellipse(13,18,6,6);ctx.fill();
+    ctx.fillStyle="#d7dde2";rr(-22,-12,44,28,6);ctx.fill();
+    ctx.fillStyle="#eef2f4";rr(-22,-12,44,9,6);ctx.fill();
+    ctx.strokeStyle="#9aa6ad";ctx.lineWidth=2.4;rr(-22,-12,44,28,6);ctx.stroke();
+    ctx.fillStyle="#ffffff";rr(-13,-24,26,15,2);ctx.fill();
+    ctx.strokeStyle="#c3ccd0";ctx.lineWidth=1.6;rr(-13,-24,26,15,2);ctx.stroke();
+    ctx.strokeStyle="#9aa6ad";
+    [-19,-15].forEach(function(ly){ctx.beginPath();ctx.moveTo(-9,ly);ctx.lineTo(9,ly);ctx.stroke();});
+    ctx.fillStyle="#33474e";rr(-16,4,32,7,3);ctx.fill();
+    var scan=(timeNow*1.4+en.wob)%1;
+    ctx.fillStyle="#8fd16a";ctx.fillRect(-16+scan*28,4,4,7);
+    ellipse(-8,-6,2.6,3.2);ctx.fillStyle="#14141a";ctx.fill();
+    ellipse(8,-6,2.6,3.2);ctx.fill();
+  }else if(en.type==="fridge"){
+    ellipse(-13,20,6.6,6.6);ctx.fillStyle="#26262e";ctx.fill();
+    ellipse(14,20,6.6,6.6);ctx.fill();
+    ctx.fillStyle="#c8d4d8";rr(-21,-26,42,46,7);ctx.fill();
+    ctx.fillStyle="#e2ecef";rr(-21,-26,42,14,7);ctx.fill();
+    ctx.strokeStyle="#8a9aa2";ctx.lineWidth=2.6;rr(-21,-26,42,46,7);ctx.stroke();
+    ctx.beginPath();ctx.moveTo(-21,-8);ctx.lineTo(21,-8);ctx.stroke();
+    ctx.fillStyle="#7d939c";rr(13,-21,4.4,9,2);ctx.fill();rr(13,-3,4.4,15,2);ctx.fill();
+    ellipse(-8,-17,3,3.8);ctx.fillStyle="#33474e";ctx.fill();
+    ellipse(4,-17,3,3.8);ctx.fill();
+    ctx.strokeStyle="#5a7d94";ctx.lineWidth=2.6;ctx.lineCap="round";
+    ctx.beginPath();ctx.moveTo(-9,7);ctx.quadraticCurveTo(-2,3,5,7);ctx.stroke();
+    ctx.fillStyle="#dff3fc";ctx.font="900 15px 'Noto Sans TC',sans-serif";ctx.textAlign="center";
+    ctx.fillText("❄",-14,16);ctx.fillText("❄",10,-30+Math.sin(timeNow*3+en.wob)*2);
+    ctx.globalAlpha=0.35;ctx.beginPath();ctx.arc(0,0,36,0,Math.PI*2);
+    ctx.strokeStyle="#bfe6f5";ctx.lineWidth=3;ctx.stroke();ctx.globalAlpha=1;
   }else if(en.type==="vacuum"||en.type==="boss"){ /* vacuum / boss */
     var boss=en.type==="boss",sc=boss?1.45:1;
     ctx.scale(sc,sc);
@@ -2103,15 +2910,24 @@ function setMsg(html){
 function showBuildingPanel(b){
   var bar=document.getElementById("msgBar");
   var def=DEFS[b.type],ev=evoDef(b);
-  var info="<b>"+(ev?ev.icon+" ":"")+buildingName(b)+" Lv."+b.level+"</b> · 耐久 "+Math.ceil(b.hp)+"/"+b.maxHp;
+  var info="<b>"+(ev?ev.icon+" ":"")+buildingName(b)+(EVOS[b.type]?" "+stageLabel(b):" Lv."+b.level)+"</b> · 耐久 "+Math.ceil(b.hp)+"/"+b.maxHp;
   if(def.range){var st=towerStats(b);info+=" · 傷害 "+Math.round(st.dmg)+" · 射程 "+Math.round(st.range/CELL*10)/10+" 格";}
   if(b.type==="collector")info+=" · 生產"+RES[b.res].name;
-  if(ev)info+=" · "+ev.desc;
-  else if(EVOS[b.type]&&b.level<EVO_LEVEL)info+=" · 升到 Lv."+EVO_LEVEL+" 可分支進階";
+  if(ev&&b.level>=5)info+=" · "+ev.d5;
+  else if(ev&&b.level===4)info+=" · "+ev.d4;
+  else if(ev)info+=" · "+ev.desc;
+  else if(EVOS[b.type]&&b.level<EVO_LEVEL)info+=" · 升到三階可二選一分支進階";
+  var mats=materialCost(b);
+  if(ev&&b.level===3)info+="<br>升<b>四階「"+ev.n4+"」</b>需素材："+matsText(ev.mats4,true)+
+    (canAffordMats(ev.mats4)?" ✓":"<br>還缺："+missingMatsText(ev.mats4));
+  if(ev&&b.level===4)info+="<br>升<b>五階「"+ev.n5+"」</b>需素材："+matsText(ev.mats5,true)+
+    (canAffordMats(ev.mats5)?" ✓":"<br>還缺："+missingMatsText(ev.mats5));
   var upCost=b.level>=5?null:upgradeCost(b);
+  var upLabel=upCost?("升"+(EVOS[b.type]?STAGE_NAMES[b.level]:"Lv."+(b.level+1))+" "+costText(upCost)+
+    (mats?" + "+matsText(mats):"")):"";
   bar.innerHTML='<span class="grow">'+info+"</span>"+
-    (canEvolve(b)?'<button id="btnEvo">✨ 分支進階</button>':"")+
-    (upCost?'<button id="btnUp" class="'+(canEvolve(b)?"ghost":"")+'">升級 '+costText(upCost)+"</button>":"")+
+    (canEvolve(b)?'<button id="btnEvo">✨ 三階分支進階</button>':"")+
+    (upCost?'<button id="btnUp" class="'+(canEvolve(b)?"ghost":"")+'">'+upLabel+"</button>":"")+
     '<button id="btnSell" class="ghost">拆除</button>';
   var up=document.getElementById("btnUp");
   if(up)up.addEventListener("click",function(){upgradeBuilding(b);if(S.buildings[selKey])showBuildingPanel(b);});
@@ -2134,6 +2950,7 @@ function refreshUI(){
       :S.over?"本局結束"
       :("下一波："+compositionSummary(getNextComposition())));
   document.getElementById("badgeLbl").textContent=S.meta.badges;
+  document.getElementById("matLbl").textContent=matTotal();
   document.getElementById("coreLbl").textContent=Math.max(0,Math.ceil(S.core))+" / "+S.coreMax;
   document.getElementById("coreFill").style.width=Math.max(0,S.core/S.coreMax*100)+"%";
   document.getElementById("killLbl").textContent=S.kills;
@@ -2268,15 +3085,17 @@ var evoTarget=null;
 function openEvo(b){
   if(!canEvolve(b))return;
   evoTarget=b;paused=true;
-  document.getElementById("evoTitle").textContent="✨ "+DEFS[b.type].name+" Lv."+b.level+" 分支進階";
-  document.getElementById("evoSub").textContent="二選一，進階後外觀與效果都會改變，之後仍可升級到 Lv.5。選好就不能反悔（拆除可回收一半進階成本）。";
+  document.getElementById("evoTitle").textContent="✨ "+DEFS[b.type].name+" 三階分支進階";
+  document.getElementById("evoSub").textContent="二選一，之後沿分支進化到四階、五階終極型態（四、五階需特定敵人掉落素材）。選好就不能反悔（拆除可回收一半成本與素材）。";
   var html="";
   EVOS[b.type].forEach(function(ev){
     var afford=canAfford(ev.cost);
     html+='<button class="evoopt" data-evo="'+ev.id+'"'+(afford?"":" disabled")+'>'+
-      '<span class="t">'+ev.icon+' '+ev.name+'</span>'+
+      '<span class="t">'+ev.icon+' 三階 · '+ev.name+'</span>'+
       '<span class="d" style="display:block">'+ev.desc+'</span>'+
-      '<span class="c" style="display:block">進階成本：'+costText(ev.cost).replace(/<[^>]+>/g,"")+(afford?"":"（資源不夠）")+'</span></button>';
+      '<span class="d" style="display:block">⭐ 四階「<b>'+ev.n4+'</b>」：'+ev.d4+'<br>需素材 '+matsText(ev.mats4,true)+'</span>'+
+      '<span class="d" style="display:block">👑 五階「<b>'+ev.n5+'</b>」：'+ev.d5+'<br>需素材 '+matsText(ev.mats5,true)+'</span>'+
+      '<span class="c" style="display:block">分支成本：'+costText(ev.cost).replace(/<[^>]+>/g,"")+(afford?"":"（資源不夠）")+'</span></button>';
   });
   var box=document.getElementById("evoOpts");
   box.innerHTML=html;
@@ -2311,9 +3130,56 @@ function renderFoes(){
       ' <span style="color:var(--accent);font-size:12px">第 '+d.intro+' 波登場'+(seen?"":" · 尚未遇見")+'</span></span>'+
       '<span class="d" style="display:block">'+d.desc+'</span>'+
       '<span class="d" style="display:block">血量 '+d.hp+' · 速度 '+speedLbl+' · 偷罐 '+d.dmg+
-      (d.atk?" · 拆牆 "+d.atk:" · 不拆牆（飛行）")+'</span></span></div>';
+      (d.atk?" · 拆牆 "+d.atk:" · 不拆牆")+
+      (DROP_TABLE[t]?' · <b style="color:var(--accent)">掉落 '+MATS[DROP_TABLE[t].mat].icon+MATS[DROP_TABLE[t].mat].name+
+        '×'+DROP_TABLE[t].qty+'（'+Math.round(DROP_TABLE[t].chance*100)+'%'+
+        (DROP_TABLE[t].pity?'，連續 '+DROP_TABLE[t].pity+' 次沒掉保底':'')+'）</b>':"")+
+      '</span></span></div>';
   });
   document.getElementById("foeList").innerHTML=html;
+}
+
+/* material backpack overlay */
+function openMats(){
+  paused=true;
+  document.getElementById("ovStart").classList.remove("show");
+  renderMats();
+  document.getElementById("ovMats").classList.add("show");
+  refreshUI();
+}
+function renderMats(){
+  document.getElementById("matInfo").innerHTML=
+    '<span class="chip">🎒 素材總數 <b>'+matTotal()+'</b></span>'+
+    '<span class="chip">⭐ 四階 / 👑 五階升級必備</span>';
+  /* 每種素材被哪些分支的四/五階使用 */
+  var uses={};
+  Object.keys(EVOS).forEach(function(type){
+    EVOS[type].forEach(function(ev){
+      [["四階",ev.n4,ev.mats4],["五階",ev.n5,ev.mats5]].forEach(function(row){
+        for(var mid in row[2]){
+          if(!uses[mid])uses[mid]=[];
+          uses[mid].push(row[0]+"「"+row[1]+"」×"+row[2][mid]);
+        }
+      });
+    });
+  });
+  var html="";
+  MAT_ORDER.forEach(function(id){
+    var m=MATS[id],src=ENEMY_DEFS[m.from],drop=DROP_TABLE[m.from];
+    var alt=[];
+    Object.keys(DROP_TABLE).forEach(function(t){
+      if(DROP_TABLE[t].mat===id&&t!==m.from)alt.push(ENEMY_DEFS[t].icon+ENEMY_DEFS[t].name);
+    });
+    html+='<div class="mapcard foe">'+
+      '<span class="foeicon">'+m.icon+'</span>'+
+      '<span class="info"><span class="t">'+m.name+
+      ' <span style="color:var(--accent)">× '+matCount(id)+'</span></span>'+
+      '<span class="d" style="display:block">來源：打 '+src.icon+src.name+'（第 '+src.intro+' 波起，掉率 '+
+      Math.round(drop.chance*100)+'%'+(drop.pity?'，連續 '+drop.pity+' 次沒掉保底':'')+'）'+
+      (alt.length?'；'+alt.join("、")+' 也會掉':'')+'</span>'+
+      '<span class="d" style="display:block">用途：'+(uses[id]?uses[id].join("、"):"—")+'</span></span></div>';
+  });
+  document.getElementById("matList").innerHTML=html;
 }
 
 /* ================= input ================= */
@@ -2394,6 +3260,13 @@ document.getElementById("btnFoes").addEventListener("click",openFoes);
 document.getElementById("btnFoesStart").addEventListener("click",openFoes);
 document.getElementById("btnFoesClose").addEventListener("click",function(){
   document.getElementById("ovFoes").classList.remove("show");
+  if(!S.over)paused=false;
+  refreshUI();
+});
+document.getElementById("btnMats").addEventListener("click",openMats);
+document.getElementById("btnMatsStart").addEventListener("click",openMats);
+document.getElementById("btnMatsClose").addEventListener("click",function(){
+  document.getElementById("ovMats").classList.remove("show");
   if(!S.over)paused=false;
   refreshUI();
 });
